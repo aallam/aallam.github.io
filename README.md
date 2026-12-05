@@ -1,4 +1,4 @@
-## [mouaad.aallam.com](http://mouaad.aallam.com)
+## [aallam.com](https://aallam.com)
 
 Personal Website, built using [Jekyll](http://jekyllbootstrap.com) with base theme [Indigo](https://github.com/sergiokopplin/indigo).
 

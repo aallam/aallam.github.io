@@ -16,7 +16,7 @@ Mouaad Aallam's personal website shares engineering knowledge. Success means hel
 
 ## Operating Context
 
-The current site uses Jekyll, Markdown posts, Liquid templates, and Sass. GitHub Actions builds and deploys it to GitHub Pages at https://mouaad.aallam.com.
+The current site uses Jekyll, Markdown posts, Liquid templates, and Sass. GitHub Actions builds and deploys it to GitHub Pages at https://aallam.com.
 
 Readers discover articles through the blog, tags, related posts, and the feed, and can learn about the author through the About page and profile links.
 

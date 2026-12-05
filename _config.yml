@@ -10,7 +10,7 @@ external-image: false
 picture: 'assets/images/profile.webp'
 doodle: './assets/images/doodle/coffee.png'
 
-url: https://mouaad.aallam.com
+url: https://aallam.com
 # your url: http://USERNAME.github.io
 
 permalink: /:title/
@@ -103,6 +103,6 @@ defaults:
       image: /assets/images/social-card.png
 
 jekyll-mentions:
-    base_url: https://mouaad.aallam.com
+    base_url: https://aallam.com
 
 exclude: [README.md, PRODUCT.md, DESIGN.md, Gemfile, Gemfile.lock, node_modules, gulpfile.js, package.json, _site, src, vendor, CNAME, indigo-gh-pages.zip, Rakefile, screen-shot.png, tasks, .github]
