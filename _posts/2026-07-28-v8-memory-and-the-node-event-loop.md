@@ -2,7 +2,7 @@
 title: "V8 Memory and the Node Event Loop"
 layout: post
 date: 2026-07-28 00:10
-description: "How V8 manages memory and how Node runs callbacks, with interactive guides to garbage collection, the event loop, the thread pool, workers, and processes."
+description: "Why a Node.js callback can run late even when the file is ready. Explore V8 garbage collection and the event loop with two interactive guides."
 tag:
 - V8
 - Node.js
@@ -12,13 +12,13 @@ blog: true
 jemoji:
 ---
 
-These are my notes on V8 memory and the Node event loop. A garbage-collection pause delays callbacks on the JavaScript thread, much like long synchronous code. The event loop can also wait for I/O when no callback is ready. That wait does not occupy the JavaScript thread.
+Suppose I call `fs.readFile` and its callback runs 100 ms later. How much of that time did Node spend reading the file?
 
-Two interactive animations explain the details. Each offers a guided tour and a free mode for trying operations.
-
-Keyboard in both: `↓`/`↑` step one beat, `←`/`→` jump sections, `Space` play or pause, `R` replay, `Home`/`End` first or last section.
+I can’t tell from those two timestamps. The read might have waited for a thread to become available. Or the data might have been ready while JavaScript was paused.
 
 ## The V8 heap
+
+In the first guide, follow a young object through a garbage collection. Click inside either guide and press `↓` to advance one step.
 
 <div class="interactive-explainer">
   <iframe src="{{ site.url }}/assets/files/v8-memory-and-the-node-event-loop/v8-memory.html"
@@ -33,31 +33,17 @@ Keyboard in both: `↓`/`↑` step one beat, `←`/`→` jump sections, `Space` 
   </div>
 </div>
 
-The animation shows a simplified heap layout, using the Scavenger to collect young objects. V8 versions and build options can use other layouts or collectors.
+Imagine a server that creates an object for each request. After the response goes out, V8 can collect the object if it’s no longer reachable. Put it in a long-lived cache and V8 has to keep it alive.
 
-Most new objects start in **New space**, split into two halves. A **bump pointer** marks the next free position and advances as objects are added. Objects that survive collections can move to **Old space**. Large objects use separate spaces, while some allocation sites send objects straight to Old space, a choice called **pretenuring**. **Code space** holds generated machine code, and **Read-only space** holds fixed runtime data.
+That distinction matters during a minor garbage collection. The collector shown here, V8’s **Scavenger**, copies the young objects it can still reach. The more objects survive, the more it has to copy. Even if most die quickly, allocating faster fills the space sooner, so collections happen more often.
 
-The parts that are easiest to get wrong:
+JavaScript pauses during a scavenge. Other work, like concurrent marking during a major collection, can happen while JavaScript runs.
 
-**Heap size is only part of memory use.** Small integers can be stored directly in a value, without a separate heap object. The bytes behind `ArrayBuffer` and Node `Buffer` objects live outside V8's managed heap, so `--max-old-space-size` does not limit them. `process.memoryUsage().arrayBuffers` reports those bytes as part of the broader `external` figure. Check them when process memory grows while the JavaScript heap stays steady.
-
-**Minor GC copies the survivors.** The Scavenger finds live young objects through roots and recorded references from older objects. It copies survivors to the other half of New space or promotes them to Old space, then flips the halves. It does not copy dead objects.
-
-Copying work depends on how much survives. More allocation still fills the space sooner and causes more collections. JavaScript pauses during a scavenge, even when helper threads share the work.
-
-**Surviving twice is a rule of thumb.** In this model, an object that survives a second scavenge usually moves to Old space. V8 uses an age mark to distinguish objects kept by the previous scavenge from newer allocations. It does not need a counter on each object. Space pressure can move survivors earlier. Pretenuring is different: it puts an object in Old space from the start.
-
-**Marking follows chains of references.** V8's major collector, Mark-Compact, starts from roots such as references on the stack. In the three-color model, white means unseen, grey means found but not yet scanned, and black means scanned. Scanning follows references to other objects. If a root reaches A, A reaches B, and B reaches C, all three stay alive. The animation follows those links one at a time.
-
-**Sweeping frees space. Compaction moves objects.** Sweeping makes dead objects' memory available for reuse. Compaction moves live objects from selected pages to reduce gaps. This compaction step does not move large objects. Their pages can be freed when they become unreachable.
-
-**Orinoco reduces pauses.** V8 reduces pauses in three ways. Incremental marking takes small steps between JavaScript work. Concurrent marking uses helper threads while JavaScript runs. Parallel collection uses several threads during a pause. Some pauses remain.
-
-V8 tracks reference changes with **write barriers**, small checks made when code stores a reference. They record links from old objects to young ones, keep marking safe while JavaScript changes objects, and record references that need updating after objects move.
-
-An **isolate** is a separate V8 engine instance with its own JavaScript heap. That matters when we get to worker threads.
+The file itself adds another wrinkle. By default, the `fs.readFile` callback receives the data in a `Buffer`. Its bytes live outside the managed heap. If memory grows while `heapUsed` stays flat, check `process.memoryUsage().arrayBuffers`. With workers, `rss` covers the whole process, while the other figures describe the calling thread.
 
 ## The Node event loop
+
+In step 6, the code schedules a timer before a Promise handler and a `nextTick` callback. Which one runs first?
 
 <div class="interactive-explainer">
   <iframe src="{{ site.url }}/assets/files/v8-memory-and-the-node-event-loop/node-concurrency.html"
@@ -72,47 +58,23 @@ An **isolate** is a separate V8 engine instance with its own JavaScript heap. Th
   </div>
 </div>
 
-By default, Node runs your JavaScript on one main thread. The event loop selects the next callback. Workers can run JavaScript on other threads.
+When I call `fs.readFile`, Node sends file operations to **libuv’s thread pool**. If all the threads are busy, those operations wait in line. Even a small read can end up behind expensive work like password hashing with `crypto.pbkdf2`.
 
-**Timers moved to the end of an iteration.** Starting with libuv 1.45, included in [Node 20.3.0](https://nodejs.org/en/blog/release/v20.3.0), the main phases run in this order:
+Once the data is ready, the callback still needs a turn on the event loop that requested the read.
 
-    pending → idle/prepare → poll → check → close → timers
+When there’s nothing ready to run, the loop thread can sleep in **poll**. An I/O completion can wake it. If that same thread is busy parsing a large JSON document, the callback has to wait for the parse to finish.
 
-There is also a timer pass before entering the loop in default mode, kept for compatibility. Some pending callbacks get another turn right after poll. The [libuv source](https://github.com/libuv/libuv/blob/v1.45.0/src/unix/core.c) shows these extra steps.
+Even a series of tiny callbacks can keep the loop busy. At an ordinary callback boundary, Node drains the `process.nextTick` queue, then runs microtasks such as Promise handlers. That’s why step 6 shows **nextTick → Promise → timer**. At the top level of an ES module, the Promise handler runs before `nextTick` because module evaluation is already running as a microtask.
 
-The [Node event-loop guide](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) explains the change. Do not read the phase list above as a timing guarantee: `setTimeout(fn, 0)` has a minimum delay of 1 ms and runs only once it is due. When scheduled together inside an I/O callback, `setImmediate` runs before that timer. In older versions, timers ran at the start of the next iteration, before another pass through poll.
+A function that keeps scheduling itself with `process.nextTick` can prevent the loop from returning to I/O altogether.
 
-**Where the waiting happens.** Poll can wait for I/O when no callback is ready but work still keeps the loop alive.
-
- That includes referenced timers as well as sockets and requests. The next timer limits how long poll can wait. A queued `setImmediate` prevents that wait. Once nothing keeps the loop alive, it exits. Node can then end the process, unless a `beforeExit` handler schedules more work.
-
-**Two queues run between callbacks.** At a normal callback boundary, Node runs queued `process.nextTick` callbacks, then V8 microtasks such as Promise callbacks. This also happens between individual timer and immediate callbacks. Work added to these queues can keep them running, so repeatedly scheduling more can delay I/O.
-
-The names can mislead. `process.nextTick` does not wait for the next loop iteration. `setImmediate` runs in the check phase, which may still be ahead in the current iteration. Top-level ES module code is an exception. It runs as a microtask, so Promise callbacks scheduled there run before `nextTick` callbacks scheduled there.
-
-**What uses the thread pool.** Most async `fs` operations, `dns.lookup()`, async `zlib`, and async forms of crypto calls such as `pbkdf2`, `scrypt`, `randomBytes`, and key generation use it. Native addons can queue work there too. Socket I/O does not use the pool, and neither does `dns.resolve*()`, which makes its own network queries. A connection by hostname usually calls `dns.lookup()` first. That lookup can wait for the pool.
-
-The pool defaults to 4 threads, with a maximum of 1024. Set `UV_THREADPOOL_SIZE` before starting the process to change it. Every event loop in the process shares this pool, including worker threads. Starting workers does not add pool capacity. When all pool threads are busy, more work has to wait.
-
-Keep three groups separate: V8's GC and compiler helpers, libuv's pool, and the worker threads you create. Of these, only worker threads run your JavaScript.
-
-**Workers have separate JavaScript heaps.** Each worker has its own V8 isolate, event loop, and callback queues. Sending a normal object with `postMessage` copies it using structured cloning. A transfer list moves a transferable `ArrayBuffer` without copying its bytes. The sender then loses access to that buffer.
-
-Some buffers, including Node's internal Buffer pool, cannot be transferred. A `SharedArrayBuffer` lets workers access the same bytes. Use `Atomics` to coordinate access.
-
-Transfer lists can also move resources such as a `MessagePort` or `FileHandle`.
-
-Workers share the process's risks. An uncaught exception stops that worker and emits `error` on its parent-side `Worker` object. Handle that event in the parent. Otherwise, it becomes an uncaught error there too. A native crash or process-wide out-of-memory failure can stop everything. `resourceLimits` limits selected V8 resources, not total worker memory, and excludes `ArrayBuffer` backing stores.
-
-**Processes give stronger isolation.** With `cluster`, a primary process forks workers, often using `os.availableParallelism()` to choose how many. By default, the primary distributes connections on platforms other than Windows. On Windows, workers normally accept from a shared listening socket. Each process has its own heap, event loop, and `--max-old-space-size` limit. A GC pause in one does not directly pause another, though they still compete for CPU and system memory.
+A **worker thread** can run that JSON parse on its own JavaScript heap and event loop. Moving the file read there won’t give it a new pool. All the event loops in a process share the same libuv pool.
 
 ## Where the two halves meet
 
-When GC pauses an isolate's JavaScript thread, callbacks on its loop wait, just as they would during a large synchronous `JSON.parse`. Concurrent marking is different: JavaScript can keep running while helper threads mark objects. Memory use and allocation rate therefore matter when investigating slow callbacks, alongside the application code itself.
+Suppose the file data was ready after 80 ms. If the loop was asleep in poll, it could wake up then. If V8 had paused that loop’s JavaScript thread until the 100 ms mark, the callback would have spent the last 20 ms waiting even though the read was done.
 
-Separate processes have independent heaps and collection schedules. Workers also give you separate JavaScript heaps within one process, but share the process's total memory use and failure risks. Neither removes competition for the machine's resources.
-
-Check the docs for the Node version you run. Start with the event-loop guide. Read `uv_run()` when the exact order matters. The animations are learning models, not a trace of every V8 or libuv detail.
+Both guides simplify what happens inside V8 and libuv. When I see a slow read, the first question I’d ask is **what else ran late on the same loop?** If unrelated timers and socket callbacks slipped too, I’d look for synchronous work or a GC pause alongside the file timings.
 
 ## References
 

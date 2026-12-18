@@ -856,6 +856,7 @@
   let uid = 0;
   const S = {
     objects: [],       // {id, gen, region, age, size, el, dead, marked}
+    slotCounts: { old: 0, large: 0 },
     fromIdx: 0,         // 0 => young-a is from-space, 1 => young-b
     step: 0,
     playing: false,
@@ -917,9 +918,19 @@
   }
 
   // ---------- object creation ----------
+  // Removing an object releases its slot without moving the other survivors.
+  function reserveSlot(key) {
+    const used = new Set(S.objects.filter(o => o.region === key).map(o => o.slot));
+    let slot = 0;
+    while (used.has(slot)) slot++;
+    S.slotCounts[key] = Math.max(S.slotCounts[key], slot + 1);
+    return slot;
+  }
+
   function makeObject(gen, regionKey, opts = {}) {
     const o = {
       id: ++uid, gen, region: regionKey,
+      slot: gen === "old" || gen === "large" ? reserveSlot(regionKey) : undefined,
       age: opts.age || 0, size: opts.size || 1,
       dead: false, marked: null, el: document.createElement("div"),
     };
@@ -955,14 +966,17 @@
       const ox = r.left - canvas.left, oy = r.top - canvas.top;
       // large objects stack one per row so their extra width never overlaps a neighbour
       const cols = key === "large" ? 1 : Math.max(1, Math.floor((r.width + GAP) / STEP));
-      const maxRows = Math.max(1, Math.floor((r.height + GAP) / STEP));
+      // Fit existing rows after a resize without stacking cells in the last row.
+      // Keep the grid size through sweep even when the last slot is freed.
+      const rows = Math.ceil((S.slotCounts[key] ?? groups[key].length) / cols);
+      const scale = Math.min(1, (r.height + GAP) / (rows * STEP));
       groups[key].forEach((o, i) => {
-        const col = i % cols;
-        // safety net: if a space is ever over capacity, keep cells inside the region
-        const row = Math.min(Math.floor(i / cols), maxRows - 1);
-        o.x = ox + col * STEP;
-        o.y = oy + row * STEP;
-        o.el.style.transform = `translate(${o.x}px, ${o.y}px)`;
+        const slot = o.slot ?? i;
+        o.scale = scale;
+        o.x = ox + (slot % cols) * STEP;
+        o.y = oy + Math.floor(slot / cols) * STEP * scale;
+        o.el.style.transformOrigin = "top left";
+        o.el.style.transform = `translate(${o.x}px, ${o.y}px) scale(${scale})`;
         if (o.el.classList.contains("placing")) justPlaced.push(o.el);
       });
     }
@@ -1089,6 +1103,7 @@
       o.el.classList.remove("doomed");
       o.age += 1;
       if (o.age >= 2) {
+        o.slot = reserveSlot("old");
         o.gen = "old"; o.region = "old";
         o.el.className = "cell gen-old";
         S.counts.promoted += 1; promoted++;
@@ -1151,7 +1166,7 @@
 
     clearWires();
     const anchor = rootAnchor();
-    const centre = (o) => ({ x: o.x + CELL / 2, y: o.y + CELL / 2 });
+    const centre = (o) => ({ x: o.x + CELL * o.scale / 2, y: o.y + CELL * o.scale / 2 });
 
     // Wave 1: only the root-referenced objects go grey.
     rootSet.forEach(o => {
@@ -1206,8 +1221,11 @@
 
     // ---- COMPACT ----
     live.forEach(o => { o.el.classList.remove("mark-black", "mark-white", "mark-grey"); o.marked = null; });
-    layout(); // re-packs remaining objects contiguously
-    await say(ep, "Compact: sweeping leaves gaps, so V8 picks its most fragmented pages and evacuates the live objects off them onto fresh pages. Large objects are excluded, since they are never relocated.");
+    const movable = live.filter(o => o.gen === "old").sort((a, b) => a.slot - b.slot);
+    movable.forEach((o, i) => { o.slot = i; });
+    S.slotCounts.old = movable.length;
+    layout();
+    await say(ep, "Compact: V8 moves live objects from selected fragmented pages into free space on other pages. This grid simplifies that move by closing gaps in Old space. Large objects stay put.");
     await wait(700);
 
     S.counts.major += 1;
@@ -1258,6 +1276,7 @@
   // ============================================================
   function clearAll() {
     S.objects.slice().forEach(removeObject);
+    S.slotCounts = { old: 0, large: 0 };
     clearWires();
     S.fromIdx = 0;
     refreshSemiLabels();
@@ -1350,7 +1369,7 @@
       focus: ["old"],
       body: `<p>Old space is collected by <strong>Mark-Compact</strong> (older material calls it Mark-Sweep-Compact). A major GC traces the live heap. This model shows its main work in Old space. It runs in three phases:</p>
         <p><strong>Mark</strong>: V8 starts at the roots and traces objects. In the <strong>tri-color</strong> model, objects are <span style="border-bottom:1.5px dashed var(--accent)">white</span> (unseen), <span style="color:var(--mark-grey)">grey</span> (queued on the worklist), or <strong>black</strong> (fully scanned). Tracing is transitive. Scanning a grey object finds the objects it references, even several links from a root. The invariant <em>“no black points to white”</em> guarantees nothing live is missed.</p>
-        <p><strong>Sweep</strong>: whatever is still white is dead, and its memory returns to the free-lists. This is also where unreachable <strong>large objects</strong> are reclaimed. <strong>Compact</strong>: to fight fragmentation V8 evacuates the live objects off its most fragmented pages onto fresh ones. Large objects are never part of that, because they are never relocated.</p>`,
+        <p><strong>Sweep</strong>: whatever is still white is dead, and its memory returns to the free-lists. This is also where unreachable <strong>large objects</strong> are reclaimed. <strong>Compact</strong>: V8 moves live objects from selected pages into free space on other pages. The grid shows this as packing Old space. Large objects stay put.</p>`,
       run: async (ep) => {
         if (S.objects.filter(o => o.gen === "old").length < 8) {
           // build up old space quickly (unnarrated setup)

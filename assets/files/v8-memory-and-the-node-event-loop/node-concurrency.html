@@ -742,7 +742,10 @@
     return S.qTimers.length || S.qPending.length || S.qPoll.length || S.qCheck.length || S.qClose.length ||
            S.mtNextTick.length || S.mtPromise.length || S.timers.length || S.offload > 0;
   }
-  function immediatesPending(){ return S.qCheck.length > 0; }
+  function shouldWaitForIO() {
+    return S.offload > 0 && !S.qPoll.length && !S.qCheck.length &&
+      !S.timers.some(timer => timer.readyTick <= S.ticks);
+  }
 
   async function runQueue(arr, phase) {
     const ep = S.epoch;
@@ -766,7 +769,7 @@
     while (hasWork() && ep === S.epoch && safety++ < 500) {
       S.ticks++; stats();
       for (const phase of PHASES) {
-        if (ep !== S.epoch) { S.loopRunning = false; return; }
+        if (ep !== S.epoch) return;
         setActivePhase(phase);
         if (phase === "timers") {
           // move due timers into the timers queue
@@ -779,10 +782,13 @@
           await runQueue(S.qPending, phase);
         } else if (phase === "poll") {
           // poll blocking logic
-          if (!S.qPoll.length && !immediatesPending() && S.offload > 0) {
+          if (shouldWaitForIO()) {
             setWaiting(true); tick("poll phase: queue empty, no setImmediate scheduled → the loop blocks here waiting for I/O.", true);
             let w = 0;
-            while (!S.qPoll.length && S.offload > 0 && w++ < 120) await wait(120);
+            while (shouldWaitForIO() && w++ < 120) {
+              await wait(120);
+              if (ep !== S.epoch) return;
+            }
             setWaiting(false);
           }
           await runQueue(S.qPoll, phase);
@@ -794,12 +800,19 @@
         if (!hasWork()) break;
       }
     }
-    S.loopRunning = false;
     if (ep !== S.epoch) return;
+    S.loopRunning = false;
     setActivePhase("sleeping");
     if (!S.busy) tick("Loop idle - no pending work. Fire an operation to wake it.", false);
   }
-  function kickLoop(){ if (!S.loopRunning) runLoop(); }
+  function kickLoop() {
+    // Let the simulated callback finish registering all its work before draining queues.
+    if (S.loopRunning) return;
+    const ep = S.epoch;
+    queueMicrotask(() => {
+      if (ep === S.epoch) runLoop();
+    });
+  }
 
   // ============================================================
   //  OPERATION REGISTRATION (used by tour + free simulator)
