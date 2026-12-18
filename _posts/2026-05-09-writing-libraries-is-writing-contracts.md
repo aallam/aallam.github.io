@@ -1,8 +1,8 @@
 ---
-title: "Writing Libraries Is Writing Contracts"
+title: "API Design Lessons from Building Libraries"
 layout: post
 date: 2026-05-09 10:00
-description: "What maintaining open source libraries teaches about API design, documentation, compatibility, dependencies, releases, and user trust."
+description: "What building public libraries and SDKs taught me about binary compatibility, choosing defaults, and giving callers control."
 tag:
 - Libraries
 - Open Source
@@ -11,129 +11,63 @@ blog: true
 jemoji:
 ---
 
-Writing a library starts with code, but maintaining one is mostly about contracts.
+Building public libraries and SDKs has made me think twice about adding even one optional parameter.
 
-Users can build on every public function, type, default value, error message, dependency, and example. A change to any of them can force users to update their systems.
+People who need it can set it. Everyone else can ignore it. What could break?
 
-That took me time to appreciate. A library can be small and well tested. Once people use it, its design matters beyond its implementation. The API becomes a promise. The docs become a promise. The release process becomes a promise.
+## What am I shipping?
 
-Even private parts shape what users expect the library to provide.
+In an application, I can usually change a function and update its callers in the same pull request. With a library, most of those callers live in repositories I’ll never see.
 
-I have felt this while maintaining [`openai-kotlin`](https://github.com/aallam/openai-kotlin), smaller Kotlin libraries, and [`execbox`](https://github.com/aallam/execbox), which runs JavaScript with access to tools chosen by the host. The projects differ in size and purpose, but each has users whose code needs to keep working.
+Suppose I add a timeout to a Kotlin function.
 
-<div class="text-center" markdown="1">
-![Library contracts between maintainers and users][0]{:width="90%"}
-</div>
+```kotlin
+// Before
+fun connect(url: String)
 
-## Public API is more than types
+// After
+fun connect(
+    url: String,
+    timeoutMs: Long = 5_000
+)
+```
 
-It is tempting to think of public API as the functions, classes, interfaces, and packages a library exposes. That is only the visible part.
+The existing Kotlin call `connect(url)` still compiles. If I rebuild the app in CI, all my tests might pass.
 
-The real API also includes behavior:
+But on the JVM, I ship bytecode. An app compiled against the old JAR looks for a method that takes one argument. Swap in the new JAR without recompiling the app and that lookup fails with a `NoSuchMethodError`.
 
-- what happens when input is missing,
-- whether calls are lazy or eager,
-- which errors are thrown and when,
-- whether ordering is stable,
-- how cancellation works,
-- how retries, timeouts, and defaults behave,
-- which platforms are supported,
-- which values are accepted even if the type allows more.
+That’s the difference between [source and binary compatibility](https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html#avoid-adding-arguments-to-existing-api-functions). When the library and its callers are always rebuilt together from source, there’s no old binary to link against the new library. The source still has to compile and the behavior still matters.
 
-Users learn those details from your implementation, docs, examples, and tests. If the behavior is useful, they will depend on it. If the behavior is accidental, they may still depend on it.
+I can keep the original method and have it call the new one with the default timeout. If the old timeout was five seconds, I’ve preserved both the signature and the behavior.
 
-This changes how you maintain the code. Within an application, you can often update an internal function and its callers together. With a library, you do not control the callers. They live in other repositories and follow other release schedules. You may only hear about them when something breaks.
+For a stable API under [Semantic Versioning](https://semver.org/), breaking changes require a major release. But a new version number doesn’t make migration any easier. I’d rather deprecate the old API, show the smallest change needed to replace it, and leave unrelated changes for another day.
 
-Users rarely depend on your API exactly as you imagined. They combine it with unfamiliar frameworks and run it on platforms you may not test. They also rely on edge cases that solve real problems for them.
+## How much should I decide for the caller?
 
-That does not mean every behavior must be frozen forever. It means public behavior should be intentional. If something is not meant to be stable, do not expose it casually. If something is stable, test it like a contract.
+Even when I can add an option safely, I still have to decide whether I should.
 
-## Keep the public API small
+Jake Wharton gave me a useful way to think about this in [Slope-intercept library design](https://jakewharton.com/slope-intercept-library-design/). The intercept is how much you have to learn to get started. The slope is how quickly the complexity grows as your needs change.
 
-The easiest API to maintain is the one you did not publish.
+A one-line API is great until changing a timeout means rewriting your networking code. At the other extreme, I don’t want to learn about retry policies, proxies, and HTTP engines just to make my first request.
 
-This sounds obvious, but it is one of the most useful lessons in library design. Every public helper, option, overload, type alias, package path, and configuration hook creates future work. It may need documentation. It may need tests. It may need compatibility. It may limit a future internal design.
+I prefer to build the simple API out of components users can compose themselves.
 
-A small public API leaves room to improve the library without breaking users.
+In [`openai-kotlin`](https://github.com/aallam/openai-kotlin), you can create a client with just a token.
 
-A library can keep plenty of code private. That code can be renamed, split, optimized, or replaced without asking users to change anything. Removing a public API is harder because someone may already depend on it.
+```kotlin
+OpenAI(token)
+```
 
-This matters most when a project is young. You may not yet know whether users need a small building block or a complete workflow. Publishing too much too early turns guesses into promises you have to keep.
+That call builds an `OpenAIConfig` and passes it to `OpenAI(config)`. If you already have an HTTP engine you want to use, you can build that configuration yourself.
 
-I saw this while preparing `execbox` for a stable API. Experimental runtime packages had grown around the core idea, so I removed them before 1.0. I kept `@execbox/core` for execution and tool-provider interfaces. I kept `@execbox/quickjs` for running code in QuickJS. The cleanup caused short-term disruption. It reduced what users must learn and what I must support.
+```kotlin
+val config = OpenAIConfig(
+    token = token,
+    engine = engine
+)
+OpenAI(config)
+```
 
-Start with the smallest useful API, then add to it when real usage shows a need. When users keep working around the API, find out why. An internal option does not need to become public just because it already exists.
+You’ve taken over one decision. You still get all the other defaults.
 
-Small surfaces also make documentation and examples better. A library that can be explained with a few concepts is easier to adopt, easier to debug, and easier to trust.
-
-## Docs are part of the contract
-
-Documentation is not a decoration around the library. For many users, it is the library.
-
-The first example teaches them what the maintainers consider normal. The getting-started page shows the usual setup and first successful call. The advanced guide tells them which use cases are expected. The upgrade guide tells them whether changes are predictable. Missing docs tell them where the contract is weak.
-
-This is why examples matter so much. Users copy them. They build habits from them. If the example skips error handling, people will skip error handling. If it uses an unstable internal helper, people will use that helper. If it shows a pattern that only works in a narrow environment, users will assume the library failed when it does not work elsewhere.
-
-Docs also help maintainers make decisions. If a behavior is hard to explain, the API may need work. If a feature needs five paragraphs of exceptions, it may be doing too much. Writing down what the library is for can help decide which features belong in it.
-
-The best docs do not need to cover every implementation detail. They need to make a few things clear:
-
-- what the library is for,
-- what the main path looks like,
-- which guarantees users can rely on,
-- where the boundaries are,
-- how to upgrade when those boundaries move.
-
-Writing the docs often reveals a confusing API, a vague type name, or a feature that does not fit the rest of the library.
-
-## Make upgrades predictable
-
-Every breaking change asks users to spend time upgrading. Sometimes that work is worth it: a confusing API can cost more over time than a clear migration. Before 1.0, libraries especially need room to fix design mistakes.
-
-A breaking change should solve a clear problem and come with migration notes. Keep unrelated changes out of the upgrade path, and explain why the work is worth doing.
-
-Marking an API as deprecated gives users time to replace it before removal. The notice should answer three questions:
-
-- what should users do instead,
-- when does the old path go away,
-- why is the change worth making.
-
-For projects that follow [Semantic Versioning](https://semver.org/), version numbers help, but they are not enough. SemVer allows the public API to change during `0.y.z` and requires a major-version increase for incompatible API changes after `1.0`. Users still need to know what changed and how to update their code.
-
-Compatibility also covers supported platforms, runtime versions, generated code, dependency versions, data formats, package names, module paths, and error behavior. These may look like internal details until users build on them.
-
-## Dependencies become user dependencies
-
-When users install your library, they also inherit its required runtime dependencies and the packages those dependencies need.
-
-That does not mean libraries should have no dependencies. Good dependencies can reduce bugs, improve standards compliance, and let maintainers focus on the library's actual purpose. But dependencies carry costs that are different in a library than in an application.
-
-An application chooses its own runtime, deployment target, bundle size, dependency policy, and upgrade schedule. A library runs in environments its maintainer does not control. A transitive dependency can affect build time, binary size, cold start, platform support, security reviews, licensing, and version resolution.
-
-Ask whether the benefit is worth the cost to users. Sometimes it is. In other cases, an optional integration, a separate package, or a little more local code can spare users a dependency they do not need.
-
-Dependencies also shape maintenance. An API client may need generated types to keep up with an API. A library supporting several platforms needs dependencies that work on those platforms. A library that runs other code needs to account for how its dependencies handle permissions, cleanup, and memory.
-
-## Maintenance is product work
-
-Maintaining a library includes helping people adopt, understand, upgrade, and debug it. Issues, pull requests, release notes, examples, CI, package metadata, and error messages are all part of that work.
-
-That means choosing clear names and keeping releases easy to understand. Sometimes I turn down a feature that would make the API harder to use.
-
-A maintainer has to balance different kinds of pressure:
-
-- new users want the simplest possible start,
-- advanced users want ways to handle unusual cases,
-- contributors want their use cases accepted,
-- existing users want stability,
-- the maintainer wants the codebase to remain workable.
-
-Those goals can conflict. Decide which uses the library supports best, and make that choice clear.
-
-For me, this is the hard part of maintaining libraries. I must support old decisions while users migrate, yet leave room to improve the design.
-
-Users should know what the API does, what an upgrade asks of them, and where to look when something fails. A small API, clear docs, and well-explained releases make that possible.
-
-Reusable code is the beginning. The real work is making it safe for other people to build on.
-
-[0]: {{ site.url }}/assets/images/blog/library_contract.svg
+Every public building block is another contract. My test for the design is to write two examples. How simple is the first call? When someone outgrows a default, how much of that first example can they keep?
