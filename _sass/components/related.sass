@@ -4,12 +4,37 @@
     margin: 10rem 0 0rem
 
 .reading-navigation
-    margin: tokens.$space-7 0 0
+    display: flex
+    align-items: center
+    gap: tokens.$space-5
+    margin-top: 3rem
+
+    &::before,
+    &::after
+        content: ""
+        flex: 1
+        height: 1px
+        background: #dedad6
 
     > a
         display: inline-flex
         align-items: center
+        gap: tokens.$space-1
         min-height: 44px
+        font-weight: 600
+        text-decoration: none
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference)
+            > span
+                transition: transform .18s ease
+
+            &:hover > span
+                transform: translateX(4px)
 
         &:focus-visible
-            outline-color: tokens.$color-accent
+            outline: 2px solid tokens.$color-accent
+
+    + .author
+        border-top: 0
+        margin-top: 0
+        padding-top: tokens.$space-6
