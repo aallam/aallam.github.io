@@ -29,6 +29,10 @@ layout: page
 
 {{ content | replace: '<table', '<div class="table-scroll"><table' | replace: '</table>', '</table></div>' }}
 
+{% if content contains '<pre' %}
+    <script defer src="{{ '/assets/js/copy-code.js' | relative_url }}"></script>
+{% endif %}
+
 {% if site.related %}
     {% include related.html %}
 {% endif %}
