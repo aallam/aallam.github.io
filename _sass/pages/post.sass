@@ -98,6 +98,48 @@
     pre code
         font-size: inherit
 
+    .table-scroll
+        overflow-x: auto
+        margin-block: tokens.$space-6
+
+        table
+            width: 100%
+            border-collapse: collapse
+            color: tokens.$color-prose
+            font-size: 1.8rem
+            line-height: 1.4
+            text-align: left
+
+        th, td
+            padding: tokens.$space-3 tokens.$space-4
+            border-bottom: 1px solid tokens.$color-border
+            vertical-align: middle
+
+            &:first-child
+                padding-left: 0
+
+            &:last-child
+                padding-right: 0
+
+        th
+            font-family: tokens.$fontUi
+            font-size: 1.5rem
+            font-weight: 600
+            color: tokens.$color-text-strong
+            text-align: inherit
+            vertical-align: bottom
+            border-bottom-color: #c9c4be
+
+        td strong
+            color: tokens.$color-accent
+
+        @media #{tokens.$below}
+            table
+                font-size: 1.65rem
+
+            th, td
+                padding: 1rem tokens.$space-2
+
     > .reading-navigation
         font-family: tokens.$fontUi
         font-size: 1.6rem
