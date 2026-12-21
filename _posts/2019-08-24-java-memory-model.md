@@ -98,10 +98,10 @@ class PublishedAnswer {
 
 A reader can see `ready == false` before publication. If it reads the published `true`, it must also see the earlier `answer = 42`, assuming no other writes race with `answer`. `volatile` does not make compound operations such as `count++` atomic.
 
-<div class="text-center" markdown="1">
-![Volatile Synchronization][2]
+<figure class="text-center">
+<iframe src="{{ '/assets/diagrams/jmm-volatile.html' | relative_url }}" title="Volatile publication happens-before diagram" style="width: 100%; aspect-ratio: 48 / 25; border: 0" loading="lazy"></iframe>
 <figcaption class="caption">The write to the volatile flag publishes earlier writes to a reader that observes the flag.</figcaption>
-</div>
+</figure>
 
 ### Synchronized
 
@@ -148,10 +148,10 @@ class ThreadLifeCycle {
 
 The start edge publishes `42` to the worker. The successful join edge publishes the worker's `43` to the caller.
 
-<div class="text-center" markdown="1">
-![Thread Life-cycle][4]
+<figure class="text-center">
+<iframe src="{{ '/assets/diagrams/jmm-thread-lifecycle.html' | relative_url }}" title="Thread start and join happens-before diagram" style="width: 100%; aspect-ratio: 8 / 5; border: 0" loading="lazy"></iframe>
 <figcaption class="caption">Actions before start reach the worker. Worker actions reach a thread after successful join.</figcaption>
-</div>
+</figure>
 
 ### Final field semantics
 
@@ -237,5 +237,3 @@ A reader that observes the new reference also sees its initialized element. Muta
 * [Java 8 JLS, final field semantics](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html#jls-17.5)
 
 [0]: {{ site.url }}/assets/images/blog/cart-observing-wrong.png
-[2]: {{ site.url }}/assets/images/blog/volatile_sync.png
-[4]: {{ site.url }}/assets/images/blog/thread_lifecycle.png
