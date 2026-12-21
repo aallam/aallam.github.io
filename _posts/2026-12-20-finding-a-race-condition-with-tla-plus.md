@@ -16,15 +16,19 @@ Could that happen if every write succeeded and nothing expired?
 
 I built a small model to find out. It has one configuration key, one update and three readers. I’ll use **V1** for the original setting (`en`) and **V2** for the new one (`fr`). The numbers tell us which value came first.
 
-The application stores the configuration in PostgreSQL and caches it in Redis. On a cache miss, it reads the setting from PostgreSQL, caches a copy and returns it.
+In this example, the application stores the configuration in PostgreSQL and caches it in Redis. On a cache miss, it reads the setting from PostgreSQL, caches a copy and returns it. The model describes this simplified design, not a particular deployed application.
 
 ## What should a read promise?
 
 Here’s the rule I want. Once a reader has seen V2, **any read that starts afterwards must return V2**. A request already in flight can still return V1.
 
+That rule applies across readers, not just to repeated reads by the same person. It is the contract I’m choosing to investigate here; a system that only promises eventual freshness might accept a stale read for longer.
+
 That’s why I need three readers. One holds on to the old setting, another sees the update, and the third tells me whether we’ve gone backwards.
 
-I used [TLA+](https://lamport.azurewebsites.net/video/videos.html) to describe the steps each reader and the writer can take. TLC, the model checker, explores different orders of those steps. The rule I want to hold in every reachable state is called an *invariant*.
+I used [TLA+](https://lamport.azurewebsites.net/video/videos.html) to describe the steps each reader and the writer can take. TLC, the model checker, explores different orders of those steps, including orders I might miss when writing a test by hand. The rule I want to hold in every reachable state is called an *invariant*.
+
+The model has one key, one update from V1 to V2, and three readers that each make one request. The writer saves to the database before publishing V2 to the cache. Each modeled step happens atomically; requests can interleave between steps. These choices define what TLC can explore, so a result depends on how well they match the system we care about.
 
 The most important modeling decision was where to let another request take a turn. Consider a cache miss.
 
@@ -39,6 +43,8 @@ What if the language changes between those first two lines? If I model the whole
 ## Which read breaks the rule?
 
 TLC found a way for the old setting to come back in seven steps. Watch what happens while A is holding the value it fetched from PostgreSQL.
+
+This is a counterexample in the model: it shows that the modeled design permits this ordering, not that a particular production system has experienced it.
 
 <figure style="margin: 1.5em auto; max-width: min(100%, 56rem)">
 {% include diagrams/cache-sequence.svg %}
@@ -161,7 +167,7 @@ Could the same thing happen in code? I used two promises to pause A after the da
 <details markdown="1">
 <summary style="display: list-item; cursor: pointer; color: #4b0082">Reproduce the failed assertion in Node.js</summary>
 
-Save this as `cache-race.mjs`. The two stores are variables in memory. This tests the ordering without relying on network delays or a running database.
+Save this as `cache-race.mjs`. The two stores are variables in memory. This tests the ordering without relying on network delays or a running database; it does not test the behavior of a PostgreSQL and Redis deployment.
 
 ```js
 // A late cache fill makes a later read go backward
@@ -222,6 +228,11 @@ That would stop A from overwriting V2 in the first sequence. I changed the model
 
 This time the writer saved V2 in PostgreSQL but hadn’t reached Redis yet. B checked the empty cache. Before B could fetch the setting, A filled the cache with V1. B fetched V2 from PostgreSQL, saw the cache was full and skipped the fill. B returned V2. C got English again.
 
-When I allowed entries to expire, TLC found another way through. In the original sequence, let V2 expire just after B reads it. Now A can fill the empty cache with V1. That requires A to outlive the cache entry, something the model allows.
+<figure style="margin: 1.5em auto; max-width: min(100%, 56rem)">
+{% include diagrams/cache-conditional-fill.svg %}
+<figcaption style="top: 0; margin-top: 1rem; font-size: 1.5rem">B returns V2, but the cache keeps V1.</figcaption>
+</figure>
+
+When I allowed entries to expire, TLC found another way through. In the original sequence, let V2 expire just after B reads it. Now A can fill the empty cache with V1. That requires A to outlive the cache entry, something the model allows. Whether that can happen in a real system depends on its cache TTL and request timeouts.
 
 A regression test for the first sequence would pass. Rerunning the invariant showed me what I’d missed. I’d stopped an old read from overwriting a new value. I’d also stopped a new read from replacing an old one.
