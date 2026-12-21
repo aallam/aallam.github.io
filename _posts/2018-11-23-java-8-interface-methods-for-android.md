@@ -3,7 +3,6 @@ title: "Java 8 Interface Methods for Android"
 layout: post
 date: 2018-11-23 18:07
 description: "Explore Java 8 interface features for Android development: default methods, static methods, and functional interfaces with practical examples."
-image: /assets/images/blog/android_desugar.png
 tag:
 - Java
 - Android
@@ -11,11 +10,12 @@ blog: true
 jemoji:
 ---
 
-<div class="text-center" markdown="1">
-![Java 8 language feature support using desugar bytecode transformations.][0]{:width="75%"}
+<style>.android-desugaring { container-type: inline-size } .android-desugaring-frame { width: 100%; aspect-ratio: 30 / 7; border: 0 } @container (max-width: 480px) { .android-desugaring-frame { aspect-ratio: 10 / 7 } }</style>
+
+<figure class="text-center android-desugaring">
+<iframe src="{{ '/assets/diagrams/android-desugaring.html' | relative_url }}" title="Java source to DEX diagram" class="android-desugaring-frame" loading="lazy"></iframe>
 <figcaption class="caption">Java 8 language feature support using desugar bytecode transformations.</figcaption>
-</div>
-<br/>
+</figure>
 
 Recently, I enjoyed reading a [blog post][1] by Jake Wharton about how Android supports Java 8 features using D8.
 
@@ -236,7 +236,6 @@ hello from static
 * [Android’s Java 8 Support][1]
 * [Dalvik bytecode][2]
 
-[0]: {{ site.url }}/assets/images/blog/android_desugar.png
 [1]: https://jakewharton.com/androids-java-8-support
 [2]: https://source.android.com/devices/tech/dalvik/dalvik-bytecode
 [3]: https://gist.github.com/Aallam/0e6de2591ece329fb6ade9fb98bef444
