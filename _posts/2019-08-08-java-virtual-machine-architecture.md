@@ -3,7 +3,6 @@ title: "JVM Architecture"
 layout: post
 date: 2019-08-08 16:16
 description: "Complete guide to Java Virtual Machine architecture: class loading, memory areas, execution engine, JIT compiler, and garbage collection explained."
-image: /assets/images/blog/JVM.png
 tag:
 - Java
 - JVM
@@ -11,20 +10,16 @@ blog: true
 jemoji:
 ---
 
-<div class="text-center" markdown="1">
-![Java][0]{:width="50%"}
-</div>
-
 This article describes the Java 8 JVM specification and the Java 8 HotSpot implementation. Other JVMs can make different implementation choices.
 
 Java source files become portable bytecode when `javac` compiles them. A JVM loads the resulting `.class` files and executes their instructions. HotSpot can interpret bytecode or compile frequently used code into native machine code.
 
 The [JVM specification](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html) defines an abstract machine. It leaves memory layout, garbage collection, and native-code optimization to implementations.
 
-<div class="text-center" markdown="1">
-![JVM Architecture][1]{:width="75%"}
+<figure class="text-center">
+<iframe src="{{ '/assets/diagrams/jvm-architecture.html' | relative_url }}" title="Java 8 JVM architecture diagram" style="width: 100%; aspect-ratio: 120 / 59; border: 0" loading="lazy"></iframe>
 <figcaption class="caption">Java 8 JVM architecture overview. The diagram illustrates an implementation. The specification does not require this layout.</figcaption>
-</div>
+</figure>
 
 ## 1. Class Loader Subsystem
 
@@ -40,10 +35,10 @@ In Java 8 HotSpot, class loaders find class definitions and create their runtime
 
 You can also define a custom class loader. Parent delegation is the usual pattern, but custom loaders can choose different behavior.
 
-<div class="text-center" markdown="1">
-![Java Class Loaders][3]
+<figure class="text-center">
+<iframe src="{{ '/assets/diagrams/jvm-class-loaders.html' | relative_url }}" title="Java 8 class-loader hierarchy diagram" style="width: 100%; aspect-ratio: 8 / 3; border: 0" loading="lazy"></iframe>
 <figcaption class="caption">Typical Java 8 HotSpot class-loader hierarchy.</figcaption>
-</div>
+</figure>
 
 ### 1.2. Linking
 
@@ -79,9 +74,10 @@ The heap holds class instances and arrays. All JVM threads share it. Each instan
 
 Each JVM thread has its own JVM stack. A method call creates a frame with local variables, an operand stack, and information needed for return and dynamic linking. The frame disappears when the call completes normally or abruptly.
 
-<div class="text-center" markdown="1">
-![JVM Stack Configuration][2]
-</div>
+<figure class="text-center">
+<iframe src="{{ '/assets/diagrams/jvm-stack-frame.html' | relative_url }}" title="JVM stack and method frame diagram" style="width: 100%; aspect-ratio: 3 / 1; border: 0" loading="lazy"></iframe>
+<figcaption class="caption">A thread’s JVM stack contains a frame for each active method call.</figcaption>
+</figure>
 
 A stack can have a fixed or dynamic size. Excessive call depth can cause `StackOverflowError`. A JVM can throw `OutOfMemoryError` if it cannot create or expand a stack.
 
@@ -150,8 +146,3 @@ These commands and `-XX` options describe the Java 8 HotSpot toolchain. Availabi
 * [Java 8 JVM specification: runtime data areas](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5)
 * [Java 8 JVM specification: loading, linking, and initialization](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-5.html)
 * [JVM Internals](http://blog.jamesdbloom.com/JVMInternals.html)
-
-[0]: {{ site.url }}/assets/images/blog/JVM.png
-[1]: {{ site.url }}/assets/images/blog/JVM_Architecture.png
-[2]: {{ site.url }}/assets/images/blog/JVM_stack_configuration.png
-[3]: {{ site.url }}/assets/images/blog/java_class_loaders.png
