@@ -3,7 +3,6 @@ title: "Java Memory Model"
 layout: post
 date: 2019-08-24 14:42
 description: "Deep dive into Java Memory Model covering sequential consistency, happens-before relationships, volatile, synchronized, and concurrency optimization patterns."
-image: /assets/images/blog/cart-observing-wrong.png
 tag:
 - Java
 - JVM
@@ -11,17 +10,11 @@ blog: true
 jemoji:
 ---
 
-<div class="text-center" markdown="1">
-![Java][0]{:width="50%"}
-</div>
+When two threads access the same variable, the order in which one thread sees the other’s changes matters. Without the right synchronization, a thread can observe surprising values, even if each thread’s code looks straightforward.
 
-## The problem
+The [Java 8 memory model](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html) defines which values a read may see and what guarantees synchronization provides. It describes language guarantees, independent of a particular processor cache or JIT compiler.
 
-A **data race** occurs when two conflicting accesses to one variable lack a happens-before ordering. At least one access writes the variable. A program with a data race can observe values that surprise a reader who expects one shared execution order.
-
-The [Java 8 memory model](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html) defines which values a read may see. It describes language guarantees, independent of a particular processor cache or JIT compiler.
-
-### Sequential consistency
+## Sequential consistency
 
 Within one thread, execution must preserve the behavior that Java assigns to that thread. Across threads, a correctly synchronized program appears sequentially consistent. A racy program does not receive that guarantee.
 
@@ -45,7 +38,7 @@ class Reorder {
 
 A reader can observe `bar == 1` without a guarantee that it sees `foo == 1`. The memory model permits this result because neither access establishes a happens-before edge. Do not interpret the example as a claim about a specific cache operation.
 
-### 1.3 Atomicity
+## Atomicity
 
 Most single variable reads and writes are atomic. Under Java 8, a non-`volatile` `long` or `double` access may be treated as two 32-bit accesses. A `volatile` access to either type is atomic.
 
@@ -74,6 +67,8 @@ A happens-before relation joins program order with synchronization rules. If a w
 ### Building blocks
 
 Program order connects earlier actions to later actions within one thread. Synchronization adds edges across threads, including volatile write-to-read, monitor unlock-to-lock, thread start, and successful thread join. Happens-before is transitive: if A precedes B and B precedes C, A precedes C.
+
+A **data race** occurs when two threads access the same variable, at least one access is a write, and neither access happens-before the other. A program with a data race can observe values that surprise a reader who expects one shared execution order.
 
 ### Volatile
 
@@ -235,5 +230,3 @@ A reader that observes the new reference also sees its initialized element. Muta
 * [Java 8 JLS, Chapter 17: Threads and Locks](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html)
 * [Java 8 JLS, happens-before order](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html#jls-17.4.5)
 * [Java 8 JLS, final field semantics](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html#jls-17.5)
-
-[0]: {{ site.url }}/assets/images/blog/cart-observing-wrong.png
