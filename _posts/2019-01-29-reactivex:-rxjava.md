@@ -13,12 +13,6 @@ blog: true
 jemoji:
 ---
 
-<div class="text-center" markdown="1">
-![ReactiveX][0]{:width="25%"}
-<figcaption class="caption">Reactive Extensions (ReactiveX)</figcaption>
-</div>
-<br/>
-
 > **Update note:** I wrote this series for RxJava 2.x in 2019. RxJava 3.x changed some APIs. See the [RxJava 3.x migration guide](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-3.0) when using that version.
 
 I enjoyed Thomas Nield's [Learning RxJava][1]. These are my notes on RxJava 2.
@@ -116,7 +110,6 @@ This is a comprehensive guide to RxJava organized by topic. Follow the links bel
 
 _These Kotlin examples use RxJava directly. [RxKotlin][5] offers Kotlin-specific extensions._
 
-[0]: {{ site.url }}/assets/images/blog/reactivex.png
 [1]: https://www.amazon.com/Learning-RxJava-Thomas-Nield/dp/1787120422
 [2]: http://reactivex.io/documentation
 [3]: https://github.com/ReactiveX/RxJava

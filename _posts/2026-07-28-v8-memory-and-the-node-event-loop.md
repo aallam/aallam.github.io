@@ -9,6 +9,7 @@ tag:
 - Garbage Collection
 - Event Loop
 blog: true
+archived: true
 jemoji:
 ---
 
