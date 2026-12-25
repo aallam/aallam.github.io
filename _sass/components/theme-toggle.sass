@@ -41,6 +41,14 @@ html[data-theme="dark"] .theme-toggle
     .theme-toggle-icon--sun
         display: block
 
+@media (prefers-color-scheme: dark)
+    html:not([data-theme="light"]) .theme-toggle
+        .theme-toggle-icon--moon
+            display: none
+
+        .theme-toggle-icon--sun
+            display: block
+
 @media #{tokens.$tablet}
     .theme-toggle
         top: 2.1rem

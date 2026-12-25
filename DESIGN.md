@@ -151,9 +151,9 @@ The `status-*` colors belong to archived/unlisted badges. Syntax highlighting, M
 
 ### Dark theme
 
-White remains the site default, including on a reader's first visit when the operating system prefers dark. The optional dark theme uses a warm charcoal canvas and is selected by `data-theme="dark"` on the root element. The small icon toggle in the upper right switches between the two themes and stores only the dark override.
+The site follows the operating system color scheme by default. The optional dark theme uses a warm charcoal canvas. A stored `light` or `dark` value on `data-theme` pins an explicit override; an absent attribute means the page follows the system. The small icon toggle in the upper right switches away from the rendered theme and removes the stored override when the target matches the current system preference.
 
-All runtime color values live as semantic custom properties in `_sass/base/theme.sass`. Light values are on `:root`; dark overrides are scoped to `:root[data-theme="dark"]` inside `@media screen`, so print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
+All runtime color values live as semantic custom properties in `_sass/base/theme.sass`. Light values are on `:root`; dark overrides apply for an explicit dark override and for the system dark preference when no explicit light override exists, inside `@media screen`. Print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -223,9 +223,9 @@ Uppercase text links have no resting underline. Hover reveals a fine underline; 
 
 ### Theme toggle
 
-A single icon button sits at the top-right edge, aligned with the navigation and separated from its links. It is a 36px borderless target with an 18px stroke icon, metadata ink at rest, heading ink plus a faint indigo wash on hover or keyboard focus, and the shared focus outline. Light mode shows a moon; dark mode shows a sun.
+A single icon button sits at the top-right edge, aligned with the navigation and separated from its links. It is a 36px borderless target with an 18px stroke icon, metadata ink at rest, heading ink plus a faint indigo wash on hover or keyboard focus, and the shared focus outline. The resolved light theme shows a moon; the resolved dark theme shows a sun.
 
-The button starts hidden and is revealed only after JavaScript initializes it. Its accessible label and title announce the next action, `Switch to dark theme` or `Switch to light theme`. The button scrolls with the document and is hidden in print. With JavaScript unavailable, the page remains light and the control stays hidden.
+The button starts hidden and is revealed only after JavaScript initializes it. Its accessible label and title announce the next action, `Switch to dark theme` or `Switch to light theme`. Without a stored override, operating system theme changes update the page, icon, and label live. The button scrolls with the document and is hidden in print. With JavaScript unavailable, the page still follows the system preference and the control stays hidden.
 
 ### Article rows
 
@@ -263,6 +263,7 @@ Navigation transitions run for 180ms; article rows and portrait interactions use
 - **Do** retain keyboard focus indicators and the reduced-motion guard on the header entrance.
 - **Do** keep code, status, alerts, and diagrams semantically distinct from the general accent.
 - **Do** add or change runtime colors in `_sass/base/theme.sass` and consume them through semantic custom properties.
+- **Do** default to the operating system color scheme and let the toggle store only an explicit light or dark override.
 
 ### Don't:
 
@@ -270,4 +271,3 @@ Navigation transitions run for 180ms; article rows and portrait interactions use
 - **Don't** use the portrait hover shadow as a resting surface treatment.
 - **Don't** promote standalone explainer palettes into the shared site palette.
 - **Don't** treat synthesized tonal ramps or unimplemented form controls as existing design tokens or components.
-- **Don't** switch the initial page theme with `prefers-color-scheme` while white remains the product default.

@@ -1,60 +1,99 @@
 export const THEME_STORAGE_KEY = "theme";
 
 /**
- * Connect the theme toggle to the root theme attribute, color-scheme meta, and local storage.
+ * Connect the theme toggle to the root theme attribute, color-scheme meta, storage, and system preference.
  *
- * Initialization reads the stored preference without writing it. Clicking the button writes the
- * dark override or removes the key for light. Storage access failures still allow the theme to
- * change for the current page. Storage events synchronize other tabs without writing back.
+ * With no stored value the page follows the operating system. Clicking the button switches away
+ * from the rendered theme and stores the target only when it differs from the system preference;
+ * returning to the system preference removes the stored key. Initialization does not write.
+ * Storage failures still allow a page-local override. Storage events synchronize other tabs
+ * without writing back, and system changes update the UI while no override is stored.
  *
  * @param {object} options
- * @param {HTMLElement} options.root - Element that receives the data-theme attribute.
+ * @param {HTMLElement} options.root - Root element that receives or clears data-theme.
  * @param {HTMLMetaElement} options.meta - color-scheme meta element kept in sync with the root.
  * @param {HTMLButtonElement} options.button - Toggle button to reveal and update.
  * @param {Storage | null} options.storage - Persistent storage, or null when unavailable.
  * @param {Window | null} options.events - Event target that emits storage events.
- * @param {(theme: "light" | "dark") => void} [options.notify] - Called after each applied theme.
+ * @param {(query: string) => MediaQueryList} options.matchMedia - Resolves the system color scheme.
+ * @param {(theme: "light" | "dark") => void} [options.notify] - Called after each applied resolved theme.
  */
-export function initThemeToggle({ root, meta, button, storage, events, notify = () => {} }) {
+export function initThemeToggle({
+  root,
+  meta,
+  button,
+  storage,
+  events,
+  matchMedia,
+  notify = () => {},
+}) {
+  const systemDarkQuery = matchMedia("(prefers-color-scheme: dark)");
+  let storedTheme = readStoredTheme();
+
+  function normalizeTheme(value) {
+    return value === "light" || value === "dark" ? value : null;
+  }
+
   function readStoredTheme() {
     try {
-      return storage?.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+      return normalizeTheme(storage?.getItem(THEME_STORAGE_KEY));
     } catch {
-      return "light";
+      return null;
     }
   }
 
-  function writeTheme(theme) {
+  function writeStoredTheme(theme) {
     try {
-      if (theme === "dark") {
-        storage?.setItem(THEME_STORAGE_KEY, "dark");
+      if (theme) {
+        storage?.setItem(THEME_STORAGE_KEY, theme);
       } else {
         storage?.removeItem(THEME_STORAGE_KEY);
       }
     } catch {
-      // The theme still changes for this page when persistence is unavailable.
+      // The override still applies for this page when persistence is unavailable.
     }
   }
 
-  function applyTheme(theme) {
-    const isDark = theme === "dark";
-    const nextAction = isDark ? "Switch to light theme" : "Switch to dark theme";
+  function systemTheme() {
+    return systemDarkQuery.matches ? "dark" : "light";
+  }
 
-    root.dataset.theme = isDark ? "dark" : "light";
-    meta.content = isDark ? "dark" : "light";
+  function resolvedTheme() {
+    return storedTheme ?? systemTheme();
+  }
+
+  function applyTheme() {
+    const theme = resolvedTheme();
+    const nextAction = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+
+    if (storedTheme) {
+      root.dataset.theme = storedTheme;
+    } else {
+      delete root.dataset.theme;
+    }
+
+    meta.content = storedTheme ?? "light dark";
     button.hidden = false;
     button.setAttribute("aria-label", nextAction);
     button.title = nextAction;
-    notify(isDark ? "dark" : "light");
+    notify(theme);
   }
 
-  applyTheme(readStoredTheme());
+  applyTheme();
 
   button.addEventListener("click", () => {
-    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+    const currentTheme = resolvedTheme();
+    const targetTheme = currentTheme === "dark" ? "light" : "dark";
 
-    writeTheme(nextTheme);
-    applyTheme(nextTheme);
+    storedTheme = targetTheme === systemTheme() ? null : targetTheme;
+    writeStoredTheme(storedTheme);
+    applyTheme();
+  });
+
+  systemDarkQuery.addEventListener("change", () => {
+    if (!storedTheme) {
+      applyTheme();
+    }
   });
 
   events?.addEventListener("storage", (event) => {
@@ -62,6 +101,7 @@ export function initThemeToggle({ root, meta, button, storage, events, notify = 
       return;
     }
 
-    applyTheme(event.newValue === "dark" ? "dark" : "light");
+    storedTheme = normalizeTheme(event.newValue);
+    applyTheme();
   });
 }

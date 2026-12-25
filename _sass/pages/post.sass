@@ -421,3 +421,11 @@
 
         .mermaid-variant--dark
             display: block
+
+@media screen and (prefers-color-scheme: dark)
+    :root:not([data-theme="light"]) .post > .mermaid
+        .mermaid-variant--light
+            display: none
+
+        .mermaid-variant--dark
+            display: block
