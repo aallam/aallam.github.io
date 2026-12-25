@@ -8,6 +8,15 @@ layout: compress
     <meta charset="utf-8">
     <meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1">
     <meta name=viewport content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="color-scheme"]').content = "dark";
+        }
+      } catch (_) {}
+    </script>
 
     <meta name=author content="{{ site.name }}">
 
@@ -50,34 +59,102 @@ layout: compress
 
     {% include icons.html %}    
 
+    <script type="module">
+        import { initThemeToggle } from "{{ '/assets/js/theme-toggle.js' | relative_url }}";
+
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const button = document.querySelector("[data-theme-toggle]");
+
+        if (meta && button) {
+            let storage = null;
+            try {
+                storage = window.localStorage;
+            } catch (_) {}
+
+            initThemeToggle({
+                root: document.documentElement,
+                meta,
+                button,
+                storage,
+                events: window,
+                notify: (theme) => {
+                    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+                },
+            });
+        }
+    </script>
+
     {% if page.mermaid %}
     <script type="module">
         import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.14.0/dist/mermaid.esm.min.mjs";
-        const css = getComputedStyle(document.documentElement);
-        const color = (name) => css.getPropertyValue(name).trim();
 
-        mermaid.initialize({
-            startOnLoad: true,
-            securityLevel: "loose",
-            theme: "base",
-            themeVariables: {
+        const diagrams = Array.from(document.querySelectorAll("pre.mermaid"), (element) => {
+            const source = element.textContent;
+            const light = document.createElement("div");
+            const dark = document.createElement("div");
+            light.className = "mermaid-variant mermaid-variant--light";
+            dark.className = "mermaid-variant mermaid-variant--dark";
+            element.replaceChildren(light, dark);
+            return { source, light, dark };
+        });
+
+        const tokenScope = document.createElement("div");
+        tokenScope.hidden = true;
+        document.body.append(tokenScope);
+
+        function themeVariables(theme) {
+            tokenScope.dataset.mermaidTheme = theme;
+            const css = getComputedStyle(tokenScope);
+            const color = (name) => css.getPropertyValue(name).trim();
+
+            return {
                 primaryColor: color("--mermaid-primary"),
                 primaryTextColor: color("--mermaid-primary-text"),
                 primaryBorderColor: color("--mermaid-primary-border"),
                 lineColor: color("--mermaid-primary-border"),
                 secondaryColor: color("--mermaid-secondary"),
                 secondaryTextColor: color("--mermaid-secondary-text"),
+                secondaryBorderColor: color("--mermaid-secondary-border"),
                 tertiaryColor: color("--mermaid-tertiary"),
                 tertiaryTextColor: color("--mermaid-tertiary-text"),
-                background: color("--color-paper"),
+                tertiaryBorderColor: color("--mermaid-tertiary-border"),
+                background: color("--mermaid-surface"),
                 mainBkg: color("--mermaid-primary"),
                 secondBkg: color("--mermaid-secondary"),
                 tertiaryBkg: color("--mermaid-tertiary"),
                 clusterBkg: color("--mermaid-cluster-bg"),
                 clusterBorder: color("--mermaid-cluster-border"),
                 fontFamily: "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+            };
+        }
+
+        const themeVariablesByTheme = {
+            light: themeVariables("light"),
+            dark: themeVariables("dark"),
+        };
+        tokenScope.remove();
+
+        async function renderDiagrams() {
+            for (const theme of ["light", "dark"]) {
+                mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: "loose",
+                    theme: "base",
+                    themeVariables: themeVariablesByTheme[theme],
+                });
+
+                for (const [index, diagram] of diagrams.entries()) {
+                    try {
+                        const { svg } = await mermaid.render(`mermaid-${theme}-${index}`, diagram.source);
+                        diagram[theme].innerHTML = svg;
+                    } catch (error) {
+                        console.error(`Unable to render ${theme} Mermaid diagram`, error);
+                    }
+                }
             }
-        });
+        }
+
+        renderDiagrams();
     </script>
     {% endif %}
 

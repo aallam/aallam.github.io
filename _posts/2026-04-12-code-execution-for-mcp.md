@@ -44,9 +44,6 @@ flowchart LR
     C2 --> R2["Return another result"]
     R2 --> M
 
-    classDef model fill:#efe7ff,stroke:#6a3fd4,color:#20113a
-    classDef catalog fill:#fff3d6,stroke:#d1a11f,color:#4f3200
-    classDef tool fill:#d8f3ef,stroke:#1b8c7a,color:#0f3c36
     class M model
     class T catalog
     class C1,R1,C2,R2 tool

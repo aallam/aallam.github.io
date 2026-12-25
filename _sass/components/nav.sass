@@ -19,7 +19,7 @@
             align-items: center
             justify-content: center
             padding: 0.5rem 0 0.95rem
-            color: tokens.$color-text-subtle
+            color: var(--color-ink-body)
             font-family: tokens.$fontUi
             font-weight: 500
             font-size: 1.28rem
@@ -35,41 +35,41 @@
                 right: 0
                 bottom: 0.18rem
                 height: 1px
-                background: #d8d0c6
+                background: var(--color-rule-strong)
                 transform: scaleX(0)
                 transform-origin: left center
                 transition: transform 180ms ease, background 180ms ease
 
             &:hover
-                color: tokens.$color-text-strong
+                color: var(--color-ink-heading)
 
             &:hover:after
                 transform: scaleX(1)
 
             &:focus-visible
-                color: tokens.$color-text-strong
-                outline: 2px solid rgba(tokens.$color-accent, 0.18)
+                color: var(--color-ink-heading)
+                outline: 2px solid var(--color-focus-ring-subtle)
                 outline-offset: 0.7rem
                 border-radius: 2px
 
             &:focus-visible:after
                 transform: scaleX(1)
-                background: tokens.$color-text-strong
+                background: var(--color-ink-heading)
 
             &[aria-current="page"]
-                color: tokens.$color-text-strong
+                color: var(--color-ink-heading)
                 font-weight: 600
 
             &[aria-current="page"]:after
                 transform: scaleX(1)
-                background: tokens.$color-text-strong
+                background: var(--color-ink-heading)
 
 .nav
     position: absolute
     top: 2.6rem
-    right: 2.8rem
+    right: 8rem
     z-index: 100
-    max-width: calc(100% - 3.4rem)
+    max-width: calc(100% - 8.6rem)
 
     > .list
         gap: 1.6rem
@@ -91,7 +91,7 @@
 @media #{tokens.$tablet}
     .nav
         top: 2.1rem
-        right: 2.2rem
+        right: 7.4rem
 
     .nav-home
         margin-top: 3.2rem
@@ -105,7 +105,8 @@
 @media #{tokens.$mobile}
     .nav
         top: 1.6rem
-        right: 1.7rem
+        right: 6.3rem
+        max-width: calc(100% - 6.9rem)
 
         > .list
             gap: 1.2rem

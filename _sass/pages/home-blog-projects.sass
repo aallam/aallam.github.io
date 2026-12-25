@@ -6,7 +6,7 @@
     margin-top: 125px
 
     > .list
-        border-top: 1px solid tokens.$color-border
+        border-top: 1px solid var(--color-rule)
         margin-top: 30px
         padding-top: 40px
         position: relative
@@ -16,13 +16,13 @@
             content: " "
             width: 7px
             height: 7px
-            border: tokens.$color-border 1px solid
+            border: var(--color-rule) 1px solid
             position: absolute
             top: -5px
             left: 50%
             margin-left: -5px
-            background: #FFF
-            box-shadow: #FFF 0 0 0 5px
+            background: var(--color-paper)
+            box-shadow: var(--color-paper) 0 0 0 5px
             border-radius: 3px
 
 .home > .list,
@@ -59,14 +59,14 @@
             font-size: 2.8rem
 
     > .item:hover > .url > .title
-        color: tokens.$color-accent
+        color: var(--color-accent)
 
     > .item:hover > .url,
     > .item:focus-within > .url
-        background: rgba(tokens.$color-accent, 0.035)
+        background: var(--color-accent-wash)
 
     > .item:focus-within > .url > .title
-        color: tokens.$color-accent
+        color: var(--color-accent)
 
     .date
         display: block
@@ -81,7 +81,7 @@
         letter-spacing: 0.1em
         text-transform: uppercase
         float: right
-        color: tokens.$color-text-muted
+        color: var(--color-ink-meta)
         text-align: right
         transition: all ease-in-out .2s
 
@@ -92,10 +92,10 @@
             margin-bottom: 0.8rem
 
     .item:hover .url .date
-        color: tokens.$color-text-subtle
+        color: var(--color-ink-body)
 
     .item:focus-within .url .date
-        color: tokens.$color-text-subtle
+        color: var(--color-ink-body)
 
 .projects > .list > .item > .url
     > .title
@@ -111,8 +111,8 @@
     margin-top: clamp(7.2rem, 13vh, 12.5rem)
 
     ::selection
-        color: tokens.$color-accent
-        background: rgba(tokens.$color-accent, 0.12)
+        color: var(--color-accent)
+        background: var(--color-accent-wash-strong)
 
     > .header-home
         > .link
@@ -152,10 +152,10 @@
         box-sizing: border-box
 
         &:focus-visible
-            outline-color: tokens.$color-accent
+            outline-color: var(--color-accent)
 
     :where(a):focus-visible
-        outline-color: tokens.$color-accent
+        outline-color: var(--color-accent)
 
     > .header-home.animated
         animation: none

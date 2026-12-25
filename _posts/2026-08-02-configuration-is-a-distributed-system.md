@@ -61,9 +61,6 @@ flowchart TB
     Web -->|startup check passes| Ready["Web signs events"]
     Worker["Worker has no key reference"] -->|shared startup check fails| Failed["Worker exits"]
 
-    classDef stored fill:#e8f1ff,stroke:#2f5da8,color:#102a43
-    classDef working fill:#d8f3ef,stroke:#1b8c7a,color:#0f3c36
-    classDef broken fill:#fff0eb,stroke:#c45b3b,color:#552615
     class Source,Secret stored
     class Web,Ready working
     class Worker,Failed broken

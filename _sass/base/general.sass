@@ -2,57 +2,17 @@
 
 body, html
   font-size: 62.5%
-
-:root
-  --color-ink-body: #{tokens.$color-text-subtle}
-  --color-ink-heading: #{tokens.$color-text-strong}
-  --color-ink-meta: #{tokens.$color-text-muted}
-  --color-accent: #{tokens.$color-accent}
-  --color-rule: #{tokens.$color-border}
-  --color-paper: #fff
-  --code-comment: #706f63
-  --code-heading: #686868
-  --code-output: #686868
-  --code-prompt: #555555
-  --code-name: #333333
-  --code-name-accent: teal
-  --code-name-builtins: #006f94
-  --code-keyword-accent: #800080
-  --code-type: #445588
-  --code-number: #007b7b
-  --code-string: #dd1144
-  --code-string-symbol: #990073
-  --code-function: #990000
-  --code-tag: navy
-  --code-regex: #009926
-  --code-whitespace: #bbbbbb
-  --code-error-text: #a61717
-  --code-error-bg: #e3d2d2
-  --code-diff-text: #000000
-  --code-diff-delete-bg: #ffdddd
-  --code-diff-delete-highlight: #ffaaaa
-  --code-diff-insert-bg: #ddffdd
-  --code-diff-insert-highlight: #aaffaa
-  --code-generic-bg: #eaf2f5
-  --mermaid-primary: #efe7ff
-  --mermaid-primary-text: #20113a
-  --mermaid-primary-border: #6a3fd4
-  --mermaid-secondary: #d8f3ef
-  --mermaid-secondary-text: #0f3c36
-  --mermaid-tertiary: #fff3d6
-  --mermaid-tertiary-text: #4f3200
-  --mermaid-cluster-bg: #f7f7fb
-  --mermaid-cluster-border: #d3d5df
+  overflow-x: clip
 
 body
   font: 400 1.7rem/1.68 tokens.$fontSans
-  color: tokens.$color-text-subtle
+  color: var(--color-ink-body)
   -webkit-font-smoothing: antialiased
   text-rendering: optimizeLegibility
 
 h1, h2, h3, h4
   font-family: tokens.$fontDisplay
-  color: tokens.$color-text-strong
+  color: var(--color-ink-heading)
   font-weight: 500
   letter-spacing: -0.03em
   line-height: 1.08
@@ -75,19 +35,19 @@ h4
   letter-spacing: -0.02em
 
 a
-  color: tokens.$color-accent
+  color: var(--color-accent)
   text-decoration: underline
   text-decoration-thickness: 0.08em
   text-underline-offset: 0.14em
 
 :where(a, button, [role="button"]):focus-visible
-  outline: 2px solid rgba(tokens.$color-accent, 0.24)
+  outline: 2px solid var(--color-focus-ring)
   outline-offset: 0.25rem
   border-radius: 2px
 
 p
   line-height: 1.72
-  color: tokens.$color-prose
+  color: var(--color-ink-prose)
   font-weight: 400
   margin-bottom: 1.95rem
   text-wrap: pretty
@@ -95,7 +55,7 @@ p
 
 strong
   font-weight: 600
-  color: tokens.$color-text-strong
+  color: var(--color-ink-heading)
 
 ul,
 ol
@@ -105,7 +65,7 @@ ol
   li
     line-height: 1.72
     font-weight: 400
-    color: tokens.$color-prose
+    color: var(--color-ink-prose)
     text-wrap: pretty
     overflow-wrap: anywhere
 
@@ -130,7 +90,7 @@ figcaption
   width: 100%
   text-align: center
   font-size: 1.25rem
-  color: tokens.$color-text-muted
+  color: var(--color-ink-meta)
   font-family: tokens.$fontUi
   font-weight: 500
   letter-spacing: 0.08em
@@ -142,10 +102,10 @@ figcaption
 blockquote
   padding: 0 0 0 2rem
   margin: 3rem 0
-  border-left: 2px solid #ddd6cb
+  border-left: 2px solid var(--color-rule-quote)
 
   p
-    color: tokens.$color-text-strong
+    color: var(--color-ink-heading)
     font-size: 1.9rem
     line-height: 1.7
 
@@ -153,7 +113,7 @@ hr
   border: none
   height: 1px
   margin: 5rem auto
-  background: #eee
+  background: var(--color-rule-subtle)
   width: 100%
 
 figure.highlight
@@ -174,8 +134,8 @@ tt
   font-style: normal
   font-variant-ligatures: none
   line-height: 1
-  color: tokens.$color-text-strong
-  background: #f5f4f2
+  color: var(--color-ink-heading)
+  background: var(--color-surface-subtle)
   padding: 0.1em 0.22em
   border-radius: 3px
   -webkit-box-decoration-break: clone
@@ -194,8 +154,8 @@ pre
   font-size: 1.5rem
   line-height: 1.6
   overflow: auto
-  background: #fff
-  border: 1px solid tokens.$color-border
+  background: var(--color-code-surface)
+  border: 1px solid var(--color-rule)
   border-radius: 2px
 
 .wrapper-normal,

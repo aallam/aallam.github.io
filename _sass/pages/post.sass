@@ -12,8 +12,10 @@
 
         > .nav
             position: static
-            max-width: none
+            box-sizing: border-box
+            max-width: 100%
             margin-bottom: 8rem
+            padding-right: 4.8rem
             text-align: right
 
             > .list
@@ -33,7 +35,7 @@
 
     > .date,
     > .post-tags
-        color: tokens.$color-text-muted
+        color: var(--color-ink-meta)
         font-family: tokens.$fontUi
         font-weight: 500
         font-size: 1.4rem
@@ -67,8 +69,8 @@
         font-family: tokens.$fontUi
         font-size: 1.2rem
         font-weight: 500
-        background: tokens.$color-border
-        color: tokens.$color-text-subtle
+        background: var(--color-rule)
+        color: var(--color-ink-body)
         letter-spacing: 0.02em
         margin: 3px 1px
         text-decoration: none
@@ -80,9 +82,9 @@
         font-family: tokens.$fontUi
         font-size: 1.1rem
         font-weight: 600
-        background: #f7f0e2
-        color: #5b4519
-        border: 1px solid #d9c6a1
+        background: var(--color-status-bg)
+        color: var(--color-status-ink)
+        border: 1px solid var(--color-status-rule)
         letter-spacing: 0.1em
         margin: 3px 1px
         text-decoration: none
@@ -104,9 +106,9 @@
         grid-template-columns: minmax(0, 1fr) auto
         margin-bottom: 1.75em
         font-size: 1.5rem
-        border: 1px solid tokens.$color-border
+        border: 1px solid var(--color-rule)
         border-radius: 2px
-        background: var(--color-paper)
+        background: var(--color-code-surface)
 
         > pre
             margin: 0
@@ -124,12 +126,12 @@
             border: 4px solid transparent
             border-radius: 10px
             background: transparent padding-box
-            color: tokens.$color-text-muted
+            color: var(--color-ink-meta)
             cursor: pointer
 
             &:is(:hover, :focus-visible)
-                color: tokens.$color-accent
-                background-color: #f2eef6
+                color: var(--color-accent)
+                background-color: var(--color-control-hover)
 
         > [role="status"]:not(:empty), > button::before
             position: absolute
@@ -137,10 +139,10 @@
             top: 0.5rem
             pointer-events: none
             font: 1.4rem/1.4 tokens.$fontUi
-            color: var(--color-paper)
+            color: var(--color-code-tooltip-ink)
             padding: 0.5rem 0.9rem
             border-radius: 6px
-            background: #39363e
+            background: var(--color-code-tooltip-bg)
 
             @media #{tokens.$mobile}
                 top: auto
@@ -166,14 +168,14 @@
         table
             width: 100%
             border-collapse: collapse
-            color: tokens.$color-prose
+            color: var(--color-ink-prose)
             font-size: 1.8rem
             line-height: 1.4
             text-align: left
 
         th, td
             padding: tokens.$space-3 tokens.$space-4
-            border-bottom: 1px solid tokens.$color-border
+            border-bottom: 1px solid var(--color-rule)
             vertical-align: middle
 
             &:first-child
@@ -186,13 +188,13 @@
             font-family: tokens.$fontUi
             font-size: 1.5rem
             font-weight: 600
-            color: tokens.$color-text-strong
+            color: var(--color-ink-heading)
             text-align: inherit
             vertical-align: bottom
-            border-bottom-color: #c9c4be
+            border-bottom-color: var(--color-rule-emphasis)
 
         td strong
-            color: tokens.$color-accent
+            color: var(--color-accent)
 
         @media #{tokens.$below}
             table
@@ -209,7 +211,7 @@
     > ul a,
     > ol a,
     > blockquote a
-        color: tokens.$color-prose
+        color: var(--color-ink-prose)
         text-decoration-thickness: 0.09em
         text-underline-offset: 0.16em
         transition: color .18s ease, text-decoration-color .18s ease
@@ -222,18 +224,26 @@
     > ol a:focus-visible,
     > blockquote a:hover,
     > blockquote a:focus-visible
-        color: tokens.$color-accent
+        color: var(--color-accent)
 
     > .title-image
         max-height: 120px
         display: block
         margin: 0 auto
 
+    > p img,
+    > ul img,
+    > ol img,
+    > figure img,
+    > div img,
+    > img
+        background: var(--color-media-paper)
+
     > .mermaid
         margin: 3rem 0
         padding: 1.5rem
-        background: #fafafd
-        border: 1px solid #e6e8f0
+        background: var(--mermaid-surface)
+        border: 1px solid var(--mermaid-container-border)
         border-radius: 12px
         overflow-x: auto
 
@@ -243,26 +253,70 @@
             height: auto
             margin: 0 auto
 
+        .mermaid-variant--dark
+            display: none
+
+        .model
+            .label-container
+                fill: var(--mermaid-primary) !important
+                stroke: var(--mermaid-primary-border) !important
+
+            .nodeLabel
+                color: var(--mermaid-primary-text) !important
+
+        .catalog
+            .label-container
+                fill: var(--mermaid-tertiary) !important
+                stroke: var(--mermaid-tertiary-border) !important
+
+            .nodeLabel
+                color: var(--mermaid-tertiary-text) !important
+
+        .tool,
+        .working
+            .label-container
+                fill: var(--mermaid-secondary) !important
+                stroke: var(--mermaid-secondary-border) !important
+
+            .nodeLabel
+                color: var(--mermaid-secondary-text) !important
+
+        .stored
+            .label-container
+                fill: var(--mermaid-info) !important
+                stroke: var(--mermaid-info-border) !important
+
+            .nodeLabel
+                color: var(--mermaid-info-text) !important
+
+        .broken
+            .label-container
+                fill: var(--mermaid-danger) !important
+                stroke: var(--mermaid-danger-border) !important
+
+            .nodeLabel
+                color: var(--mermaid-danger-text) !important
+
     > .markdown-alert
-        --markdown-alert-color: #{tokens.$color-accent}
+        --markdown-alert-color: var(--color-accent)
         margin: 3rem 0
         padding: .6rem 1.6rem
         border-left: .25em solid var(--markdown-alert-color)
 
         &.markdown-alert-note
-            --markdown-alert-color: #0969da
+            --markdown-alert-color: var(--color-alert-note)
 
         &.markdown-alert-tip
-            --markdown-alert-color: #1a7f37
+            --markdown-alert-color: var(--color-alert-tip)
 
         &.markdown-alert-important
-            --markdown-alert-color: #8250df
+            --markdown-alert-color: var(--color-alert-important)
 
         &.markdown-alert-warning
-            --markdown-alert-color: #9a6700
+            --markdown-alert-color: var(--color-alert-warning)
 
         &.markdown-alert-caution
-            --markdown-alert-color: #cf222e
+            --markdown-alert-color: var(--color-alert-caution)
 
         .markdown-alert-title
             display: flex
@@ -285,7 +339,7 @@
 
         > p
             margin: .8rem 0
-            color: tokens.$color-prose
+            color: var(--color-ink-prose)
             font-size: inherit
             line-height: 1.65
             text-wrap: pretty
@@ -301,7 +355,7 @@
             display: block
             width: 100%
             height: 800px
-            border: 1px solid #d4dae5
+            border: 1px solid var(--color-frame-rule)
             border-radius: 10px
 
         .interactive-explainer-mobile
@@ -320,18 +374,18 @@
                 flex-direction: column
                 gap: .8rem
                 padding: 2rem
-                background: #fafafd
-                border: 1px solid #d4dae5
+                background: var(--color-surface)
+                border: 1px solid var(--color-frame-rule)
                 border-radius: 10px
 
                 strong
-                    color: tokens.$color-text-strong
+                    color: var(--color-ink-heading)
                     font-family: tokens.$fontUi
                     font-size: 1.8rem
                     line-height: 1.25
 
                 > span:not(.interactive-explainer-mobile__eyebrow)
-                    color: tokens.$color-text-muted
+                    color: var(--color-ink-meta)
                     font-family: tokens.$fontUi
                     font-size: 1.4rem
                     line-height: 1.45
@@ -339,8 +393,8 @@
                 a
                     align-self: flex-start
                     margin-top: .4rem
-                    color: #fff
-                    background: tokens.$color-accent
+                    color: var(--color-on-accent)
+                    background: var(--color-accent)
                     border-radius: 6px
                     padding: .9rem 1.2rem
                     font-family: tokens.$fontUi
@@ -349,13 +403,21 @@
                     text-decoration: none
 
                     &:focus-visible
-                        outline: 3px solid tokens.$color-accent
+                        outline: 3px solid var(--color-accent)
                         outline-offset: 3px
 
             .interactive-explainer-mobile__eyebrow
-                color: tokens.$color-accent
+                color: var(--color-accent)
                 font-family: tokens.$fontMonospace
                 font-size: 1rem
                 font-weight: 500
                 letter-spacing: .1em
                 text-transform: uppercase
+
+@media screen
+    :root[data-theme="dark"] .post > .mermaid
+        .mermaid-variant--light
+            display: none
+
+        .mermaid-variant--dark
+            display: block

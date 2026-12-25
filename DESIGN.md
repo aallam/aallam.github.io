@@ -121,7 +121,7 @@ components:
 
 The site is quiet and editorial: expressive serif headings, restrained navigation, and room to read. Newsreader gives titles their character; Source Sans 3 carries the explanations and interface labels. Components feel refined and restrained.
 
-Hierarchy comes from type, spacing, and fine rules. Indigo marks interactions, small uppercase labels support scanning, and ordinary surfaces stay flat. Implementation sources are `_sass/base/variables.sass`, `_sass/base/general.sass`, the component and page styles in `_sass/`, and `_layouts/default.html`.
+Hierarchy comes from type, spacing, and fine rules. Indigo marks interactions, small uppercase labels support scanning, and ordinary surfaces stay flat. Implementation sources are `_sass/base/theme.sass`, `_sass/base/variables.sass`, `_sass/base/general.sass`, the component and page styles in `_sass/`, and `_layouts/default.html`.
 
 **Key Characteristics:**
 
@@ -148,6 +148,26 @@ Deep Indigo supplies the interaction accent against White Paper and a small set 
 - **Pale Rule** (`rule`): dividers, code borders, and tag backgrounds.
 
 The `status-*` colors belong to archived/unlisted badges. Syntax highlighting, Markdown alert variants, and Mermaid diagrams have purpose-specific palettes in the source; they are not extra site-wide accents. Standalone interactive explainers under `assets/files/` have independent styles.
+
+### Dark theme
+
+White remains the site default, including on a reader's first visit when the operating system prefers dark. The optional dark theme uses a warm charcoal canvas and is selected by `data-theme="dark"` on the root element. The small icon toggle in the upper right switches between the two themes and stores only the dark override.
+
+All runtime color values live as semantic custom properties in `_sass/base/theme.sass`. Light values are on `:root`; dark overrides are scoped to `:root[data-theme="dark"]` inside `@media screen`, so print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Paper | `#fff` | `#151413` |
+| Code or raised surface | `#fff` / `#fafafd` | `#1b1916` |
+| Heading ink | `#222` | `#f1ece3` |
+| Body ink | `#666` | `#bbb4a8` |
+| Metadata ink | `#6b6b6b` | `#a39b8e` |
+| Prose ink | `#3f3b36` | `#d8d0c5` |
+| Accent | `#4b0082` | `#bda7ff` |
+| Rule | `#ededed` | `#302d28` |
+| Status background / ink / rule | `#f7f0e2` / `#5b4519` / `#d9c6a1` | `#352a15` / `#e8c983` / `#6b5526` |
+
+Authored raster images, SVG files referenced through `<img>`, iframe diagram documents under `assets/diagrams/`, and interactive explainers under `assets/files/` keep their original palettes. Content images receive a white media backing so transparent artwork remains legible. Inline SVG diagrams included in a post and Mermaid diagrams follow the page theme.
 
 The sidecar's tonal ramps are synthesized preview aids, not additional implementation tokens.
 
@@ -201,6 +221,12 @@ Thin horizontal rules recur between lists, author information, and the footer. L
 
 Uppercase text links have no resting underline. Hover reveals a fine underline; keyboard focus adds an outline and reveals the rule. The current page uses darker text, weight 600, and a persistent underline. Home navigation has a centered variant; internal navigation sits at the upper right with reduced gaps and type on mobile.
 
+### Theme toggle
+
+A single icon button sits at the top-right edge, aligned with the navigation and separated from its links. It is a 36px borderless target with an 18px stroke icon, metadata ink at rest, heading ink plus a faint indigo wash on hover or keyboard focus, and the shared focus outline. Light mode shows a moon; dark mode shows a sun.
+
+The button starts hidden and is revealed only after JavaScript initializes it. Its accessible label and title announce the next action, `Switch to dark theme` or `Switch to light theme`. The button scrolls with the document and is hidden in print. With JavaScript unavailable, the page remains light and the control stays hidden.
+
 ### Article rows
 
 Rows are open text links, not raised cards. Titles turn indigo on hover or focus within, and the row gains the faint indigo background recorded in `article-row-hover`. Dates remain smaller, uppercase, and secondary. The entire row is a link.
@@ -236,6 +262,7 @@ Navigation transitions run for 180ms; article rows and portrait interactions use
 - **Do** keep navigation selection visible and article links recognizable without hover.
 - **Do** retain keyboard focus indicators and the reduced-motion guard on the header entrance.
 - **Do** keep code, status, alerts, and diagrams semantically distinct from the general accent.
+- **Do** add or change runtime colors in `_sass/base/theme.sass` and consume them through semantic custom properties.
 
 ### Don't:
 
@@ -243,3 +270,4 @@ Navigation transitions run for 180ms; article rows and portrait interactions use
 - **Don't** use the portrait hover shadow as a resting surface treatment.
 - **Don't** promote standalone explainer palettes into the shared site palette.
 - **Don't** treat synthesized tonal ramps or unimplemented form controls as existing design tokens or components.
+- **Don't** switch the initial page theme with `prefers-color-scheme` while white remains the product default.

@@ -63,7 +63,7 @@ What if C had read just before A refilled the cache? TLC can explore both orders
 </figure>
 
 <details markdown="1">
-<summary style="display: list-item; cursor: pointer; color: #4b0082">Run the TLA+ model and inspect the trace</summary>
+<summary style="display: list-item; cursor: pointer; color: var(--color-accent)">Run the TLA+ model and inspect the trace</summary>
 
 Save both files alongside `tla2tools.jar` from the [TLA+ tools v1.7.4 release](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4). I used Java 21.0.2 and TLC 2.19.
 
@@ -165,7 +165,7 @@ For the next two experiments, set `OnlyIfEmpty` to `TRUE` and rerun. Then keep i
 Could the same thing happen in code? I used two promises to pause A after the database read and release it once B had returned. The database still held V2, but C got V1.
 
 <details markdown="1">
-<summary style="display: list-item; cursor: pointer; color: #4b0082">Reproduce the failed assertion in Node.js</summary>
+<summary style="display: list-item; cursor: pointer; color: var(--color-accent)">Reproduce the failed assertion in Node.js</summary>
 
 Save this as `cache-race.mjs`. The two stores are variables in memory. This tests the ordering without relying on network delays or a running database; it does not test the behavior of a PostgreSQL and Redis deployment.
 

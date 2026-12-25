@@ -1,0 +1,195 @@
+:root,
+[data-mermaid-theme="light"]
+  color-scheme: light
+  background: var(--color-paper)
+  --color-paper: #fff
+  --color-surface: #fafafd
+  --color-code-surface: #fff
+  --color-surface-subtle: #f5f4f2
+  --color-ink-heading: #222
+  --color-ink-body: #666
+  --color-ink-meta: #6b6b6b
+  --color-ink-prose: #3f3b36
+  --color-accent: #4b0082
+  --color-on-accent: #fff
+  --color-accent-wash: rgba(75, 0, 130, 0.035)
+  --color-accent-wash-strong: rgba(75, 0, 130, 0.12)
+  --color-focus-ring: rgba(75, 0, 130, 0.24)
+  --color-focus-ring-subtle: rgba(75, 0, 130, 0.18)
+  --color-control-hover: #f2eef6
+  --color-highlight-wash: rgba(39, 243, 106, 0.15)
+  --color-rule: #ededed
+  --color-rule-subtle: #eee
+  --color-rule-strong: #d8d0c6
+  --color-rule-soft: #dedad6
+  --color-rule-quote: #ddd6cb
+  --color-rule-emphasis: #c9c4be
+  --color-tooltip-bg: #222
+  --color-tooltip-ink: #fff
+  --color-code-tooltip-bg: #39363e
+  --color-code-tooltip-ink: #fff
+  --color-status-bg: #f7f0e2
+  --color-status-ink: #5b4519
+  --color-status-rule: #d9c6a1
+  --color-alert-note: #0969da
+  --color-alert-tip: #1a7f37
+  --color-alert-important: #8250df
+  --color-alert-warning: #9a6700
+  --color-alert-caution: #cf222e
+  --color-media-paper: #fff
+  --color-frame-rule: #d4dae5
+  --shadow-portrait: 0 0px 4px 0 rgba(0, 0, 0, 0.18), 0 0px 12px 0 rgba(0, 0, 0, 0.15)
+
+  --code-comment: #706f63
+  --code-heading: #686868
+  --code-output: #686868
+  --code-prompt: #555555
+  --code-name: #333333
+  --code-name-accent: teal
+  --code-name-builtins: #006f94
+  --code-keyword-accent: #800080
+  --code-type: #445588
+  --code-number: #007b7b
+  --code-string: #dd1144
+  --code-string-symbol: #990073
+  --code-function: #990000
+  --code-tag: navy
+  --code-regex: #009926
+  --code-whitespace: #bbbbbb
+  --code-error-text: #a61717
+  --code-error-bg: #e3d2d2
+  --code-diff-text: #000000
+  --code-diff-delete-bg: #ffdddd
+  --code-diff-delete-highlight: #ffaaaa
+  --code-diff-insert-bg: #ddffdd
+  --code-diff-insert-highlight: #aaffaa
+  --code-generic-bg: #eaf2f5
+
+  --mermaid-primary: #efe7ff
+  --mermaid-primary-text: #20113a
+  --mermaid-primary-border: #6a3fd4
+  --mermaid-secondary: #d8f3ef
+  --mermaid-secondary-text: #0f3c36
+  --mermaid-secondary-border: #1b8c7a
+  --mermaid-tertiary: #fff3d6
+  --mermaid-tertiary-text: #4f3200
+  --mermaid-tertiary-border: #d1a11f
+  --mermaid-info: #e8f1ff
+  --mermaid-info-text: #102a43
+  --mermaid-info-border: #2f5da8
+  --mermaid-success: #d8f3ef
+  --mermaid-success-text: #0f3c36
+  --mermaid-success-border: #1b8c7a
+  --mermaid-danger: #fff0eb
+  --mermaid-danger-text: #552615
+  --mermaid-danger-border: #c45b3b
+  --mermaid-cluster-bg: #f7f7fb
+  --mermaid-cluster-border: #d3d5df
+  --mermaid-surface: #fafafd
+  --mermaid-container-border: #e6e8f0
+
+  --diagram-ink: #222222
+  --diagram-muted: #69635e
+  --diagram-accent: #4b0082
+  --diagram-surface: #fff
+  --diagram-surface-alt: #f8f7f5
+  --diagram-border: #d6d1cb
+  --diagram-accent-surface: #f6f1fa
+
+@media screen
+  :root[data-theme="dark"],
+  [data-mermaid-theme="dark"]
+    color-scheme: dark
+    --color-paper: #151413
+    --color-surface: #1b1916
+    --color-code-surface: #1b1916
+    --color-surface-subtle: #25221e
+    --color-ink-heading: #f1ece3
+    --color-ink-body: #bbb4a8
+    --color-ink-meta: #a39b8e
+    --color-ink-prose: #d8d0c5
+    --color-accent: #bda7ff
+    --color-on-accent: #1b1233
+    --color-accent-wash: rgba(189, 167, 255, 0.08)
+    --color-accent-wash-strong: rgba(189, 167, 255, 0.18)
+    --color-focus-ring: rgba(189, 167, 255, 0.55)
+    --color-focus-ring-subtle: rgba(189, 167, 255, 0.45)
+    --color-control-hover: #2a2533
+    --color-highlight-wash: rgba(74, 222, 128, 0.16)
+    --color-rule: #302d28
+    --color-rule-subtle: #2b2824
+    --color-rule-strong: #4d463e
+    --color-rule-soft: #443d36
+    --color-rule-quote: #544c42
+    --color-rule-emphasis: #5c554b
+    --color-tooltip-bg: #e9e2d8
+    --color-tooltip-ink: #151413
+    --color-code-tooltip-bg: #e9e2d8
+    --color-code-tooltip-ink: #151413
+    --color-status-bg: #352a15
+    --color-status-ink: #e8c983
+    --color-status-rule: #6b5526
+    --color-alert-note: #79b8ff
+    --color-alert-tip: #56d364
+    --color-alert-important: #c297ff
+    --color-alert-warning: #e3b341
+    --color-alert-caution: #ff7b72
+    --color-media-paper: #fff
+    --color-frame-rule: #3a3746
+    --shadow-portrait: 0 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 12px 0 rgba(0, 0, 0, 0.35)
+
+    --code-comment: #948c80
+    --code-heading: #a8a095
+    --code-output: #a8a095
+    --code-prompt: #b7afa3
+    --code-name: #e4ded5
+    --code-name-accent: #6fd3c7
+    --code-name-builtins: #6cb6ff
+    --code-keyword-accent: #d2a8ff
+    --code-type: #9db7ff
+    --code-number: #6fd6c8
+    --code-string: #ff8f9e
+    --code-string-symbol: #e0a3ff
+    --code-function: #ff9d8a
+    --code-tag: #9bb8ff
+    --code-regex: #7bd88f
+    --code-whitespace: #5a554e
+    --code-error-text: #ff9a9a
+    --code-error-bg: #4a1f1f
+    --code-diff-text: #e8e1d8
+    --code-diff-delete-bg: #4b2222
+    --code-diff-delete-highlight: #6e2f2f
+    --code-diff-insert-bg: #1f3a2a
+    --code-diff-insert-highlight: #2c573d
+    --code-generic-bg: #222a2e
+
+    --mermaid-primary: #332650
+    --mermaid-primary-text: #f1eaff
+    --mermaid-primary-border: #b8a1ff
+    --mermaid-secondary: #173b36
+    --mermaid-secondary-text: #d9f5ef
+    --mermaid-secondary-border: #59c7b6
+    --mermaid-tertiary: #4a371b
+    --mermaid-tertiary-text: #ffe9bf
+    --mermaid-tertiary-border: #d8ac54
+    --mermaid-info: #1b2a44
+    --mermaid-info-text: #dbe8ff
+    --mermaid-info-border: #7aa7f0
+    --mermaid-success: #17352a
+    --mermaid-success-text: #d6f5e4
+    --mermaid-success-border: #57c28f
+    --mermaid-danger: #43211d
+    --mermaid-danger-text: #ffe1d9
+    --mermaid-danger-border: #ee8a71
+    --mermaid-cluster-bg: #1c1b24
+    --mermaid-cluster-border: #47455a
+    --mermaid-surface: #1b1916
+    --mermaid-container-border: #34313d
+
+    --diagram-ink: #f1ece3
+    --diagram-muted: #b5ada1
+    --diagram-accent: #bda7ff
+    --diagram-surface: #1b1916
+    --diagram-surface-alt: #24211d
+    --diagram-border: #3a352f
+    --diagram-accent-surface: #2a2140
