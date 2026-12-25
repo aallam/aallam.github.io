@@ -2,7 +2,7 @@
 title: "JVM Architecture"
 layout: post
 date: 2019-08-08 16:16
-description: "Complete guide to Java Virtual Machine architecture: class loading, memory areas, execution engine, JIT compiler, and garbage collection explained."
+description: "Overview of Java 8 JVM architecture: class loading, runtime data areas, execution, JIT compilation, garbage collection, and JNI in HotSpot."
 tag:
 - Java
 - JVM
@@ -10,139 +10,136 @@ blog: true
 jemoji:
 ---
 
-This article describes the Java 8 JVM specification and the Java 8 HotSpot implementation. Other JVMs can make different implementation choices.
+I wrote this article while learning how the JVM works. It describes the Java 8 JVM specification and the Java 8 HotSpot implementation; other JVMs can make different implementation choices. Java source files become portable bytecode when `javac` compiles them. A JVM loads the resulting `.class` files and executes their instructions. HotSpot can interpret bytecode or compile frequently used code into native machine code.
 
-Java source files become portable bytecode when `javac` compiles them. A JVM loads the resulting `.class` files and executes their instructions. HotSpot can interpret bytecode or compile frequently used code into native machine code.
-
-The [JVM specification](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html) defines an abstract machine. It leaves memory layout, garbage collection, and native-code optimization to implementations.
+The [JVM specification](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html) defines an abstract machine rather than a concrete implementation. It leaves decisions about memory layout, garbage collection, and native-code optimization to each implementation.
 
 <figure class="text-center">
+<div class="diagram-scroll">
 {% include diagrams/jvm-architecture.svg %}
-<figcaption class="caption">Java 8 JVM architecture overview. The diagram illustrates an implementation. The specification does not require this layout.</figcaption>
+</div>
+<figcaption class="caption">Java 8 JVM architecture overview. The diagram shows one implementation; the specification does not require this layout.</figcaption>
 </figure>
 
-## 1. Class Loader Subsystem
+## Class loading
 
-A class must be loaded, linked, and initialized before certain uses. These stages are distinct. Loading can also happen before a class is first used.
+A class goes through loading, linking, and initialization before it is used, although loading can happen earlier. The three stages are distinct, and the JVM may schedule them at different times.
 
-### 1.1. Loading
+### Loading
 
 In Java 8 HotSpot, class loaders find class definitions and create their runtime representation:
 
-* The **bootstrap loader** loads core Java classes, commonly from `rt.jar` in a Java 8 installation.
+* The **bootstrap loader** loads core Java classes from the bootstrap class path, which usually includes `rt.jar` in a Java 8 installation.
 * The **extension loader** searches extension directories after delegating to its parent.
 * The **application loader** searches the application class path after delegating to its parent.
-
-You can also define a custom class loader. Parent delegation is the usual pattern, but custom loaders can choose different behavior.
+* **Custom loaders** can choose different behavior. Parent delegation is the usual pattern, not a requirement, so the hierarchy above is typical rather than mandatory.
 
 <figure class="text-center">
+<div class="diagram-scroll">
 {% include diagrams/jvm-class-loaders.svg %}
+</div>
 <figcaption class="caption">Typical Java 8 HotSpot class-loader hierarchy.</figcaption>
 </figure>
 
-### 1.2. Linking
+### Linking
 
-**Verification** checks that a class file follows the format and bytecode rules. Invalid bytecode can cause a `VerifyError`.
+Linking connects the loaded class to the rest of the runtime in three stages:
 
-**Preparation** creates static fields with default values. It does not execute their Java initializers.
+| Stage | What happens | Key detail |
+| --- | --- | --- |
+| **Verification** | Checks that a class file is structurally correct and follows bytecode type rules. | Failure throws `VerifyError`. Basic file-format errors are caught earlier during loading. |
+| **Preparation** | Allocates storage for static fields and sets them to their default values. | Java initializers do not run yet. |
+| **Resolution** | Replaces symbolic references with direct references. | A JVM may resolve a reference when first needed instead of during initial linking. |
 
-**Resolution** turns symbolic references into runtime references. A JVM may resolve a reference when it first needs it, rather than resolving every reference during initial linking.
+### Initialization
 
-### 1.3. Initialization
+Initialization runs the class or interface initialization method, named `<clinit>` in bytecode, if it exists. For a class, the compiler builds this method from static field initializers and `static` blocks; interfaces can have `<clinit>` for field initializers but cannot contain `static` blocks. For example, `static int count = 42;` assigns `42` during initialization, after preparation first assigns `0`.
 
-Initialization runs the class or interface initialization method, named `<clinit>` in bytecode. The compiler combines static field initializers and `static` blocks into this method. For example, `static int count = 42;` assigns `42` during initialization, after preparation first assigns `0`.
+* **Triggers:** Creating an instance, invoking a static method, or accessing a nonconstant static field initializes the class or interface that declares the member. Reading a compile-time constant can avoid initialization.
+* **Object creation:** Instance field initializers and constructors run when an object is constructed. Cloning and deserialization can create objects without running them.
+* **Thread coordination:** The JVM coordinates initialization across threads, and a class or interface is initialized at most once per defining class loader. See the [initialization rules](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-5.html#jvms-5.5) for exact triggers, ordering, and failure behavior.
 
-Creating an instance, invoking a static method, or reading or writing a nonconstant static field can trigger class initialization. A class is initialized before its first instance is constructed. Instance field initializers and constructors run for each new object. `<clinit>` runs once per class initialization. Compile-time constant reads can avoid initialization.
+## Runtime data areas
 
-The JVM coordinates initialization across threads. See the [initialization rules](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-5.html#jvms-5.5) for precise triggers and ordering.
+The specification defines shared and per-thread data areas without prescribing their physical layout in memory.
 
-## 2. Runtime Data Areas
+| Area | Scope | Contents and details |
+| --- | --- | --- |
+| **Method area** | Shared | Per-class structures: runtime constant pool, field and method data, and method code. |
+| **Heap** | Shared | All class instances and arrays. Each instance has its own instance fields; a class has one set of static fields. |
+| **JVM stack** | Per thread | A stack of frames. Each method call creates a frame with local variables, an operand stack, and return and dynamic-linking information. The frame is removed when the call completes normally or abruptly. A stack can have a fixed size or grow dynamically; exceeding the stack limit throws `StackOverflowError`, and failure to create or expand a stack can throw `OutOfMemoryError`. |
+| **PC register** | Per thread | Identifies the current JVM instruction for a nonnative method. Its value is undefined while the thread executes a native method. |
+| **Native method stack** | Per thread | Used for native calls. The specification requires neither a separate native stack per Java thread nor a one-to-one mapping to operating-system threads; Java 8 HotSpot maps each Java thread to one native operating-system thread. |
 
-The specification defines shared and per-thread data areas. It does not prescribe their physical layout.
-
-### 2.1 Method Area (Shared)
-
-The method area holds per-class structures, including the runtime constant pool, field and method data, and method code. All JVM threads share it.
-
-**Metaspace** is HotSpot's Java 8 implementation choice for much class metadata. It uses native memory. Do not treat Metaspace as a second method area required by the specification. The exact placement of static field values is an implementation detail.
-
-### 2.2 Heap Area (Shared)
-
-The heap holds class instances and arrays. All JVM threads share it. Each instance has its own instance fields. A class has one set of static fields.
-
-### 2.3. Stack Area (Per thread)
-
-Each JVM thread has its own JVM stack. A method call creates a frame with local variables, an operand stack, and information needed for return and dynamic linking. The frame disappears when the call completes normally or abruptly.
+**Metaspace** is HotSpot's Java 8 implementation for most class metadata. It uses native memory; static fields and interned strings live in the Java heap. The specification leaves the placement of static field values to the implementation.
 
 <figure class="text-center">
+<div class="diagram-scroll">
 {% include diagrams/jvm-stack-frame.svg %}
+</div>
 <figcaption class="caption">A thread’s JVM stack contains a frame for each active method call.</figcaption>
 </figure>
 
-A stack can have a fixed or dynamic size. Excessive call depth can cause `StackOverflowError`. A JVM can throw `OutOfMemoryError` if it cannot create or expand a stack.
+## Execution engine
 
-### 2.4. PC Registers  (Per thread)
+### Interpreter and JIT compiler
 
-Each JVM thread has a program-counter register. For a nonnative method, it identifies the current JVM instruction. Its value is undefined while the thread executes a native method.
+The specification defines bytecode instruction behavior, while implementations choose how to execute it. HotSpot can run bytecode in two ways and moves from one to the other as code gets hot:
 
-### 2.5. Native Method Stack (Per thread)
+| Mode | How HotSpot uses it | Trade-off |
+| --- | --- | --- |
+| **Interpreter** | Executes bytecode as methods run. | Avoids initial compilation cost, but repeated execution costs more. |
+| **JIT compiler** | Profiles running code and compiles selected methods or loops into native machine code. | Compilation takes time, and compiled code can be replaced or deoptimized when assumptions change. |
 
-An implementation can use native method stacks for native calls. The specification does not require one operating-system thread or one separate native stack for every Java thread. Java 8 HotSpot commonly maps Java threads to native threads.
+A JIT compiler is an implementation choice, not a JVM requirement. Interpretation favors fast startup; compiled code favors long-running throughput.
 
-## 3. Execution Engine
+### Garbage collection
 
-The JVM executes bytecode instructions using these runtime data areas. The specification defines instruction behavior, while HotSpot chooses how to run it.
+* **Finding unreachable objects:** HotSpot's collectors use tracing, following references from roots such as live stack references and static fields.
+* **Reclaiming memory:** If no root reaches an object, the collector can reclaim its memory. Two objects that refer only to each other can both be reclaimed when no root reaches their cycle.
+* **Specification scope:** The JVM specification does not require garbage collection or prescribe an algorithm. HotSpot's collectors differ in pause time, throughput, and memory use, and HotSpot runs garbage collection on internal threads separate from bytecode execution.
 
-### 3.1. Interpreter
+## Native code
 
-HotSpot can interpret bytecode as a method runs. Interpretation avoids an initial compilation cost, but repeated execution can benefit from compiled code.
+* **JNI:** The Java Native Interface lets Java code call platform-specific native libraries, usually written in C or C++, and lets native code interact with the JVM.
+* **Responsibility:** Native code must manage its own memory and safety.
 
-### 3.2. Just-In-Time (JIT) Compiler
+> [!WARNING]
+> A native crash can terminate the JVM.
 
-HotSpot profiles running code and compiles selected methods or loops into native code. Compilation has a cost, so HotSpot makes adaptive decisions based on observed execution. Compiled code can later be replaced or deoptimized when assumptions change.
+## Threads
 
-This is an implementation strategy, not a requirement that every JVM use a JIT compiler. Interpretation and compilation have different startup and steady-state costs. Neither makes Java inherently slow.
+* **Application threads:** These threads execute Java code. The `main` thread invokes the program's `main` method, but other application threads are not necessarily created by it; a thread pool worker, for example, can create another thread.
+* **HotSpot internal threads:** Java 8 HotSpot uses internal threads for tasks such as JIT compilation and garbage collection. Their names and counts depend on configuration and collector, and the JVM specification does not require the same internal threads in every implementation.
 
-### 3.3. Garbage Collector
+## Summary
 
-A garbage collector traces references from roots, such as live stack references and static fields. It can reclaim an object when no root can reach it. Two objects that refer only to each other can both be reclaimed if no root reaches their cycle.
+* `javac` compiles source into portable bytecode.
+* A Java 8 JVM loads, verifies, and initializes classes, manages runtime data, and executes instructions.
+* HotSpot combines interpretation, JIT compilation, and garbage collection to balance startup time, throughput, pause time, and memory use.
 
-The JVM specification leaves the collection algorithm to the implementation. HotSpot's collectors differ in pause times, throughput, and memory use.
+## Useful commands
 
-## 4. Java Native Interface (JNI)
+These commands and `-XX` options describe the Java 8 HotSpot toolchain, and availability varies by JDK build. `jps` and `jcmd` only see processes that the tool can inspect on the local machine.
 
-JNI lets Java code call native libraries and lets native code interact with the JVM. Native code can have platform-specific behavior and needs its own safety checks.
+| Command | Purpose |
+| --- | --- |
+| `javac` | Compile Java source files. |
+| `javap -c ClassName` | Inspect bytecode instructions. |
+| `jps` | List instrumented HotSpot JVMs visible to the tool. |
+| `jcmd` | List visible Java processes and send diagnostic commands. |
+| `jcmd [PID] help` | List commands supported by that JVM. |
+| `jcmd [PID] GC.heap_dump <path>` | Write a heap dump. |
+| `jcmd [PID] Thread.print` | Print thread stacks. |
+| `-XX:+PrintCompilation` | Log HotSpot compilation activity. |
+| `-XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining` | Log HotSpot inlining decisions. |
 
-## 5. Native Method Libraries
+> [!WARNING]
+> `PrintInlining` is a diagnostic option and is not supported for production tuning.
 
-Native libraries contain platform-specific functions, often written in C or C++. JNI is one way to call them from Java.
-
-## 6. JVM Threads
-
-Application threads execute Java code. The `main` thread starts the program's `main` method, but other application threads need not be created directly by it. A thread pool worker, for example, can create another thread.
-
-Java 8 HotSpot also uses internal threads for work such as compilation and garbage collection. Its exact thread names and counts depend on configuration and collector. The JVM specification does not require the same internal threads in every implementation.
-
-## 7. Conclusion
-
-`javac` compiles source into bytecode. A Java 8 JVM loads and verifies that bytecode, manages runtime data, and executes instructions. HotSpot combines interpretation, JIT compilation, and garbage collection to balance startup, throughput, pauses, and memory use.
-
-## 8. Useful Commands
-
-* `javac`: compile Java source files.
-* `javap -c ClassName`: inspect bytecode instructions.
-* `jps`: list Java processes visible to the tool.
-* `jcmd`: list visible Java processes and send diagnostic commands.
-* `jcmd [PID] help`: list commands supported by that JVM.
-* `jcmd [PID] GC.heap_dump [PATH]`: write a heap dump.
-* `jcmd [PID] Thread.print`: print thread stacks.
-* `-XX:+PrintCompilation`: log HotSpot compilation activity.
-* `-XX:+PrintInlining`: log HotSpot inlining decisions when diagnostic options permit it.
-
-These commands and `-XX` options describe the Java 8 HotSpot toolchain. Availability can vary by JDK build.
-
-## 9. Sources
+## Sources
 
 * [Java 8 JVM specification: runtime data areas](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html#jvms-2.5)
 * [Java 8 JVM specification: loading, linking, and initialization](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-5.html)
-* [JVM Internals](http://blog.jamesdbloom.com/JVMInternals.html)
+* [JEP 122: Remove the Permanent Generation](https://openjdk.org/jeps/122)
+* [JVM Internals](https://blog.jamesdbloom.com/JVMInternals.html)

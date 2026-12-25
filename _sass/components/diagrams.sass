@@ -79,3 +79,12 @@
 
 .android-desugaring
     container-type: inline-size
+
+.post .diagram-scroll
+    max-width: 100%
+    overflow-x: auto
+    padding: 2px 0
+
+    svg.diagram--jvm
+        @media only screen and (max-width: 600px)
+            min-width: 600px
