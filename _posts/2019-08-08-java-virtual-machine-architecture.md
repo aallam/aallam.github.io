@@ -17,7 +17,7 @@ Java source files become portable bytecode when `javac` compiles them. A JVM loa
 The [JVM specification](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-2.html) defines an abstract machine. It leaves memory layout, garbage collection, and native-code optimization to implementations.
 
 <figure class="text-center">
-<iframe src="{{ '/assets/diagrams/jvm-architecture.html' | relative_url }}" title="Java 8 JVM architecture diagram" style="width: 100%; aspect-ratio: 120 / 59; border: 0" loading="lazy"></iframe>
+{% include diagrams/jvm-architecture.svg %}
 <figcaption class="caption">Java 8 JVM architecture overview. The diagram illustrates an implementation. The specification does not require this layout.</figcaption>
 </figure>
 
@@ -36,7 +36,7 @@ In Java 8 HotSpot, class loaders find class definitions and create their runtime
 You can also define a custom class loader. Parent delegation is the usual pattern, but custom loaders can choose different behavior.
 
 <figure class="text-center">
-<iframe src="{{ '/assets/diagrams/jvm-class-loaders.html' | relative_url }}" title="Java 8 class-loader hierarchy diagram" style="width: 100%; aspect-ratio: 8 / 3; border: 0" loading="lazy"></iframe>
+{% include diagrams/jvm-class-loaders.svg %}
 <figcaption class="caption">Typical Java 8 HotSpot class-loader hierarchy.</figcaption>
 </figure>
 
@@ -75,7 +75,7 @@ The heap holds class instances and arrays. All JVM threads share it. Each instan
 Each JVM thread has its own JVM stack. A method call creates a frame with local variables, an operand stack, and information needed for return and dynamic linking. The frame disappears when the call completes normally or abruptly.
 
 <figure class="text-center">
-<iframe src="{{ '/assets/diagrams/jvm-stack-frame.html' | relative_url }}" title="JVM stack and method frame diagram" style="width: 100%; aspect-ratio: 3 / 1; border: 0" loading="lazy"></iframe>
+{% include diagrams/jvm-stack-frame.svg %}
 <figcaption class="caption">A thread’s JVM stack contains a frame for each active method call.</figcaption>
 </figure>
 

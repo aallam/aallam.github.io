@@ -10,10 +10,8 @@ blog: true
 jemoji:
 ---
 
-<style>.android-desugaring { container-type: inline-size } .android-desugaring-frame { width: 100%; aspect-ratio: 30 / 7; border: 0 } @container (max-width: 480px) { .android-desugaring-frame { aspect-ratio: 10 / 7 } }</style>
-
 <figure class="text-center android-desugaring">
-<iframe src="{{ '/assets/diagrams/android-desugaring.html' | relative_url }}" title="Java source to DEX diagram" class="android-desugaring-frame" loading="lazy"></iframe>
+{% include diagrams/android-desugaring.svg %}
 <figcaption class="caption">Java 8 language feature support using desugar bytecode transformations.</figcaption>
 </figure>
 

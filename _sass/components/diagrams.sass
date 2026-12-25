@@ -1,0 +1,81 @@
+@use "../base/variables" as tokens
+
+.post svg.diagram
+    display: block
+    width: 100%
+    height: auto
+
+    .code
+        font-family: tokens.$fontMonospace
+
+    &.diagram--jvm
+        .name
+            font-size: 25px
+            font-weight: 600
+            fill: var(--diagram-ink)
+
+        .small
+            font-size: 19px
+            fill: var(--diagram-muted)
+
+        .tag
+            font-size: 17px
+            font-weight: 600
+            fill: var(--diagram-accent)
+
+        .code
+            font-size: 22px
+            font-weight: 600
+            fill: var(--diagram-ink)
+
+    &.diagram--jmm
+        .heading
+            font-size: 24px
+            font-weight: 600
+            fill: var(--diagram-ink)
+
+        .code
+            font-size: 21px
+            font-weight: 600
+            fill: var(--diagram-ink)
+
+        .sub
+            font-size: 17px
+            fill: var(--diagram-muted)
+
+        .edge
+            font-size: 17px
+            font-weight: 600
+            fill: var(--diagram-accent)
+
+        .label
+            font-size: 17px
+            fill: var(--diagram-muted)
+
+    &.diagram--android
+        .code
+            font-size: 26px
+            font-weight: 600
+            fill: var(--diagram-ink)
+
+        .small
+            font-size: 20px
+            fill: var(--diagram-muted)
+
+        .edge
+            font-size: 21px
+            font-weight: 600
+            fill: var(--diagram-accent)
+
+        &.mobile
+            display: none
+
+        @container (max-width: 480px)
+            &.desktop
+                display: none
+
+            &.mobile
+                display: block
+
+.android-desugaring
+    container-type: inline-size

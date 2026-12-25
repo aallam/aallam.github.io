@@ -167,7 +167,7 @@ All runtime color values live as semantic custom properties in `_sass/base/theme
 | Rule | `#ededed` | `#302d28` |
 | Status background / ink / rule | `#f7f0e2` / `#5b4519` / `#d9c6a1` | `#352a15` / `#e8c983` / `#6b5526` |
 
-Authored raster images, SVG files referenced through `<img>`, iframe diagram documents under `assets/diagrams/`, and interactive explainers under `assets/files/` keep their original palettes. Content images receive a white media backing so transparent artwork remains legible. Inline SVG diagrams included in a post and Mermaid diagrams follow the page theme.
+Authored raster images, SVG files referenced through `<img>`, and interactive explainers under `assets/files/` keep their original palettes. Static article diagrams are inline SVG includes under `_includes/diagrams/` and follow the page theme, as do Mermaid diagrams. Content images receive a white media backing so transparent artwork remains legible.
 
 The sidecar's tonal ramps are synthesized preview aids, not additional implementation tokens.
 

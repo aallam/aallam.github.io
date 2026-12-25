@@ -62,6 +62,24 @@ test("inline SVG diagrams consume runtime diagram tokens", () => {
   }
 });
 
+test("static article diagrams are inline SVG includes", () => {
+  const postFiles = walkFiles(path.join(rootDir, "_posts")).filter((filePath) => filePath.endsWith(".md"));
+
+  for (const filePath of postFiles) {
+    const post = fs.readFileSync(filePath, "utf8");
+    assert.doesNotMatch(
+      post,
+      /assets\/diagrams\//,
+      `${path.relative(rootDir, filePath)} should include inline diagram SVG`,
+    );
+  }
+
+  const html = fs.readFileSync(path.join(rootDir, "_site", "java-virtual-machine-architecture", "index.html"), "utf8");
+
+  assert.match(html, /<svg class="diagram diagram--jvm" viewBox="0 0 960 472"/);
+  assert.doesNotMatch(html, /assets\/diagrams\//);
+});
+
 test("Mermaid post classes are styled by runtime Mermaid tokens", () => {
   const postFiles = [
     path.join(rootDir, "_posts", "2026-04-12-code-execution-for-mcp.md"),
