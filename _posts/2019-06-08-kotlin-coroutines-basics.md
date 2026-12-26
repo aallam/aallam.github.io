@@ -13,7 +13,7 @@ archived: true
 ---
 
 <div class="text-center">
-   <img class="image" src="{{ site.url }}/assets/images/blog/kotlin_coroutines_banner.png" alt="Kotlin Coroutines" width="75%"/>
+   <img class="image" src="{{ '/assets/images/blog/kotlin_coroutines_banner.png' | relative_url }}" alt="Kotlin Coroutines" width="75%"/>
    <figcaption class="caption">Banner from <em>kotlin blog</em></figcaption>
 </div>
 <br/>
@@ -130,7 +130,7 @@ In the previous example,  `GlobalScope.launch` has been used to create a top-lev
 * The scope automatically waits for completion of all the children coroutines.
   
 <div class="text-center">
-   <img class="image" src="{{ site.url }}/assets/images/blog/job_lifecycle.svg" alt="Job lifecycle" width="75%"/>
+   <img class="image" src="{{ '/assets/images/blog/job_lifecycle.svg' | relative_url }}" alt="Job lifecycle" width="75%"/>
    <figcaption class="caption">Coroutine (Job) Lifecycle</figcaption>
 </div>
 
@@ -348,7 +348,7 @@ Coroutines are a very good way to achieve [asynchronous programming with kotlin]
 The following is an (over)simplified diagram of coroutines structure while keeping in mind each `Element` *is* a `CoroutineContext` by its own:
 
 <div class="text-center">
-   <img class="image" src="{{ site.url }}/assets/images/blog/coroutines_structure.svg" alt="coroutines structure" width="50%"/>
+   <img class="image" src="{{ '/assets/images/blog/coroutines_structure.svg' | relative_url }}" alt="coroutines structure" width="50%"/>
    <figcaption class="caption">(over)simplified coroutines structure</figcaption>
 </div>
 

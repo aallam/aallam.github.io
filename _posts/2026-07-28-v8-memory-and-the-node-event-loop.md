@@ -22,7 +22,7 @@ I can’t tell from those two timestamps. The read might have waited for a threa
 In the first guide, follow a young object through a garbage collection. Click inside either guide and press `↓` to advance one step.
 
 <div class="interactive-explainer">
-  <iframe src="{{ site.url }}/assets/files/v8-memory-and-the-node-event-loop/v8-memory.html"
+  <iframe src="{{ '/assets/files/v8-memory-and-the-node-event-loop/v8-memory.html' | relative_url }}"
           title="Interactive explainer: how V8 manages memory"
           loading="lazy"
           allowfullscreen></iframe>
@@ -30,7 +30,7 @@ In the first guide, follow a young object through a garbage collection. Click in
     <span class="interactive-explainer-mobile__eyebrow">Interactive diagram</span>
     <strong>Explore how V8 manages memory</strong>
     <span>Open the guided animation in a full-screen, mobile-friendly view.</span>
-    <a href="{{ site.url }}/assets/files/v8-memory-and-the-node-event-loop/v8-memory.html">Open interactive diagram <span aria-hidden="true">→</span></a>
+    <a href="{{ '/assets/files/v8-memory-and-the-node-event-loop/v8-memory.html' | relative_url }}">Open interactive diagram <span aria-hidden="true">→</span></a>
   </div>
 </div>
 
@@ -47,7 +47,7 @@ The file itself adds another wrinkle. By default, the `fs.readFile` callback rec
 In step 6, the code schedules a timer before a Promise handler and a `nextTick` callback. Which one runs first?
 
 <div class="interactive-explainer">
-  <iframe src="{{ site.url }}/assets/files/v8-memory-and-the-node-event-loop/node-concurrency.html"
+  <iframe src="{{ '/assets/files/v8-memory-and-the-node-event-loop/node-concurrency.html' | relative_url }}"
           title="Interactive explainer: how Node.js runs your code"
           loading="lazy"
           allowfullscreen></iframe>
@@ -55,7 +55,7 @@ In step 6, the code schedules a timer before a Promise handler and a `nextTick` 
     <span class="interactive-explainer-mobile__eyebrow">Interactive diagram</span>
     <strong>Explore how Node.js runs your code</strong>
     <span>Open the guided animation in a full-screen, mobile-friendly view.</span>
-    <a href="{{ site.url }}/assets/files/v8-memory-and-the-node-event-loop/node-concurrency.html">Open interactive diagram <span aria-hidden="true">→</span></a>
+    <a href="{{ '/assets/files/v8-memory-and-the-node-event-loop/node-concurrency.html' | relative_url }}">Open interactive diagram <span aria-hidden="true">→</span></a>
   </div>
 </div>
 

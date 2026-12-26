@@ -115,28 +115,28 @@ _These Kotlin examples use RxJava directly. [RxKotlin][5] offers Kotlin-specific
 [3]: https://github.com/ReactiveX/RxJava
 [4]: https://rxmarbles.com/
 [5]: https://github.com/ReactiveX/RxKotlin
-[11]: {{ site.url }}/rxjava-observable-and-observer
-[12]: {{ site.url }}/rxjava-hot-vs-cold-observable
-[13]: {{ site.url }}/rxjava-observable-factories
-[14]: {{ site.url }}/rxjava-disposing
-[15]: {{ site.url }}/rxjava-supressing-operators
-[16]: {{ site.url }}/rxjava-transforming-operators
-[17]: {{ site.url }}/rxjava-reducing-operators
-[18]: {{ site.url }}/rxjava-collection-operators
-[19]: {{ site.url }}/rxjava-recovery-operators
-[20]: {{ site.url }}/rxjava-action-operators
-[21]: {{ site.url }}/rxjava-combining-observables
-[22]: {{ site.url }}/rxjava-multicasting
-[23]: {{ site.url }}/rxjava-replaying-and-caching
-[24]: {{ site.url }}/rxjava-subjects
-[25]: {{ site.url }}/rxjava-concurrency
-[26]: {{ site.url }}/rxjava-parallelisation
-[27]: {{ site.url }}/rxjava-buffering
-[28]: {{ site.url }}/rxjava-windowing
-[29]: {{ site.url }}/rxjava-throttling
-[30]: {{ site.url }}/rxjava-switching
-[31]: {{ site.url }}/rxjava-backpressure
-[32]: {{ site.url }}/rxjava-flowable
-[33]: {{ site.url }}/rxjava-subscriber
-[34]: {{ site.url }}/rxjava-transformers
-[35]: {{ site.url }}/rxjava-custom-operators
+[11]: {{ '/rxjava-observable-and-observer' | relative_url }}
+[12]: {{ '/rxjava-hot-vs-cold-observable' | relative_url }}
+[13]: {{ '/rxjava-observable-factories' | relative_url }}
+[14]: {{ '/rxjava-disposing' | relative_url }}
+[15]: {{ '/rxjava-supressing-operators' | relative_url }}
+[16]: {{ '/rxjava-transforming-operators' | relative_url }}
+[17]: {{ '/rxjava-reducing-operators' | relative_url }}
+[18]: {{ '/rxjava-collection-operators' | relative_url }}
+[19]: {{ '/rxjava-recovery-operators' | relative_url }}
+[20]: {{ '/rxjava-action-operators' | relative_url }}
+[21]: {{ '/rxjava-combining-observables' | relative_url }}
+[22]: {{ '/rxjava-multicasting' | relative_url }}
+[23]: {{ '/rxjava-replaying-and-caching' | relative_url }}
+[24]: {{ '/rxjava-subjects' | relative_url }}
+[25]: {{ '/rxjava-concurrency' | relative_url }}
+[26]: {{ '/rxjava-parallelisation' | relative_url }}
+[27]: {{ '/rxjava-buffering' | relative_url }}
+[28]: {{ '/rxjava-windowing' | relative_url }}
+[29]: {{ '/rxjava-throttling' | relative_url }}
+[30]: {{ '/rxjava-switching' | relative_url }}
+[31]: {{ '/rxjava-backpressure' | relative_url }}
+[32]: {{ '/rxjava-flowable' | relative_url }}
+[33]: {{ '/rxjava-subscriber' | relative_url }}
+[34]: {{ '/rxjava-transformers' | relative_url }}
+[35]: {{ '/rxjava-custom-operators' | relative_url }}

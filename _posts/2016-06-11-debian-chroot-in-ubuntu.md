@@ -15,7 +15,7 @@ archived: true
 In order to develop and package for Debian, a testing environment is required, that's why I've setup a Debian [chroot][3] environment in my computer (Ubuntu) using Debootstrap.
 
 <div class="text-center">
-<img src="{{ site.url }}/assets/images/blog/chroot-debian.png" alt="Chroot using Debootstrap Simplified Diagram">
+<img src="{{ '/assets/images/blog/chroot-debian.png' | relative_url }}" alt="Chroot using Debootstrap Simplified Diagram">
 <figcaption class="caption">Chroot using Debootstrap Simplified Diagram</figcaption>
 </div>
 

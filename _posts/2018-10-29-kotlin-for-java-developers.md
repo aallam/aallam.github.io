@@ -405,8 +405,8 @@ package mypackage;
 * [Kotlin for Java Developers][1]
 * [Kotlin Grammar][4]
 
-[0]: {{ site.url }}/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png
+[0]: {{ '/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png' | relative_url }}
 [1]: https://www.coursera.org/learn/kotlin-for-java-developers
-[2]: {{ site.url }}/assets/images/blog/kotlin_precedence.png
+[2]: {{ '/assets/images/blog/kotlin_precedence.png' | relative_url }}
 [3]: https://kotlinlang.org/docs/reference/grammar.html#precedence
 [4]: https://kotlinlang.org/docs/reference/grammar.html

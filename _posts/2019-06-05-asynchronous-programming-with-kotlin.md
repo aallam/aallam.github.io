@@ -13,7 +13,7 @@ archived: true
 ---
 
 <div class="text-center">
-   <img class="image" src="{{ site.url }}/assets/images/blog/intro_coroutines_header.gif" alt="Kotlin Coroutines" width="75%"/>
+   <img class="image" src="{{ '/assets/images/blog/intro_coroutines_header.gif' | relative_url }}" alt="Kotlin Coroutines" width="75%"/>
    <figcaption class="caption">Banner from <em>kotlin blog</em></figcaption>
 </div>
 <br/>
@@ -58,7 +58,7 @@ Let's consider a simple web-application that:
 
 The picture below shows the application might work in the single-thread mode:
 <div class="text-center">
-   <img class="image" src="{{ site.url }}/assets/images/blog/intro_coroutines_request.png" alt="Single-thread request handling"/>
+   <img class="image" src="{{ '/assets/images/blog/intro_coroutines_request.png' | relative_url }}" alt="Single-thread request handling"/>
 </div>
 This only works for a single request, when the working thread is busy handling a request, it won’t be able to respond to another request in the same time!  
 
@@ -71,7 +71,7 @@ What about using thread pools? A limit here is once all the threads are busy, ea
 #### Yield and Continue
 If a thread is doing nothing but waiting for an I/O operation (file or network), why not just to re-use it? for this to work, we need each request to **yield** the thread to another request instead of keeping the thread and waiting, then **continue** later when the waiting is done. 
 <div class="text-center">
-   <img class="image" src="{{ site.url }}/assets/images/blog/intro_coroutines_yield_continue.png" alt="Coroutine Yield and Continue handling"/>
+   <img class="image" src="{{ '/assets/images/blog/intro_coroutines_yield_continue.png' | relative_url }}" alt="Coroutine Yield and Continue handling"/>
 </div>
 Each function should split into **chunks**, **release** the thread after running a chunk, and **continue** the next chunk once the result it needs is ready. The functions are *cooperating* to use thread effectively and thus approach is called *cooperative* or *non-preemptive* multitasking. This is exactly what coroutines are about!
   

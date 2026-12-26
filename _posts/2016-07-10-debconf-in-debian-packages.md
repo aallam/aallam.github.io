@@ -166,4 +166,4 @@ exit 0
 [4]: https://manpages.debian.org/cgi-bin/man.cgi?query=debconf-devel&sektion=7
 [5]: https://manpages.debian.org/cgi-bin/man.cgi?query=po-debconf&sektion=7
 [6]: http://www.fifi.org/doc/debconf-doc/tutorial.html
-[7]: {{ site.url }}/assets/images/blog/debconf.png
+[7]: {{ '/assets/images/blog/debconf.png' | relative_url }}

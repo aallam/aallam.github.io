@@ -164,6 +164,6 @@ If you want to look at the implementation:
 - [Security](https://execbox.aallam.com/security)
 - [GitHub repository][1]
 
-[0]: {{ site.url }}/assets/images/blog/direct_vs_code_execution.svg
+[0]: {{ '/assets/images/blog/direct_vs_code_execution.svg' | relative_url }}
 [1]: https://github.com/aallam/execbox
 [2]: https://modelcontextprotocol.io/docs/develop/clients/client-best-practices#programmatic-tool-calling-/-code-mode
