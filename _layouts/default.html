@@ -30,7 +30,7 @@ layout: compress
     <link rel="preload" href="{{ '/assets/fonts/newsreader-v26-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/source-sans-3-v20-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}{{ "/feed.xml" }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}" />
 
     <style>
     {% capture scss_sheet %}{% include style.scss %}{% endcapture %}
@@ -89,74 +89,9 @@ layout: compress
     {% if page.mermaid %}
     <script type="module">
         import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.14.0/dist/mermaid.esm.min.mjs";
+        import { initMermaidDiagrams } from "{{ '/assets/js/mermaid-diagrams.js' | relative_url }}";
 
-        const diagrams = Array.from(document.querySelectorAll("pre.mermaid"), (element) => {
-            const source = element.textContent;
-            const light = document.createElement("div");
-            const dark = document.createElement("div");
-            light.className = "mermaid-variant mermaid-variant--light";
-            dark.className = "mermaid-variant mermaid-variant--dark";
-            element.replaceChildren(light, dark);
-            return { source, light, dark };
-        });
-
-        const tokenScope = document.createElement("div");
-        tokenScope.hidden = true;
-        document.body.append(tokenScope);
-
-        function themeVariables(theme) {
-            tokenScope.dataset.mermaidTheme = theme;
-            const css = getComputedStyle(tokenScope);
-            const color = (name) => css.getPropertyValue(name).trim();
-
-            return {
-                primaryColor: color("--mermaid-primary"),
-                primaryTextColor: color("--mermaid-primary-text"),
-                primaryBorderColor: color("--mermaid-primary-border"),
-                lineColor: color("--mermaid-primary-border"),
-                secondaryColor: color("--mermaid-secondary"),
-                secondaryTextColor: color("--mermaid-secondary-text"),
-                secondaryBorderColor: color("--mermaid-secondary-border"),
-                tertiaryColor: color("--mermaid-tertiary"),
-                tertiaryTextColor: color("--mermaid-tertiary-text"),
-                tertiaryBorderColor: color("--mermaid-tertiary-border"),
-                background: color("--mermaid-surface"),
-                mainBkg: color("--mermaid-primary"),
-                secondBkg: color("--mermaid-secondary"),
-                tertiaryBkg: color("--mermaid-tertiary"),
-                clusterBkg: color("--mermaid-cluster-bg"),
-                clusterBorder: color("--mermaid-cluster-border"),
-                fontFamily: "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
-            };
-        }
-
-        const themeVariablesByTheme = {
-            light: themeVariables("light"),
-            dark: themeVariables("dark"),
-        };
-        tokenScope.remove();
-
-        async function renderDiagrams() {
-            for (const theme of ["light", "dark"]) {
-                mermaid.initialize({
-                    startOnLoad: false,
-                    securityLevel: "loose",
-                    theme: "base",
-                    themeVariables: themeVariablesByTheme[theme],
-                });
-
-                for (const [index, diagram] of diagrams.entries()) {
-                    try {
-                        const { svg } = await mermaid.render(`mermaid-${theme}-${index}`, diagram.source);
-                        diagram[theme].innerHTML = svg;
-                    } catch (error) {
-                        console.error(`Unable to render ${theme} Mermaid diagram`, error);
-                    }
-                }
-            }
-        }
-
-        renderDiagrams();
+        initMermaidDiagrams({ document, mermaid });
     </script>
     {% endif %}
 

@@ -6,6 +6,7 @@ gem 'jekyll', '~> 4.3'
 # Build tools
 gem 'rake'
 gem 'html-proofer'
+gem 'minitest'
 
 # Syntax highlighting
 gem 'rouge'

@@ -322,14 +322,11 @@ test("built pages initialize the theme before styles and hide the toggle until r
   assert.match(html, /\.theme-toggle\{display:none\s*!important\}/);
 });
 
-test("built Mermaid pages prepare light and dark diagram variants", () => {
+test("built Mermaid pages load the diagram module", () => {
   const html = fs.readFileSync(path.join(rootDir, "_site", "code-execution-for-mcp", "index.html"), "utf8");
 
-  assert.match(html, /querySelectorAll\("pre\.mermaid"\)/);
-  assert.match(html, /mermaid-variant--light/);
-  assert.match(html, /mermaid-variant--dark/);
-  assert.match(html, /tokenScope\.dataset\.mermaidTheme = theme/);
-  assert.match(html, /mermaid\.render\(`mermaid-\$\{theme\}-\$\{index\}`/);
-  assert.match(html, /color\("--mermaid-surface"\)/);
-  assert.match(html, /startOnLoad: false/);
+  assert.match(html, /mermaid@11\.14\.0/);
+  assert.match(html, /\/assets\/js\/mermaid-diagrams\.js/);
+  assert.match(html, /initMermaidDiagrams\(\{\s*document,\s*mermaid\s*\}\)/);
+  assert.doesNotMatch(html, /querySelectorAll\("pre\.mermaid"\)/);
 });

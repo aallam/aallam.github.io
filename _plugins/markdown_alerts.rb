@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "markdown_fences"
+
 module Jekyll
   module MarkdownAlerts
     TYPES = %w[NOTE TIP IMPORTANT WARNING CAUTION].freeze
@@ -28,7 +30,6 @@ module Jekyll
     }.freeze
 
     ALERT_PATTERN = /^>\s*\[!(#{TYPES.join("|")})\]\s*$/.freeze
-    FENCE_PATTERN = /^\s*(`{3,}|~{3,})/.freeze
 
     def self.transform(content)
       lines = content.lines
@@ -39,15 +40,21 @@ module Jekyll
       while index < lines.length
         line = lines[index]
 
-        if (fence_match = line.match(FENCE_PATTERN))
-          marker = fence_match[1]
-          fence = fence.nil? ? marker[0] : nil if fence.nil? || marker.start_with?(fence)
+        if fence
+          transformed << line
+          fence = nil if MarkdownFences.closing?(line, *fence)
+          index += 1
+          next
+        end
+
+        if (opening = MarkdownFences.opening(line))
+          fence = opening
           transformed << line
           index += 1
           next
         end
 
-        alert_match = fence.nil? && line.match(ALERT_PATTERN)
+        alert_match = line.match(ALERT_PATTERN)
         unless alert_match
           transformed << line
           index += 1

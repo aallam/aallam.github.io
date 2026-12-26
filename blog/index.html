@@ -9,20 +9,18 @@ description: "Articles about software engineering, architecture, the JVM, Kotlin
 	{% if site.posts.size == 0 %}
 		<p class="text-center">Nothing published yet!</p>
 	{% elsif site.paginate %}
-		{% for post in paginator.posts %}
-	        {% if post.archived != true and post.unlisted != true %}
-				{% include blog-post.html %}
-			{% endif %}
-	    {% endfor %}
+		{% assign visible_posts = paginator.posts | visible_posts %}
+		{% for post in visible_posts %}
+			{% include blog-post.html %}
+		{% endfor %}
 
 		{% if site.paginate %}
 			{% include pagination.html%}
 		{% endif %}
 	{% else %}
-		{% for post in site.posts %}
-			{% if post.archived != true and post.unlisted != true %}
-				{% include blog-post.html %}
-			{% endif %}
+		{% assign visible_posts = site.posts | visible_posts %}
+		{% for post in visible_posts %}
+			{% include blog-post.html %}
 		{% endfor %}
 	{% endif %}
 </section>

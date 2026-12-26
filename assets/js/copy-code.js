@@ -1,4 +1,27 @@
-if (navigator.clipboard?.writeText) {
+/**
+ * Add copy-to-clipboard controls to code blocks.
+ *
+ * Does nothing when the Clipboard API is unavailable. A successful copy removes one trailing
+ * newline. A failed copy selects the code manually and explains the fallback.
+ *
+ * @param {object} options
+ * @param {Document} options.document
+ * @param {Navigator} options.navigator
+ * @param {Window} [options.window]
+ * @param {(callback: () => void, delay: number) => unknown} [options.schedule]
+ * @param {(id: unknown) => void} [options.cancel]
+ */
+export function initCopyCode({
+  document,
+  navigator = globalThis.navigator,
+  window = globalThis.window,
+  schedule = (callback, delay) => globalThis.setTimeout(callback, delay),
+  cancel = (id) => globalThis.clearTimeout(id),
+}) {
+  if (!navigator?.clipboard?.writeText) {
+    return;
+  }
+
   for (const code of document.querySelectorAll("pre:not(.mermaid) > code")) {
     const pre = code.parentElement;
     const block = document.createElement("div");
@@ -21,7 +44,7 @@ if (navigator.clipboard?.writeText) {
     let reset;
     button.addEventListener("pointerleave", () => button.removeAttribute("data-dismissed"));
     button.addEventListener("blur", () => button.removeAttribute("data-dismissed"));
-    button.addEventListener("keydown", event => {
+    button.addEventListener("keydown", (event) => {
       if (event.key === "Escape") button.setAttribute("data-dismissed", "");
     });
     button.addEventListener("click", async () => {
@@ -31,11 +54,19 @@ if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(code.textContent.replace(/\n$/, ""));
         status.textContent = "Copied!";
       } catch {
-        window.getSelection().selectAllChildren(code);
+        window?.getSelection()?.selectAllChildren(code);
         status.textContent = "Copy blocked. Copy selected text manually.";
       }
-      clearTimeout(reset);
-      reset = setTimeout(() => { status.textContent = ""; }, 2200);
+      if (reset !== undefined) {
+        cancel(reset);
+      }
+      reset = schedule(() => {
+        status.textContent = "";
+      }, 2200);
     });
   }
+}
+
+if (typeof document !== "undefined" && typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+  initCopyCode({ document, navigator, window });
 }

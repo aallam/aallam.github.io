@@ -13,7 +13,10 @@
   "scripts": {
     "build": "bundle exec jekyll build",
     "serve": "bundle exec jekyll serve",
-    "test": "bundle exec htmlproofer ./_site"
+    "test": "bundle exec htmlproofer ./_site",
+    "test:unit": "node --test test/*.test.mjs",
+    "test:plugins": "bundle exec rake plugins",
+    "check": "npm run build && npm run test:plugins && npm run test:unit"
   },
   "dependencies": {
     "npm": "^6.14.13"

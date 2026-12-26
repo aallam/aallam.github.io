@@ -30,6 +30,7 @@ function walkFiles(dirPath) {
 test("post listings do not nest aside elements inside links", () => {
   const blogIndex = readBuiltFile(path.join("blog", "index.html"));
   const tagsIndex = readBuiltFile(path.join("tags", "index.html"));
+  const projectsIndex = readBuiltFile(path.join("projects", "index.html"));
 
   assert.doesNotMatch(
     blogIndex,
@@ -41,6 +42,26 @@ test("post listings do not nest aside elements inside links", () => {
     /<a class="url"[\s\S]*?<aside class="date">/,
     "expected tag listing rows to use non-aside date markup inside links",
   );
+  assert.doesNotMatch(
+    projectsIndex,
+    /<a class="url"[^>]*>[\s\S]*?<aside\b/,
+    "expected project listing rows to use non-aside date markup inside links",
+  );
+});
+
+test("machine-readable dates use ISO format", () => {
+  const pages = [
+    readBuiltFile(path.join("blog", "index.html")),
+    readBuiltFile(path.join("tags", "index.html")),
+    readBuiltFile(path.join("projects", "index.html")),
+    readBuiltFile(path.join("finding-a-race-condition-with-tla-plus", "index.html")),
+  ];
+
+  for (const html of pages) {
+    for (const match of html.matchAll(/<time[^>]*datetime="([^"]*)"/g)) {
+      assert.match(match[1], /^\d{4}-\d{2}-\d{2}$/, `expected ISO datetime, got ${match[1]}`);
+    }
+  }
 });
 
 test("animated helpers respect reduced-motion preferences", () => {

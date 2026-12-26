@@ -1,7 +1,7 @@
 {% if post.blog == true %}
     <div class="item {% if post.star %}star{% endif %}">
-        <a class="url" href="{{ site.url }}{{ post.url }}">
-            <time class="date" datetime="{{ post.date | date:"%d-%m-%Y" }}">{{ post.date | date: "%b %d %Y" }}</time>
+        <a class="url" href="{{ post.url | relative_url }}">
+            <time class="date" datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date: "%b %d %Y" }}</time>
             <h3 class="title">{{ post.title }}</h3>
         </a>
     </div>
