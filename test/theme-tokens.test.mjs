@@ -77,19 +77,7 @@ test("static article diagrams are inline SVG includes", () => {
   assert.doesNotMatch(html, /assets\/diagrams\//);
 });
 
-test("Mermaid post classes are styled by runtime Mermaid tokens", () => {
-  const postFiles = [
-    path.join(rootDir, "src", "content", "blog", "code-execution-for-mcp.md"),
-    path.join(rootDir, "src", "content", "blog", "configuration-is-a-distributed-system.md"),
-  ];
-
-  for (const filePath of postFiles) {
-    const post = fs.readFileSync(filePath, "utf8");
-
-    assert.doesNotMatch(post, /classDef\s+\w+[^\n]*#[0-9a-fA-F]{3,8}\b/);
-    assert.match(post, /^\s*class\s+\S+\s+(model|catalog|tool|stored|working|broken)\s*$/m);
-  }
-
+test("Mermaid styles use runtime Mermaid tokens", () => {
   const postStyles = fs.readFileSync(path.join(rootDir, "src", "styles", "pages", "post.sass"), "utf8");
 
   for (const className of ["model", "catalog", "tool", "working", "stored", "broken"]) {

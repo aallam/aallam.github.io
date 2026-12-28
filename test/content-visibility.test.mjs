@@ -80,32 +80,10 @@ test("sitemapPages filters excluded and noindex pages", () => {
   );
 });
 
-test("hidden posts are omitted from every discovery surface", () => {
-  const listings = [
-    path.join("blog", "index.html"),
-    path.join("tags", "index.html"),
-    "feed.xml",
-    "feed-gsoc.xml",
-    "sitemap.xml",
-  ];
-
-  for (const file of listings) {
-    const content = readBuiltFile(file);
-    assert.doesNotMatch(content, /code-execution-for-mcp/, `expected ${file} to omit the unlisted post`);
-    assert.doesNotMatch(
-      content,
-      /v8-memory-and-the-node-event-loop/,
-      `expected ${file} to omit the archived post`,
-    );
-  }
-
-  assert.ok(fs.existsSync(path.join(rootDir, "dist", "code-execution-for-mcp", "index.html")));
-});
-
-test("GSoC feed omits archived GSOC-tagged posts", () => {
+test("GSoC feed stays empty without visible GSOC posts", () => {
   const feed = readBuiltFile("feed-gsoc.xml");
 
-  assert.doesNotMatch(feed, /\/gsoc16\//);
+  assert.doesNotMatch(feed, /<item>/);
 });
 
 test("sitemap excludes utility and non-HTML pages", () => {

@@ -229,7 +229,7 @@ flowchart LR
   assert.match(output, /<img src="\/assets\/image\.svg" alt="Alt text">/);
 });
 
-test("built posts include alert, diagram, table, and Mermaid contracts", () => {
+test("built posts include alert, diagram, and table contracts", () => {
   const jvm = fs.readFileSync(
     path.join(rootDir, "dist", "java-virtual-machine-architecture", "index.html"),
     "utf8",
@@ -237,19 +237,4 @@ test("built posts include alert, diagram, table, and Mermaid contracts", () => {
   assert.match(jvm, /<blockquote class="markdown-alert markdown-alert-warning">/);
   assert.match(jvm, /<div class="table-scroll"><table>/);
   assert.match(jvm, /<svg class="diagram diagram--jvm" viewBox="0 0 960 472"/);
-
-  const mcp = fs.readFileSync(
-    path.join(rootDir, "dist", "code-execution-for-mcp", "index.html"),
-    "utf8",
-  );
-  assert.match(mcp, /<pre class="mermaid">/);
-  assert.match(mcp, /flowchart LR/);
-  assert.match(mcp, /<img src="\/assets\/images\/blog\/direct_vs_code_execution\.svg" alt="Direct MCP tool calling versus code execution" width="90%">/);
-
-  const v8 = fs.readFileSync(
-    path.join(rootDir, "dist", "v8-memory-and-the-node-event-loop", "index.html"),
-    "utf8",
-  );
-  assert.match(v8, /src="\/assets\/files\/v8-memory-and-the-node-event-loop\/v8-memory\.html"/);
-  assert.match(v8, /src="\/assets\/files\/v8-memory-and-the-node-event-loop\/node-concurrency\.html"/);
 });

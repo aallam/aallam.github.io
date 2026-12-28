@@ -23,8 +23,8 @@ function readPost(id) {
 test("every post ID maps to its content file, URL, and contract display date", () => {
   const entries = Object.entries(fixture.posts);
 
-  assert.equal(entries.length, 43);
-  assert.equal(fs.readdirSync(path.join(rootDir, "src", "content", "blog")).filter((file) => file.endsWith(".md")).length, 43);
+  assert.equal(entries.length, 6);
+  assert.equal(fs.readdirSync(path.join(rootDir, "src", "content", "blog")).filter((file) => file.endsWith(".md")).length, 6);
 
   for (const [id, expected] of entries) {
     assert.ok(!id.includes("/") && !id.includes(":"), `${id} should be a clean slug`);

@@ -320,7 +320,7 @@ test("built posts load copy-code as a module", () => {
 });
 
 test("posts without code blocks omit copy-code wiring", () => {
-  const html = fs.readFileSync(path.join(rootDir, "dist", "gsoc16", "index.html"), "utf8");
+  const html = fs.readFileSync(path.join(rootDir, "dist", "java-virtual-machine-architecture", "index.html"), "utf8");
 
   assert.doesNotMatch(html, /data-copy-code-script/);
   assert.doesNotMatch(html, /\/assets\/js\//);

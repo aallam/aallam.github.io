@@ -80,29 +80,29 @@ test("seoForPage builds page metadata with the configured base and JSON-LD type"
 
 test("seoForPost builds BlogPosting metadata and escapes JSON-LD text", () => {
   const post = {
-    id: "rxjava-observable-and-observer",
-    title: "RxJava: Observable & Observer",
+    id: "java-memory-model",
+    title: "Java Memory & Model",
     description: "Description",
-    url: "/rxjava-observable-and-observer/",
+    url: "/java-memory-model/",
     date: new Date(Date.UTC(2026, 0, 2, 12, 10)),
   };
   const seo = seoForPost(post, "/");
 
-  assert.equal(seo.title, "RxJava: Observable & Observer | Mouaad Aallam");
-  assert.equal(seo.canonical, "https://aallam.com/rxjava-observable-and-observer/");
+  assert.equal(seo.title, "Java Memory & Model | Mouaad Aallam");
+  assert.equal(seo.canonical, "https://aallam.com/java-memory-model/");
   assert.equal(
     seo.image,
-    "https://aallam.com/assets/images/generated/posts/rxjava-observable-and-observer.png",
+    "https://aallam.com/assets/images/generated/posts/java-memory-model.png",
   );
   assert.equal(seo.type, "article");
   assert.equal(seo.publishedTime, "2026-01-02T12:10:00+00:00");
   assert.equal(seo.jsonLd["@type"], "BlogPosting");
-  assert.equal(seo.jsonLd.headline, "RxJava: Observable &amp; Observer");
+  assert.equal(seo.jsonLd.headline, "Java Memory &amp; Model");
   assert.equal(seo.jsonLd.datePublished, "2026-01-02T12:10:00+00:00");
   assert.equal(seo.jsonLd.dateModified, "2026-01-02T12:10:00+00:00");
   assert.deepEqual(seo.jsonLd.mainEntityOfPage, {
     "@type": "WebPage",
-    "@id": "https://aallam.com/rxjava-observable-and-observer/",
+    "@id": "https://aallam.com/java-memory-model/",
   });
 
   const withImage = seoForPost(
@@ -110,5 +110,5 @@ test("seoForPost builds BlogPosting metadata and escapes JSON-LD text", () => {
     "/preview/",
   );
   assert.equal(withImage.image, "https://aallam.com/preview/assets/images/blog/custom.png");
-  assert.equal(withImage.canonical, "https://aallam.com/preview/rxjava-observable-and-observer/");
+  assert.equal(withImage.canonical, "https://aallam.com/preview/java-memory-model/");
 });

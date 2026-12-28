@@ -349,5 +349,5 @@ test("generated cards match fixture filenames, dimensions, and read-time labels"
     );
   }
 
-  assert.equal(Object.keys(fixture.postCards).length, 34);
+  assert.equal(Object.keys(fixture.postCards).length, 6);
 });

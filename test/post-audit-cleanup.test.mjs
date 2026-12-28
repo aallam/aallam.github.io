@@ -92,7 +92,7 @@ test("article author and footer share a single divider rule", () => {
 });
 
 test("compiled CSS includes a dedicated print stylesheet for content pages", () => {
-  const html = readBuiltFile(path.join("code-execution-for-mcp", "index.html"));
+  const html = readBuiltFile(path.join("finding-a-race-condition-with-tla-plus", "index.html"));
   const printCss = html.slice(html.indexOf("@media print{"));
 
   assert.match(html, /@media print\{/, "expected built CSS to include print rules");

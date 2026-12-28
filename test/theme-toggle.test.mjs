@@ -321,13 +321,10 @@ test("built pages initialize the theme before styles and hide the toggle until r
   assert.match(html, /\.theme-toggle\{display:none\s*!important\}/);
 });
 
-test("built Mermaid pages load the diagram module", () => {
-  const html = fs.readFileSync(path.join(rootDir, "dist", "code-execution-for-mcp", "index.html"), "utf8");
+test("built pages omit Mermaid wiring when no post enables it", () => {
+  const html = fs.readFileSync(path.join(rootDir, "dist", "hello-world", "index.html"), "utf8");
 
-  assert.match(html, /data-mermaid-script/);
-  assert.match(html, /mermaid@11\.14\.0/);
-  assert.match(html, /pre\.mermaid/);
-  assert.match(html, /Unable to render/);
-  assert.doesNotMatch(html, /\.\.\/scripts\//);
+  assert.doesNotMatch(html, /data-mermaid-script/);
+  assert.doesNotMatch(html, /mermaid@11\.14\.0/);
   assert.doesNotMatch(html, /\/assets\/js\//);
 });

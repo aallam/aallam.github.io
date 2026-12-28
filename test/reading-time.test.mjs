@@ -89,6 +89,4 @@ test("every post reading time matches the site contract", () => {
     assert.equal(minutes, fixture.routes[post.url].readingTime, `reading time changed for ${id}`);
   }
 
-  assert.equal(fixture.routes["/debconf-in-debian-packages/"].readingTime, 2);
-  assert.equal(fixture.routes["/data-mining-recommender-systems/"].readingTime, 7);
 });

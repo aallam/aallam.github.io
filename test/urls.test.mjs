@@ -68,11 +68,11 @@ test("encodeShareQueryValue preserves compatible URLs and escapes query delimite
 
 test("postUrl and postFeedId derive clean public post URLs", () => {
   assert.equal(postUrl("hello-world"), "/hello-world/");
-  assert.equal(postUrl("reactivex-rxjava"), "/reactivex-rxjava/");
+  assert.equal(postUrl("java-memory-model"), "/java-memory-model/");
   assert.throws(() => postUrl(""), /Unsupported post ID/);
   assert.equal(
-    postFeedId({ url: "/reactivex-rxjava/" }, "/"),
-    "https://aallam.com/reactivex-rxjava",
+    postFeedId({ url: "/java-memory-model/" }, "/"),
+    "https://aallam.com/java-memory-model",
   );
   assert.equal(
     postFeedId({ url: "/hello-world/" }, "/preview/"),

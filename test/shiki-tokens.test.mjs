@@ -79,17 +79,6 @@ test("code fence text is preserved in rendered output", () => {
   );
   assert.match(hello, /#include\s*<stdio\.h>/);
   assert.match(hello, /printf\("hello, world\\n"\)/);
-
-  const debconf = htmlToText(
-    fs.readFileSync(path.join(rootDir, "dist", "debconf-in-debian-packages", "index.html"), "utf8"),
-  );
-  assert.match(debconf, /\$ apt install debconf po-debconf/);
-  assert.match(debconf, /\$\{misc:Depends\}/);
-
-  const mining = htmlToText(
-    fs.readFileSync(path.join(rootDir, "dist", "data-mining-recommender-systems", "index.html"), "utf8"),
-  );
-  assert.match(mining, /import graphlab as gl/);
 });
 
 test("TLA+ code blocks carry mapped token colors and preserved text", () => {

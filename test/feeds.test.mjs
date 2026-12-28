@@ -23,8 +23,6 @@ test("Atom feed entries match the site contract in content and order", () => {
   assert.equal((feedXml.match(/<entry>/g) ?? []).length, entries.length);
   assert.match(feedXml, /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
   assert.match(feedXml, /<content type="html" xml:base="https:\/\/aallam\.com\/[^"]+"><!\[CDATA\[/);
-  assert.doesNotMatch(feedXml, /code-execution-for-mcp/);
-  assert.doesNotMatch(feedXml, /v8-memory-and-the-node-event-loop/);
 });
 
 test("feed content uses the full rendered post pipeline", () => {
@@ -62,6 +60,4 @@ test("sitemap URLs match the contract set and order", () => {
 
   assert.deepEqual(urls, expectedOrder);
   assert.ok(!sitemapXml.includes("/404<"));
-  assert.doesNotMatch(sitemapXml, /code-execution-for-mcp/);
-  assert.doesNotMatch(sitemapXml, /v8-memory-and-the-node-event-loop/);
 });
