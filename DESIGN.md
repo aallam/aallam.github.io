@@ -229,7 +229,7 @@ The button starts hidden and is revealed only after JavaScript initializes it. I
 
 ### Article rows
 
-Rows are open text links, not raised cards. Titles turn indigo on hover or focus within, and the row gains the faint indigo background recorded in `article-row-hover`. Dates remain smaller, uppercase, and secondary. The entire row is a link.
+Rows are open text links, not raised cards. Titles turn indigo on hover or keyboard focus, and the row gains the faint indigo background recorded in `article-row-hover`. Dates remain smaller, uppercase, and secondary. The entire row is a link.
 
 ### Tags and status labels
 

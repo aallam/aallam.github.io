@@ -74,6 +74,15 @@ test("animated helpers respect reduced-motion preferences", () => {
   );
 });
 
+test("article rows use focus-visible instead of persistent focus-within highlighting", () => {
+  for (const file of ["home-blog-projects.sass", "tags.sass"]) {
+    const styles = readFile(path.join("src", "styles", "pages", file));
+
+    assert.doesNotMatch(styles, /:focus-within/);
+    assert.match(styles, /:focus-visible/);
+  }
+});
+
 test("article author and footer share a single divider rule", () => {
   const author = readFile(path.join("src", "styles", "components", "author.sass"));
   const footer = readFile(path.join("src", "styles", "components", "footer.sass"));
