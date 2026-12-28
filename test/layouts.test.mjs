@@ -73,8 +73,8 @@ test("navigation, theme toggle, favicon, and asset paths preserve shell markup",
     assert.match(html, /<script type="module">[\s\S]*themechange/);
     assert.match(html, /\/assets\/images\/favicon\/favicon-32x32\.png/);
     assert.match(html, /\/assets\/images\/favicon\/apple-touch-icon-57x57\.png/);
-    assert.match(html, /\/assets\/fonts\/newsreader-v26-normal-latin\.woff2/);
-    assert.match(html, /\/assets\/fonts\/source-sans-3-v20-normal-latin\.woff2/);
+    assert.match(html, /\/_astro\/newsreader-latin-standard-normal\.[^"]+\.woff2/);
+    assert.match(html, /\/_astro\/source-sans-3-latin-wght-normal\.[^"]+\.woff2/);
     assert.doesNotMatch(html, /\/assets\/js\//);
     assert.doesNotMatch(html, /data-copy-code-script/);
     assert.doesNotMatch(html, /data-mermaid-script/);

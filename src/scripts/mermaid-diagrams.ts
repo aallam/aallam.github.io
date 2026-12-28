@@ -1,4 +1,4 @@
-const MERMAID_FONT_FAMILY = '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const MERMAID_FONT_FAMILY = '"Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const DIAGRAM_THEMES = ["light", "dark"] as const;
 
 export type MermaidTheme = (typeof DIAGRAM_THEMES)[number];

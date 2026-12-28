@@ -14,9 +14,15 @@ test("built pages serve JetBrains Mono locally", () => {
 
   assert.match(
     html,
-    /src:url\(["']?\/assets\/fonts\/jetbrains-mono-[^)]*\.woff2/,
-    "expected built CSS to declare the locally served JetBrains Mono font",
+    /font-family:\s*["']?JetBrains Mono Variable/,
+    "expected built CSS to declare the bundled JetBrains Mono variable font",
   );
+  assert.match(
+    html,
+    /src:url\(["']?\/_astro\/jetbrains-mono-[^)]*\.woff2/,
+    "expected built CSS to reference the locally bundled JetBrains Mono font",
+  );
+  assert.doesNotMatch(html, /\/assets\/fonts\/[^)]*\.woff2/);
 });
 
 test("compiled code styles use JetBrains Mono as the primary monospace font", () => {
@@ -24,12 +30,12 @@ test("compiled code styles use JetBrains Mono as the primary monospace font", ()
 
   assert.match(
     html,
-    /code,tt\{[^}]*font-family:\s*["']?JetBrains Mono/,
+    /code,tt\{[^}]*font-family:\s*["']?JetBrains Mono Variable/,
     "expected compiled inline code styles to use JetBrains Mono first",
   );
   assert.match(
     html,
-    /pre\{[^}]*font-family:\s*["']?JetBrains Mono/,
+    /pre\{[^}]*font-family:\s*["']?JetBrains Mono Variable/,
     "expected compiled preformatted code styles to use JetBrains Mono first",
   );
 });

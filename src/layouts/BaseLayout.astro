@@ -1,9 +1,17 @@
 ---
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght-italic.css";
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/newsreader/standard-italic.css";
+import "@fontsource-variable/source-sans-3/wght.css";
+import "@fontsource-variable/source-sans-3/wght-italic.css";
 import "../styles/site.scss";
 import { siteConfig } from "../config";
 import { wrapperClassFor, type PageKind } from "../lib/page-identity";
 import type { SeoResult } from "../lib/seo";
-import { absoluteUrl, withBase } from "../lib/urls";
+import { absoluteUrl } from "../lib/urls";
+import newsreaderLatinUrl from "@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url";
+import sourceSansLatinUrl from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
 import Analytics from "../components/Analytics.astro";
 import Favicon from "../components/Favicon.astro";
 import Icons from "../components/Icons.astro";
@@ -40,8 +48,8 @@ const innerClass = wrapperClassFor(pageKind);
 
     <Favicon />
 
-    <link rel="preload" href={withBase("/assets/fonts/newsreader-v26-normal-latin.woff2")} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={withBase("/assets/fonts/source-sans-3-v20-normal-latin.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderLatinUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSansLatinUrl} as="font" type="font/woff2" crossorigin />
 
     <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href={absoluteUrl("/feed.xml")} />
 

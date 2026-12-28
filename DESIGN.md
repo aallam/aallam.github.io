@@ -14,47 +14,47 @@ colors:
   status-rule: "#d9c6a1"
 typography:
   display:
-    fontFamily: 'Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: 'Newsreader Variable, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     fontSize: "6.8rem"
     fontWeight: 500
     lineHeight: 0.93
     letterSpacing: "-0.06em"
   article-display:
-    fontFamily: 'Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: 'Newsreader Variable, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     fontSize: "5.6rem"
     fontWeight: 500
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: 'Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: 'Newsreader Variable, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     fontSize: "3.6rem"
     fontWeight: 500
     lineHeight: 1.08
     letterSpacing: "-0.03em"
   title:
-    fontFamily: 'Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: 'Newsreader Variable, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     fontSize: "3.3rem"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-0.04em"
   body:
-    fontFamily: '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: '"Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "1.7rem"
     fontWeight: 400
     lineHeight: 1.68
   article-body:
-    fontFamily: 'Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+    fontFamily: 'Newsreader Variable, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     fontSize: "2rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: '"Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "1.28rem"
     fontWeight: 500
     lineHeight: 1.72
     letterSpacing: "0.08em"
   code:
-    fontFamily: '"JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace'
+    fontFamily: '"JetBrains Mono Variable", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace'
     fontSize: "1.5rem"
     fontWeight: 400
     lineHeight: 1.6
@@ -173,7 +173,7 @@ The sidecar's tonal ramps are synthesized preview aids, not additional implement
 
 ## Typography
 
-Newsreader is the heading and prose family across articles and content pages, including About. Source Sans 3 is the interface family, and JetBrains Mono is reserved for code and the existing explainer label. Prose uses regular Newsreader with optical sizing, real italic, and semibold emphasis. Full fallback stacks are in the frontmatter. The shared layout serves the existing WOFF2 fonts locally, preserving all language subsets. Normal Latin Newsreader and Source Sans 3 are preloaded; other faces load only when used.
+Newsreader is the heading and prose family across articles and content pages, including About. Source Sans 3 is the interface family, and JetBrains Mono is reserved for code and the existing explainer label. Prose uses regular Newsreader with optical sizing, real italic, and semibold emphasis. Full fallback stacks are in the frontmatter. The shared layout imports self-hosted Fontsource variable fonts and bundles them through Astro/Vite. Normal Latin Newsreader and Source Sans 3 are preloaded; other faces load only when used.
 
 The root font size is 62.5%: at the browser's default 16px setting, 1rem is 10px. Preserve that context when reading the rem values; sidecar snippets use equivalent pixel sizes so they render correctly outside this root.
 

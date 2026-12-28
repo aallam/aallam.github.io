@@ -125,7 +125,7 @@ test("theme variables map diagram tokens and keep the font stack", async () => {
   assert.equal(variables.clusterBorder, "--mermaid-cluster-border");
   assert.equal(
     variables.fontFamily,
-    "\"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "\"Source Sans 3 Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
   );
 });
 
