@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { extractHtmlContract } from "../scripts/lib/parity-extract.mjs";
+import { extractHtmlContract } from "./helpers/contract-extract.mjs";
 import { seoForPage, seoForPost } from "../src/lib/seo.ts";
 
 const rootDir = process.cwd();
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 
 const seoFields = [
@@ -28,7 +28,7 @@ const seoFields = [
   "noindex",
 ];
 
-test("built route metadata matches the Jekyll SEO fixture", () => {
+test("built route metadata matches the site contract", () => {
   for (const [route, expected] of Object.entries(fixture.routes)) {
     if (route.endsWith(".xml")) {
       continue;
@@ -80,10 +80,10 @@ test("seoForPage builds page metadata with the configured base and JSON-LD type"
 
 test("seoForPost builds BlogPosting metadata and escapes JSON-LD text", () => {
   const post = {
+    id: "rxjava-observable-and-observer",
     title: "RxJava: Observable & Observer",
     description: "Description",
     url: "/rxjava-observable-and-observer/",
-    sourcePath: "_posts/2026-01-02-rxjava-observable-and-observer.md",
     date: new Date(Date.UTC(2026, 0, 2, 12, 10)),
   };
   const seo = seoForPost(post, "/");
@@ -92,7 +92,7 @@ test("seoForPost builds BlogPosting metadata and escapes JSON-LD text", () => {
   assert.equal(seo.canonical, "https://aallam.com/rxjava-observable-and-observer/");
   assert.equal(
     seo.image,
-    "https://aallam.com/assets/images/generated/posts/2026-01-02-rxjava-observable-and-observer.png",
+    "https://aallam.com/assets/images/generated/posts/rxjava-observable-and-observer.png",
   );
   assert.equal(seo.type, "article");
   assert.equal(seo.publishedTime, "2026-01-02T12:10:00+00:00");

@@ -60,7 +60,7 @@ test("inline SVG diagrams consume runtime diagram tokens", () => {
 });
 
 test("static article diagrams are inline SVG includes", () => {
-  const postFiles = walkFiles(path.join(rootDir, "_posts")).filter((filePath) => filePath.endsWith(".md"));
+  const postFiles = walkFiles(path.join(rootDir, "src", "content", "blog")).filter((filePath) => filePath.endsWith(".md"));
 
   for (const filePath of postFiles) {
     const post = fs.readFileSync(filePath, "utf8");
@@ -79,8 +79,8 @@ test("static article diagrams are inline SVG includes", () => {
 
 test("Mermaid post classes are styled by runtime Mermaid tokens", () => {
   const postFiles = [
-    path.join(rootDir, "_posts", "2026-04-12-code-execution-for-mcp.md"),
-    path.join(rootDir, "_posts", "2026-08-02-configuration-is-a-distributed-system.md"),
+    path.join(rootDir, "src", "content", "blog", "code-execution-for-mcp.md"),
+    path.join(rootDir, "src", "content", "blog", "configuration-is-a-distributed-system.md"),
   ];
 
   for (const filePath of postFiles) {
@@ -103,7 +103,7 @@ test("Mermaid post classes are styled by runtime Mermaid tokens", () => {
 
 test("post-authored inline colors use runtime tokens", () => {
   const post = fs.readFileSync(
-    path.join(rootDir, "_posts", "2026-12-20-finding-a-race-condition-with-tla-plus.md"),
+    path.join(rootDir, "src", "content", "blog", "finding-a-race-condition-with-tla-plus.md"),
     "utf8",
   );
 

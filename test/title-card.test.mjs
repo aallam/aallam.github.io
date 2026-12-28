@@ -8,7 +8,7 @@ import { renderPostTitleCard } from "../src/lib/post-title-card.ts";
 
 const rootDir = process.cwd();
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 const DATE = new Date(Date.UTC(2026, 11, 20));
 
@@ -94,16 +94,16 @@ test("long subtitle is truncated to two lines", () => {
 
 function createTempProject() {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "title-cards-"));
-  const sourceDir = path.join(tempDir, "_posts");
+  const sourceDir = path.join(tempDir, "src", "content", "blog");
   const binDir = path.join(tempDir, "bin");
   const logPath = path.join(tempDir, "rasterizer.log");
   fs.mkdirSync(sourceDir, { recursive: true });
   fs.mkdirSync(binDir, { recursive: true });
 
-  const postPath = path.join(sourceDir, "2026-12-20-example.md");
+  const postPath = path.join(sourceDir, "example.md");
   fs.writeFileSync(
     postPath,
-    "---\ntitle: Example Title\ndescription: Example description\n---\nBody\n",
+    "---\ntitle: Example Title\ndate: '2026-12-20T00:00:00Z'\ndescription: Example description\n---\nBody\n",
   );
 
   const rasterizerPath = path.join(binDir, "rsvg-convert");
@@ -141,8 +141,8 @@ test("generates cards and reuses unchanged output", () => {
   try {
     const first = generatePostCards({ rootDir: tempDir, pathEnv });
     const cacheDir = path.join(tempDir, ".astro-cache", "post-title-cards");
-    const pngPath = path.join(cacheDir, "2026-12-20-example.png");
-    const svgPath = path.join(cacheDir, "2026-12-20-example.svg");
+    const pngPath = path.join(cacheDir, "example.png");
+    const svgPath = path.join(cacheDir, "example.svg");
     const destinationPng = path.join(
       tempDir,
       "public",
@@ -150,14 +150,14 @@ test("generates cards and reuses unchanged output", () => {
       "images",
       "generated",
       "posts",
-      "2026-12-20-example.png",
+      "example.png",
     );
 
     assert.equal(rasterizerCalls(logPath), 1);
     assert.ok(fs.existsSync(pngPath));
     assert.match(fs.readFileSync(svgPath, "utf8"), /Example Title/);
     assert.ok(fs.existsSync(destinationPng));
-    assert.equal(first[0].imageUrl, "/assets/images/generated/posts/2026-12-20-example.png");
+    assert.equal(first[0].imageUrl, "/assets/images/generated/posts/example.png");
 
     const pngMtime = fs.statSync(pngPath).mtimeMs;
     generatePostCards({ rootDir: tempDir, pathEnv });
@@ -167,7 +167,7 @@ test("generates cards and reuses unchanged output", () => {
 
     fs.writeFileSync(
       postPath,
-      "---\ntitle: Changed Title\ndescription: Example description\n---\nBody\n",
+      "---\ntitle: Changed Title\ndate: '2026-12-20T00:00:00Z'\ndescription: Example description\n---\nBody\n",
     );
     generatePostCards({ rootDir: tempDir, pathEnv });
 
@@ -182,7 +182,7 @@ test("missing PNG is rasterized even when SVG is unchanged", () => {
   const { tempDir, binDir, logPath } = createTempProject();
   const pathEnv = `${binDir}${path.delimiter}${process.env.PATH ?? ""}`;
   const cacheDir = path.join(tempDir, ".astro-cache", "post-title-cards");
-  const pngPath = path.join(cacheDir, "2026-12-20-example.png");
+  const pngPath = path.join(cacheDir, "example.png");
 
   try {
     generatePostCards({ rootDir: tempDir, pathEnv });
@@ -200,8 +200,8 @@ test("failed rasterization leaves a consistent cache for retry", () => {
   const { tempDir, binDir, logPath, postPath } = createTempProject();
   const pathEnv = `${binDir}${path.delimiter}${process.env.PATH ?? ""}`;
   const cacheDir = path.join(tempDir, ".astro-cache", "post-title-cards");
-  const svgPath = path.join(cacheDir, "2026-12-20-example.svg");
-  const pngPath = path.join(cacheDir, "2026-12-20-example.png");
+  const svgPath = path.join(cacheDir, "example.svg");
+  const pngPath = path.join(cacheDir, "example.png");
   const destinationPng = path.join(
     tempDir,
     "public",
@@ -209,7 +209,7 @@ test("failed rasterization leaves a consistent cache for retry", () => {
     "images",
     "generated",
     "posts",
-    "2026-12-20-example.png",
+    "example.png",
   );
   const failureMarker = path.join(tempDir, "fail-rasterizer");
   const rasterizerPath = path.join(binDir, "rsvg-convert");
@@ -223,7 +223,7 @@ test("failed rasterization leaves a consistent cache for retry", () => {
 
     fs.writeFileSync(
       postPath,
-      "---\ntitle: Changed Title\ndescription: Changed description\n---\nBody\n",
+      "---\ntitle: Changed Title\ndate: '2026-12-20T00:00:00Z'\ndescription: Changed description\n---\nBody\n",
     );
     fs.writeFileSync(
       rasterizerPath,
@@ -273,20 +273,20 @@ test("rejects non-string card metadata with the source path", () => {
   try {
     fs.writeFileSync(
       postPath,
-      "---\ntitle:\n  - not\n  - text\ndescription: Example description\n---\nBody\n",
+      "---\ntitle:\n  - not\n  - text\ndate: '2026-12-20T00:00:00Z'\ndescription: Example description\n---\nBody\n",
     );
     assert.throws(
       () => generatePostCards({ rootDir: tempDir, pathEnv: "" }),
-      /_posts\/2026-12-20-example\.md/,
+      /src\/content\/blog\/example\.md/,
     );
 
     fs.writeFileSync(
       postPath,
-      "---\ntitle: Example Title\ndescription:\n  nested: value\n---\nBody\n",
+      "---\ntitle: Example Title\ndate: '2026-12-20T00:00:00Z'\ndescription:\n  nested: value\n---\nBody\n",
     );
     assert.throws(
       () => generatePostCards({ rootDir: tempDir, pathEnv: "" }),
-      /_posts\/2026-12-20-example\.md/,
+      /src\/content\/blog\/example\.md/,
     );
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
@@ -307,7 +307,7 @@ test("rasterizer lookup is lazy and missing rasterizer fails clearly", () => {
 
     fs.writeFileSync(
       postPath,
-      "---\ntitle: Needs Rasterizer\ndescription: Example description\n---\nBody\n",
+      "---\ntitle: Needs Rasterizer\ndate: '2026-12-20T00:00:00Z'\ndescription: Example description\n---\nBody\n",
     );
     assert.throws(
       () => generatePostCards({ rootDir: tempDir, pathEnv: "" }),
@@ -321,13 +321,6 @@ test("rasterizer lookup is lazy and missing rasterizer fails clearly", () => {
 test("generated cards match fixture filenames, dimensions, and read-time labels", () => {
   const destinationDir = path.join(rootDir, "public", "assets", "images", "generated", "posts");
   const cacheDir = path.join(rootDir, ".astro-cache", "post-title-cards");
-  const postByBasename = new Map(
-    Object.entries(fixture.postRoutes).map(([sourceKey, post]) => [
-      path.basename(sourceKey, ".md"),
-      post,
-    ]),
-  );
-
   for (const [filename, card] of Object.entries(fixture.postCards)) {
     const pngPath = path.join(destinationDir, filename);
     const svgPath = path.join(cacheDir, `${filename.replace(/\.png$/, ".svg")}`);
@@ -347,8 +340,8 @@ test("generated cards match fixture filenames, dimensions, and read-time labels"
     assert.match(svg, new RegExp(`${match[1]} min read`));
 
     const basename = filename.replace(/\.png$/, "");
-    const post = postByBasename.get(basename);
-    assert.ok(post, `no fixture post for ${basename}`);
+    const post = fixture.posts[basename];
+    assert.ok(post, `no contract post for ${basename}`);
     assert.equal(
       card.readTimeLabel,
       `${fixture.routes[post.url].readingTime} min read`,

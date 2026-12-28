@@ -100,11 +100,11 @@ test("syntax highlighting uses CSS custom properties instead of hardcoded colors
   assert.doesNotMatch(
     shikiTheme,
     /#dd1144|#999988|#009999/,
-    "expected syntax palette to stop hardcoding legacy light-theme hex values",
+    "expected syntax palette to use runtime code color variables",
   );
 });
 
-test("Sass source no longer uses legacy Greek design tokens", () => {
+test("Sass source uses semantic design tokens", () => {
   const sassFiles = walkFiles(path.join(rootDir, "src", "styles"));
   const greekTokenPattern = /tokens\.\$(alpha|beta|gama|delta|epsilon|prose)\b/;
 

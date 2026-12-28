@@ -10,11 +10,10 @@ import { rehypeBaseUrl } from "./rehype-base-url";
 import { rehypeInlineCodeBreaks } from "./rehype-inline-code-breaks";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkDiagramIncludes } from "./remark-diagram-includes";
-import { remarkKramdownListBlocks } from "./remark-kramdown-list-blocks";
 import { remarkMarkdownAlerts } from "./remark-markdown-alerts";
 import { aallamShikiTheme } from "../shiki/theme";
-import { kramdownCompatibilityTransformer } from "../shiki/transformers";
-import { normalizeBase } from "../urls";
+import { siteSyntaxTransformer } from "../shiki/transformers";
+import { configuredBase } from "../urls";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const diagramDir = path.join(rootDir, "src", "diagrams");
@@ -27,7 +26,6 @@ function markdownProcessorConfig(
 ): Pick<UnifiedProcessorOptions, "remarkPlugins" | "rehypePlugins" | "gfm" | "smartypants"> {
   return {
     remarkPlugins: [
-      remarkKramdownListBlocks,
       [remarkDiagramIncludes, { diagramDir }],
       remarkMarkdownAlerts,
     ],
@@ -53,7 +51,7 @@ function shikiConfig() {
     },
     wrap: null,
     defaultColor: false as const,
-    transformers: [kramdownCompatibilityTransformer],
+    transformers: [siteSyntaxTransformer],
   };
 }
 
@@ -63,7 +61,7 @@ function shikiConfig() {
  * @param base Deployment base path for content URL rewriting.
  * @returns Astro `markdown` configuration object.
  */
-export function siteMarkdownOptions(base = normalizeBase(process.env.BASE_PATH || "/")) {
+export function siteMarkdownOptions(base = configuredBase()) {
   return {
     syntaxHighlight: "shiki" as const,
     processor: unified(markdownProcessorConfig(base)),
@@ -80,7 +78,7 @@ export function siteMarkdownOptions(base = normalizeBase(process.env.BASE_PATH |
  */
 export async function renderMarkdownHtml(
   markdown: string,
-  base = normalizeBase(process.env.BASE_PATH || "/"),
+  base = configuredBase(),
 ): Promise<string> {
   const processor = await createMarkdownProcessor({
     syntaxHighlight: "shiki" as const,

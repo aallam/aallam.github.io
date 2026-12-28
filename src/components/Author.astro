@@ -1,10 +1,10 @@
 ---
 import { siteConfig } from "../config";
-import type { LegacyPost } from "../lib/posts";
+import type { Post } from "../lib/posts";
 import { absoluteUrl, encodeShareQueryValue, withBase } from "../lib/urls";
 
 export interface Props {
-  post: LegacyPost;
+  post: Post;
 }
 
 const { post } = Astro.props;

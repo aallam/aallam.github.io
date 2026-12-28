@@ -1,0 +1,4782 @@
+{
+  "routes": {
+    "/": {
+      "file": "index.html",
+      "title": "Home | Mouaad Aallam",
+      "description": "Software engineer writing about systems design, cloud infrastructure, Kotlin, Java, and reliable software.",
+      "canonical": "https://aallam.com/",
+      "ogImage": "https://aallam.com/assets/images/social-card.png",
+      "ogTitle": "Home",
+      "ogDescription": "Software engineer writing about systems design, cloud infrastructure, Kotlin, Java, and reliable software.",
+      "ogUrl": "https://aallam.com/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "website",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/social-card.png",
+      "twitterTitle": "Home",
+      "publishedTime": null,
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "description": "Software engineer writing about systems design, cloud infrastructure, Kotlin, Java, and reliable software.",
+        "headline": "Home",
+        "image": "https://aallam.com/assets/images/social-card.png",
+        "name": "Mouaad Aallam",
+        "url": "https://aallam.com/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "page home"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/404.html": {
+      "file": "404.html",
+      "title": "404 | Mouaad Aallam",
+      "description": "Mouaad Aallam’s personal website/blog",
+      "canonical": "https://aallam.com/404",
+      "ogImage": "https://aallam.com/assets/images/social-card.png",
+      "ogTitle": "404",
+      "ogDescription": "Mouaad Aallam’s personal website/blog",
+      "ogUrl": "https://aallam.com/404",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "website",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/social-card.png",
+      "twitterTitle": "404",
+      "publishedTime": null,
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "Mouaad Aallam’s personal website/blog",
+        "headline": "404",
+        "image": "https://aallam.com/assets/images/social-card.png",
+        "url": "https://aallam.com/404"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "page 404"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": null,
+          "text": "404"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/about/": {
+      "file": "about/index.html",
+      "title": "About | Mouaad Aallam",
+      "description": "About Mouaad Aallam, a software engineer working on architecture, infrastructure, and reliable systems.",
+      "canonical": "https://aallam.com/about/",
+      "ogImage": "https://aallam.com/assets/images/social-card.png",
+      "ogTitle": "About",
+      "ogDescription": "About Mouaad Aallam, a software engineer working on architecture, infrastructure, and reliable systems.",
+      "ogUrl": "https://aallam.com/about/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "website",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/social-card.png",
+      "twitterTitle": "About",
+      "publishedTime": null,
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "description": "About Mouaad Aallam, a software engineer working on architecture, infrastructure, and reliable systems.",
+        "headline": "About",
+        "image": "https://aallam.com/assets/images/social-card.png",
+        "name": "Mouaad Aallam",
+        "url": "https://aallam.com/about/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "page about"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "id": "interests",
+          "text": "Interests"
+        },
+        {
+          "level": 2,
+          "id": "contact",
+          "text": "Contact"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/asynchronous-programming-with-kotlin/": {
+      "file": "asynchronous-programming-with-kotlin/index.html",
+      "title": "Asynchronous Programming with Kotlin | Mouaad Aallam",
+      "description": "Understanding asynchrony, concurrency, and parallelism in Kotlin. Learn how coroutines solve async programming challenges with cooperative multitasking.",
+      "canonical": "https://aallam.com/asynchronous-programming-with-kotlin/",
+      "ogImage": "https://aallam.com/assets/images/blog/intro_coroutines_request.png",
+      "ogTitle": "Asynchronous Programming with Kotlin",
+      "ogDescription": "Understanding asynchrony, concurrency, and parallelism in Kotlin. Learn how coroutines solve async programming challenges with cooperative multitasking.",
+      "ogUrl": "https://aallam.com/asynchronous-programming-with-kotlin/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/intro_coroutines_request.png",
+      "twitterTitle": "Asynchronous Programming with Kotlin",
+      "publishedTime": "2019-06-05T21:06:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-06-05T21:06:00+00:00",
+        "datePublished": "2019-06-05T21:06:00+00:00",
+        "description": "Understanding asynchrony, concurrency, and parallelism in Kotlin. Learn how coroutines solve async programming challenges with cooperative multitasking.",
+        "headline": "Asynchronous Programming with Kotlin",
+        "image": "https://aallam.com/assets/images/blog/intro_coroutines_request.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/asynchronous-programming-with-kotlin/"
+        },
+        "url": "https://aallam.com/asynchronous-programming-with-kotlin/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Asynchronous Programming with Kotlin"
+        },
+        {
+          "level": 2,
+          "id": "asynchrony-concurrency-and-parallelism",
+          "text": "Asynchrony, Concurrency, and Parallelism"
+        },
+        {
+          "level": 3,
+          "id": "asynchrony",
+          "text": "Asynchrony"
+        },
+        {
+          "level": 3,
+          "id": "concurrency",
+          "text": "Concurrency"
+        },
+        {
+          "level": 3,
+          "id": "parallelism",
+          "text": "Parallelism"
+        },
+        {
+          "level": 2,
+          "id": "the-problematic",
+          "text": "The problematic"
+        },
+        {
+          "level": 4,
+          "id": "thread-by-request",
+          "text": "Thread by request"
+        },
+        {
+          "level": 4,
+          "id": "thread-pool",
+          "text": "Thread Pool"
+        },
+        {
+          "level": 4,
+          "id": "yield-and-continue",
+          "text": "Yield and Continue"
+        },
+        {
+          "level": 2,
+          "id": "reactive-streams-and-coroutines",
+          "text": "Reactive Streams and Coroutines"
+        },
+        {
+          "level": 2,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 1,
+      "readingTime": 3
+    },
+    "/blog/": {
+      "file": "blog/index.html",
+      "title": "Blog | Mouaad Aallam",
+      "description": "Articles about software engineering, architecture, the JVM, Kotlin, RxJava, and building reliable systems.",
+      "canonical": "https://aallam.com/blog/",
+      "ogImage": "https://aallam.com/assets/images/social-card.png",
+      "ogTitle": "Blog",
+      "ogDescription": "Articles about software engineering, architecture, the JVM, Kotlin, RxJava, and building reliable systems.",
+      "ogUrl": "https://aallam.com/blog/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "website",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/social-card.png",
+      "twitterTitle": "Blog",
+      "publishedTime": null,
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "Articles about software engineering, architecture, the JVM, Kotlin, RxJava, and building reliable systems.",
+        "headline": "Blog",
+        "image": "https://aallam.com/assets/images/social-card.png",
+        "url": "https://aallam.com/blog/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "page blog"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Mouaad Aallam"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Finding a Race Condition with TLA+"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "API Design Lessons from Building Libraries"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Java Memory Model"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "JVM Architecture"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Reactive Programming with RxJava"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Java 8 Interface Methods for Android"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Hello World!"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/code-execution-for-mcp/": {
+      "file": "code-execution-for-mcp/index.html",
+      "title": "Code execution for MCP | Mouaad Aallam",
+      "description": "Why code execution helps AI agents using MCP scale beyond direct tool loops, and how execbox keeps capability and runtime boundaries explicit.",
+      "canonical": "https://aallam.com/code-execution-for-mcp/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/code-execution-for-mcp.png",
+      "ogTitle": "Code execution for MCP",
+      "ogDescription": "Why code execution helps AI agents using MCP scale beyond direct tool loops, and how execbox keeps capability and runtime boundaries explicit.",
+      "ogUrl": "https://aallam.com/code-execution-for-mcp/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/code-execution-for-mcp.png",
+      "twitterTitle": "Code execution for MCP",
+      "publishedTime": "2026-04-12T12:10:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2026-04-12T12:10:00+00:00",
+        "datePublished": "2026-04-12T12:10:00+00:00",
+        "description": "Why code execution helps AI agents using MCP scale beyond direct tool loops, and how execbox keeps capability and runtime boundaries explicit.",
+        "headline": "Code execution for MCP",
+        "image": "https://aallam.com/assets/images/generated/posts/code-execution-for-mcp.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/code-execution-for-mcp/"
+        },
+        "url": "https://aallam.com/code-execution-for-mcp/"
+      },
+      "noindex": true,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Code execution for MCP"
+        },
+        {
+          "level": 2,
+          "id": "problem",
+          "text": "Problem"
+        },
+        {
+          "level": 2,
+          "id": "signals",
+          "text": "Signals"
+        },
+        {
+          "level": 2,
+          "id": "execbox",
+          "text": "Execbox"
+        },
+        {
+          "level": 2,
+          "id": "usage",
+          "text": "Usage"
+        },
+        {
+          "level": 2,
+          "id": "boundaries",
+          "text": "Boundaries"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": true,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 5
+    },
+    "/configuration-is-a-distributed-system/": {
+      "file": "configuration-is-a-distributed-system/index.html",
+      "title": "The Secret Exists. The Worker Still Fails. | Mouaad Aallam",
+      "description": "A worked example of a Kubernetes worker that fails despite a valid Secret: follow the value, find the startup check, and fix the right process.",
+      "canonical": "https://aallam.com/configuration-is-a-distributed-system/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/configuration-is-a-distributed-system.png",
+      "ogTitle": "The Secret Exists. The Worker Still Fails.",
+      "ogDescription": "A worked example of a Kubernetes worker that fails despite a valid Secret: follow the value, find the startup check, and fix the right process.",
+      "ogUrl": "https://aallam.com/configuration-is-a-distributed-system/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/configuration-is-a-distributed-system.png",
+      "twitterTitle": "The Secret Exists. The Worker Still Fails.",
+      "publishedTime": "2026-08-02T12:00:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2026-08-02T12:00:00+00:00",
+        "datePublished": "2026-08-02T12:00:00+00:00",
+        "description": "A worked example of a Kubernetes worker that fails despite a valid Secret: follow the value, find the startup check, and fix the right process.",
+        "headline": "The Secret Exists. The Worker Still Fails.",
+        "image": "https://aallam.com/assets/images/generated/posts/configuration-is-a-distributed-system.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/configuration-is-a-distributed-system/"
+        },
+        "url": "https://aallam.com/configuration-is-a-distributed-system/"
+      },
+      "noindex": true,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "The Secret Exists. The Worker Still Fails."
+        },
+        {
+          "level": 2,
+          "id": "start-with-the-failed-process",
+          "text": "Start with the failed process"
+        },
+        {
+          "level": 2,
+          "id": "follow-the-value-into-each-process",
+          "text": "Follow the value into each process"
+        },
+        {
+          "level": 2,
+          "id": "find-out-why-the-worker-needs-it",
+          "text": "Find out why the worker needs it"
+        },
+        {
+          "level": 2,
+          "id": "fix-the-requirement-then-prove-the-fix",
+          "text": "Fix the requirement, then prove the fix"
+        },
+        {
+          "level": 2,
+          "id": "a-restart-only-helps-after-the-setup-is-right",
+          "text": "A restart only helps after the setup is right"
+        },
+        {
+          "level": 2,
+          "id": "a-short-checklist-for-the-next-failure",
+          "text": "A short checklist for the next failure"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": true,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 5
+    },
+    "/data-mining-recommender-systems/": {
+      "file": "data-mining-recommender-systems/index.html",
+      "title": "Data Mining : Recommender Systems | Mouaad Aallam",
+      "description": "Introduction to recommender systems in data mining: collaborative filtering, content-based filtering, and hybrid approaches explained.",
+      "canonical": "https://aallam.com/data-mining-recommender-systems/",
+      "ogImage": "https://aallam.com/assets/images/blog/datamining.png",
+      "ogTitle": "Data Mining : Recommender Systems",
+      "ogDescription": "Introduction to recommender systems in data mining: collaborative filtering, content-based filtering, and hybrid approaches explained.",
+      "ogUrl": "https://aallam.com/data-mining-recommender-systems/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/datamining.png",
+      "twitterTitle": "Data Mining : Recommender Systems",
+      "publishedTime": "2016-12-20T18:10:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2016-12-20T18:10:00+00:00",
+        "datePublished": "2016-12-20T18:10:00+00:00",
+        "description": "Introduction to recommender systems in data mining: collaborative filtering, content-based filtering, and hybrid approaches explained.",
+        "headline": "Data Mining : Recommender Systems",
+        "image": "https://aallam.com/assets/images/blog/datamining.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/data-mining-recommender-systems/"
+        },
+        "url": "https://aallam.com/data-mining-recommender-systems/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Data Mining : Recommender Systems"
+        },
+        {
+          "level": 3,
+          "id": "dataset",
+          "text": "Dataset"
+        },
+        {
+          "level": 3,
+          "id": "frameworks--libraries",
+          "text": "Frameworks & Libraries"
+        },
+        {
+          "level": 3,
+          "id": "data-analysis",
+          "text": "Data Analysis"
+        },
+        {
+          "level": 3,
+          "id": "basic-recommender-system",
+          "text": "Basic Recommender System"
+        },
+        {
+          "level": 3,
+          "id": "similarity-recommender",
+          "text": "Similarity Recommender"
+        },
+        {
+          "level": 3,
+          "id": "factorization-recommender",
+          "text": "Factorization Recommender"
+        },
+        {
+          "level": 4,
+          "id": "rating-performance-",
+          "text": "Rating Performance :"
+        },
+        {
+          "level": 4,
+          "id": "ranking-performance-",
+          "text": "Ranking Performance :"
+        },
+        {
+          "level": 3,
+          "id": "results--optimization",
+          "text": "Results & Optimization"
+        },
+        {
+          "level": 3,
+          "id": "recommend-songs",
+          "text": "Recommend Songs"
+        },
+        {
+          "level": 3,
+          "id": "conclusion",
+          "text": "Conclusion"
+        },
+        {
+          "level": 3,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 7
+    },
+    "/debconf-in-debian-packages/": {
+      "file": "debconf-in-debian-packages/index.html",
+      "title": "Debconf in Debian Packages | Mouaad Aallam",
+      "description": "Learn how to use debconf to ask users questions during Debian package installation and handle multilingual support with po-debconf.",
+      "canonical": "https://aallam.com/debconf-in-debian-packages/",
+      "ogImage": "https://aallam.com/assets/images/blog/debconf.png",
+      "ogTitle": "Debconf in Debian Packages",
+      "ogDescription": "Learn how to use debconf to ask users questions during Debian package installation and handle multilingual support with po-debconf.",
+      "ogUrl": "https://aallam.com/debconf-in-debian-packages/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/debconf.png",
+      "twitterTitle": "Debconf in Debian Packages",
+      "publishedTime": "2016-07-10T03:09:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2016-07-10T03:09:00+00:00",
+        "datePublished": "2016-07-10T03:09:00+00:00",
+        "description": "Learn how to use debconf to ask users questions during Debian package installation and handle multilingual support with po-debconf.",
+        "headline": "Debconf in Debian Packages",
+        "image": "https://aallam.com/assets/images/blog/debconf.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/debconf-in-debian-packages/"
+        },
+        "url": "https://aallam.com/debconf-in-debian-packages/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Debconf in Debian Packages"
+        },
+        {
+          "level": 3,
+          "id": "steps",
+          "text": "Steps:"
+        },
+        {
+          "level": 3,
+          "id": "examples",
+          "text": "Examples:"
+        },
+        {
+          "level": 3,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 2
+    },
+    "/debian-chroot-in-ubuntu/": {
+      "file": "debian-chroot-in-ubuntu/index.html",
+      "title": "Debian Chroot in Ubuntu | Mouaad Aallam",
+      "description": "Step-by-step guide to setting up a Debian chroot environment in Ubuntu using Debootstrap for Debian package development and testing.",
+      "canonical": "https://aallam.com/debian-chroot-in-ubuntu/",
+      "ogImage": "https://aallam.com/assets/images/blog/chroot-debian.png",
+      "ogTitle": "Debian Chroot in Ubuntu",
+      "ogDescription": "Step-by-step guide to setting up a Debian chroot environment in Ubuntu using Debootstrap for Debian package development and testing.",
+      "ogUrl": "https://aallam.com/debian-chroot-in-ubuntu/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/chroot-debian.png",
+      "twitterTitle": "Debian Chroot in Ubuntu",
+      "publishedTime": "2016-06-11T20:51:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2016-06-11T20:51:00+00:00",
+        "datePublished": "2016-06-11T20:51:00+00:00",
+        "description": "Step-by-step guide to setting up a Debian chroot environment in Ubuntu using Debootstrap for Debian package development and testing.",
+        "headline": "Debian Chroot in Ubuntu",
+        "image": "https://aallam.com/assets/images/blog/chroot-debian.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/debian-chroot-in-ubuntu/"
+        },
+        "url": "https://aallam.com/debian-chroot-in-ubuntu/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Debian Chroot in Ubuntu"
+        },
+        {
+          "level": 4,
+          "id": "sources",
+          "text": "Sources:"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 1
+    },
+    "/feed-gsoc.xml": {
+      "file": "feed-gsoc.xml",
+      "title": null,
+      "description": null,
+      "canonical": null,
+      "ogImage": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogUrl": null,
+      "ogSiteName": null,
+      "ogType": null,
+      "twitterCard": null,
+      "twitterImage": null,
+      "twitterTitle": null,
+      "publishedTime": null,
+      "jsonLd": null,
+      "noindex": false,
+      "bodyClasses": [],
+      "headings": [],
+      "hasThemeToggle": false,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/feed.xml": {
+      "file": "feed.xml",
+      "title": null,
+      "description": null,
+      "canonical": null,
+      "ogImage": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogUrl": null,
+      "ogSiteName": null,
+      "ogType": null,
+      "twitterCard": null,
+      "twitterImage": null,
+      "twitterTitle": null,
+      "publishedTime": null,
+      "jsonLd": null,
+      "noindex": false,
+      "bodyClasses": [],
+      "headings": [],
+      "hasThemeToggle": false,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/finding-a-race-condition-with-tla-plus/": {
+      "file": "finding-a-race-condition-with-tla-plus/index.html",
+      "title": "Finding a Race Condition with TLA+ | Mouaad Aallam",
+      "description": "A workspace switches to French, then reads English again. A small TLA+ model shows how a delayed cache fill can bring back an old setting.",
+      "canonical": "https://aallam.com/finding-a-race-condition-with-tla-plus/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/finding-a-race-condition-with-tla-plus.png",
+      "ogTitle": "Finding a Race Condition with TLA+",
+      "ogDescription": "A workspace switches to French, then reads English again. A small TLA+ model shows how a delayed cache fill can bring back an old setting.",
+      "ogUrl": "https://aallam.com/finding-a-race-condition-with-tla-plus/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/finding-a-race-condition-with-tla-plus.png",
+      "twitterTitle": "Finding a Race Condition with TLA+",
+      "publishedTime": "2026-12-20T00:00:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2026-12-20T00:00:00+00:00",
+        "datePublished": "2026-12-20T00:00:00+00:00",
+        "description": "A workspace switches to French, then reads English again. A small TLA+ model shows how a delayed cache fill can bring back an old setting.",
+        "headline": "Finding a Race Condition with TLA+",
+        "image": "https://aallam.com/assets/images/generated/posts/finding-a-race-condition-with-tla-plus.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/finding-a-race-condition-with-tla-plus/"
+        },
+        "url": "https://aallam.com/finding-a-race-condition-with-tla-plus/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Finding a Race Condition with TLA+"
+        },
+        {
+          "level": 2,
+          "id": "what-should-a-read-promise",
+          "text": "What should a read promise?"
+        },
+        {
+          "level": 2,
+          "id": "which-read-breaks-the-rule",
+          "text": "Which read breaks the rule?"
+        },
+        {
+          "level": 2,
+          "id": "what-if-we-only-fill-an-empty-cache",
+          "text": "What if we only fill an empty cache?"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 5
+    },
+    "/gsoc16-the-end/": {
+      "file": "gsoc16-the-end/index.html",
+      "title": "GSoC’16: The End | Mouaad Aallam",
+      "description": "Reflection on successfully completing Google Summer of Code 2016 with Debian, sharing experiences, challenges, and learnings from the journey.",
+      "canonical": "https://aallam.com/gsoc16-the-end/",
+      "ogImage": "https://aallam.com/assets/images/blog/gsoc.png",
+      "ogTitle": "GSoC’16: The End",
+      "ogDescription": "Reflection on successfully completing Google Summer of Code 2016 with Debian, sharing experiences, challenges, and learnings from the journey.",
+      "ogUrl": "https://aallam.com/gsoc16-the-end/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/gsoc.png",
+      "twitterTitle": "GSoC’16: The End",
+      "publishedTime": "2016-08-30T17:01:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2016-08-30T17:01:00+00:00",
+        "datePublished": "2016-08-30T17:01:00+00:00",
+        "description": "Reflection on successfully completing Google Summer of Code 2016 with Debian, sharing experiences, challenges, and learnings from the journey.",
+        "headline": "GSoC’16: The End",
+        "image": "https://aallam.com/assets/images/blog/gsoc.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/gsoc16-the-end/"
+        },
+        "url": "https://aallam.com/gsoc16-the-end/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "GSoC'16: The End"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": 1
+    },
+    "/gsoc16/": {
+      "file": "gsoc16/index.html",
+      "title": "GSOC’16 | Mouaad Aallam",
+      "description": "Google Summer Of Code 2016",
+      "canonical": "https://aallam.com/gsoc16/",
+      "ogImage": "https://aallam.com/assets/images/blog/gsoc.png",
+      "ogTitle": "GSOC’16",
+      "ogDescription": "Google Summer Of Code 2016",
+      "ogUrl": "https://aallam.com/gsoc16/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/gsoc.png",
+      "twitterTitle": "GSOC’16",
+      "publishedTime": "2016-05-17T12:00:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2016-05-17T12:00:00+00:00",
+        "datePublished": "2016-05-17T12:00:00+00:00",
+        "description": "Google Summer Of Code 2016",
+        "headline": "GSOC’16",
+        "image": "https://aallam.com/assets/images/blog/gsoc.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/gsoc16/"
+        },
+        "url": "https://aallam.com/gsoc16/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "GSOC'16"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": 1
+    },
+    "/hello-world/": {
+      "file": "hello-world/index.html",
+      "title": "Hello World! | Mouaad Aallam",
+      "description": "The first post of the website/blog",
+      "canonical": "https://aallam.com/hello-world/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/hello-world.png",
+      "ogTitle": "Hello World!",
+      "ogDescription": "The first post of the website/blog",
+      "ogUrl": "https://aallam.com/hello-world/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/hello-world.png",
+      "twitterTitle": "Hello World!",
+      "publishedTime": "2016-04-06T00:00:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2016-04-06T00:00:00+00:00",
+        "datePublished": "2016-04-06T00:00:00+00:00",
+        "description": "The first post of the website/blog",
+        "headline": "Hello World!",
+        "image": "https://aallam.com/assets/images/generated/posts/hello-world.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/hello-world/"
+        },
+        "url": "https://aallam.com/hello-world/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Hello World!"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 1
+    },
+    "/java-8-interface-methods-for-android/": {
+      "file": "java-8-interface-methods-for-android/index.html",
+      "title": "Java 8 Interface Methods for Android | Mouaad Aallam",
+      "description": "Explore Java 8 interface features for Android development: default methods, static methods, and functional interfaces with practical examples.",
+      "canonical": "https://aallam.com/java-8-interface-methods-for-android/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/java-8-interface-methods-for-android.png",
+      "ogTitle": "Java 8 Interface Methods for Android",
+      "ogDescription": "Explore Java 8 interface features for Android development: default methods, static methods, and functional interfaces with practical examples.",
+      "ogUrl": "https://aallam.com/java-8-interface-methods-for-android/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/java-8-interface-methods-for-android.png",
+      "twitterTitle": "Java 8 Interface Methods for Android",
+      "publishedTime": "2018-11-23T18:07:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2018-11-23T18:07:00+00:00",
+        "datePublished": "2018-11-23T18:07:00+00:00",
+        "description": "Explore Java 8 interface features for Android development: default methods, static methods, and functional interfaces with practical examples.",
+        "headline": "Java 8 Interface Methods for Android",
+        "image": "https://aallam.com/assets/images/generated/posts/java-8-interface-methods-for-android.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/java-8-interface-methods-for-android/"
+        },
+        "url": "https://aallam.com/java-8-interface-methods-for-android/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Java 8 Interface Methods for Android"
+        },
+        {
+          "level": 2,
+          "id": "compile-java-8-code",
+          "text": "Compile Java 8 Code"
+        },
+        {
+          "level": 2,
+          "id": "dex-analysis",
+          "text": "Dex Analysis"
+        },
+        {
+          "level": 2,
+          "id": "default-methods",
+          "text": "Default Methods"
+        },
+        {
+          "level": 2,
+          "id": "static-method",
+          "text": "Static Method"
+        },
+        {
+          "level": 2,
+          "id": "conclusion",
+          "text": "Conclusion"
+        },
+        {
+          "level": 2,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 3,
+      "readingTime": 1
+    },
+    "/java-memory-model/": {
+      "file": "java-memory-model/index.html",
+      "title": "Java Memory Model | Mouaad Aallam",
+      "description": "Deep dive into Java Memory Model covering sequential consistency, happens-before relationships, volatile, synchronized, and concurrency optimization patterns.",
+      "canonical": "https://aallam.com/java-memory-model/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/java-memory-model.png",
+      "ogTitle": "Java Memory Model",
+      "ogDescription": "Deep dive into Java Memory Model covering sequential consistency, happens-before relationships, volatile, synchronized, and concurrency optimization patterns.",
+      "ogUrl": "https://aallam.com/java-memory-model/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/java-memory-model.png",
+      "twitterTitle": "Java Memory Model",
+      "publishedTime": "2019-08-24T14:42:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-08-24T14:42:00+00:00",
+        "datePublished": "2019-08-24T14:42:00+00:00",
+        "description": "Deep dive into Java Memory Model covering sequential consistency, happens-before relationships, volatile, synchronized, and concurrency optimization patterns.",
+        "headline": "Java Memory Model",
+        "image": "https://aallam.com/assets/images/generated/posts/java-memory-model.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/java-memory-model/"
+        },
+        "url": "https://aallam.com/java-memory-model/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Java Memory Model"
+        },
+        {
+          "level": 2,
+          "id": "sequential-consistency",
+          "text": "Sequential consistency"
+        },
+        {
+          "level": 2,
+          "id": "atomicity",
+          "text": "Atomicity"
+        },
+        {
+          "level": 2,
+          "id": "what-is-the-java-memory-model",
+          "text": "What is the Java memory model?"
+        },
+        {
+          "level": 3,
+          "id": "building-blocks",
+          "text": "Building blocks"
+        },
+        {
+          "level": 3,
+          "id": "volatile",
+          "text": "Volatile"
+        },
+        {
+          "level": 3,
+          "id": "synchronized",
+          "text": "Synchronized"
+        },
+        {
+          "level": 3,
+          "id": "thread-life-cycle-semantics",
+          "text": "Thread life-cycle semantics"
+        },
+        {
+          "level": 3,
+          "id": "final-field-semantics",
+          "text": "Final field semantics"
+        },
+        {
+          "level": 2,
+          "id": "in-practice",
+          "text": "In Practice"
+        },
+        {
+          "level": 3,
+          "id": "double-checking",
+          "text": "Double-checking"
+        },
+        {
+          "level": 3,
+          "id": "arrays",
+          "text": "Arrays"
+        },
+        {
+          "level": 2,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 3,
+      "readingTime": 4
+    },
+    "/java-virtual-machine-architecture/": {
+      "file": "java-virtual-machine-architecture/index.html",
+      "title": "JVM Architecture | Mouaad Aallam",
+      "description": "Overview of Java 8 JVM architecture: class loading, runtime data areas, execution, JIT compilation, garbage collection, and JNI in HotSpot.",
+      "canonical": "https://aallam.com/java-virtual-machine-architecture/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/java-virtual-machine-architecture.png",
+      "ogTitle": "JVM Architecture",
+      "ogDescription": "Overview of Java 8 JVM architecture: class loading, runtime data areas, execution, JIT compilation, garbage collection, and JNI in HotSpot.",
+      "ogUrl": "https://aallam.com/java-virtual-machine-architecture/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/java-virtual-machine-architecture.png",
+      "twitterTitle": "JVM Architecture",
+      "publishedTime": "2019-08-08T16:16:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-08-08T16:16:00+00:00",
+        "datePublished": "2019-08-08T16:16:00+00:00",
+        "description": "Overview of Java 8 JVM architecture: class loading, runtime data areas, execution, JIT compilation, garbage collection, and JNI in HotSpot.",
+        "headline": "JVM Architecture",
+        "image": "https://aallam.com/assets/images/generated/posts/java-virtual-machine-architecture.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/java-virtual-machine-architecture/"
+        },
+        "url": "https://aallam.com/java-virtual-machine-architecture/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "JVM Architecture"
+        },
+        {
+          "level": 2,
+          "id": "class-loading",
+          "text": "Class loading"
+        },
+        {
+          "level": 3,
+          "id": "loading",
+          "text": "Loading"
+        },
+        {
+          "level": 3,
+          "id": "linking",
+          "text": "Linking"
+        },
+        {
+          "level": 3,
+          "id": "initialization",
+          "text": "Initialization"
+        },
+        {
+          "level": 2,
+          "id": "runtime-data-areas",
+          "text": "Runtime data areas"
+        },
+        {
+          "level": 2,
+          "id": "execution-engine",
+          "text": "Execution engine"
+        },
+        {
+          "level": 3,
+          "id": "interpreter-and-jit-compiler",
+          "text": "Interpreter and JIT compiler"
+        },
+        {
+          "level": 3,
+          "id": "garbage-collection",
+          "text": "Garbage collection"
+        },
+        {
+          "level": 2,
+          "id": "native-code",
+          "text": "Native code"
+        },
+        {
+          "level": 2,
+          "id": "threads",
+          "text": "Threads"
+        },
+        {
+          "level": 2,
+          "id": "summary",
+          "text": "Summary"
+        },
+        {
+          "level": 2,
+          "id": "useful-commands",
+          "text": "Useful commands"
+        },
+        {
+          "level": 2,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 3,
+      "readingTime": 6
+    },
+    "/kotlin-coroutines-basics/": {
+      "file": "kotlin-coroutines-basics/index.html",
+      "title": "Kotlin Coroutines Basics | Mouaad Aallam",
+      "description": "Learn Kotlin coroutines fundamentals: builders, structured concurrency, dispatchers, and scopes. Practical guide with examples for async programming.",
+      "canonical": "https://aallam.com/kotlin-coroutines-basics/",
+      "ogImage": "https://aallam.com/assets/images/blog/kotlin_coroutines_banner.png",
+      "ogTitle": "Kotlin Coroutines Basics",
+      "ogDescription": "Learn Kotlin coroutines fundamentals: builders, structured concurrency, dispatchers, and scopes. Practical guide with examples for async programming.",
+      "ogUrl": "https://aallam.com/kotlin-coroutines-basics/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/kotlin_coroutines_banner.png",
+      "twitterTitle": "Kotlin Coroutines Basics",
+      "publishedTime": "2019-06-08T14:52:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-06-08T14:52:00+00:00",
+        "datePublished": "2019-06-08T14:52:00+00:00",
+        "description": "Learn Kotlin coroutines fundamentals: builders, structured concurrency, dispatchers, and scopes. Practical guide with examples for async programming.",
+        "headline": "Kotlin Coroutines Basics",
+        "image": "https://aallam.com/assets/images/blog/kotlin_coroutines_banner.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/kotlin-coroutines-basics/"
+        },
+        "url": "https://aallam.com/kotlin-coroutines-basics/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Kotlin Coroutines Basics"
+        },
+        {
+          "level": 2,
+          "id": "first-coroutine",
+          "text": "First Coroutine"
+        },
+        {
+          "level": 2,
+          "id": "coroutine-builders",
+          "text": "Coroutine Builders"
+        },
+        {
+          "level": 3,
+          "id": "building-coroutines",
+          "text": "Building Coroutines"
+        },
+        {
+          "level": 2,
+          "id": "structured-concurrency",
+          "text": "Structured concurrency"
+        },
+        {
+          "level": 3,
+          "id": "using-the-outer-scopes-context",
+          "text": "Using the outer scope’s context"
+        },
+        {
+          "level": 3,
+          "id": "coroutinescope-extension-vs-suspend",
+          "text": "CoroutineScope extension vs suspend"
+        },
+        {
+          "level": 2,
+          "id": "coroutine-context-and-dispatchers",
+          "text": "Coroutine Context and Dispatchers"
+        },
+        {
+          "level": 3,
+          "id": "dispatchers",
+          "text": "Dispatchers"
+        },
+        {
+          "level": 2,
+          "id": "coroutine-scope",
+          "text": "Coroutine Scope"
+        },
+        {
+          "level": 2,
+          "id": "conclusion",
+          "text": "Conclusion"
+        },
+        {
+          "level": 2,
+          "id": "tips",
+          "text": "Tips"
+        },
+        {
+          "level": 2,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 1,
+      "readingTime": 5
+    },
+    "/kotlin-for-java-developers/": {
+      "file": "kotlin-for-java-developers/index.html",
+      "title": "Kotlin for Java Developers | Mouaad Aallam",
+      "description": "Complete guide for Java developers learning Kotlin. Covers types, nullability, lambdas, extensions, properties, OOP, and functional programming concepts.",
+      "canonical": "https://aallam.com/kotlin-for-java-developers/",
+      "ogImage": "https://aallam.com/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png",
+      "ogTitle": "Kotlin for Java Developers",
+      "ogDescription": "Complete guide for Java developers learning Kotlin. Covers types, nullability, lambdas, extensions, properties, OOP, and functional programming concepts.",
+      "ogUrl": "https://aallam.com/kotlin-for-java-developers/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png",
+      "twitterTitle": "Kotlin for Java Developers",
+      "publishedTime": "2018-10-29T14:29:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2018-10-29T14:29:00+00:00",
+        "datePublished": "2018-10-29T14:29:00+00:00",
+        "description": "Complete guide for Java developers learning Kotlin. Covers types, nullability, lambdas, extensions, properties, OOP, and functional programming concepts.",
+        "headline": "Kotlin for Java Developers",
+        "image": "https://aallam.com/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/kotlin-for-java-developers/"
+        },
+        "url": "https://aallam.com/kotlin-for-java-developers/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Kotlin for Java Developers"
+        },
+        {
+          "level": 2,
+          "id": "basics",
+          "text": "Basics"
+        },
+        {
+          "level": 3,
+          "id": "types",
+          "text": "Types"
+        },
+        {
+          "level": 2,
+          "id": "operators--conditions",
+          "text": "Operators & Conditions"
+        },
+        {
+          "level": 2,
+          "id": "loops",
+          "text": "Loops"
+        },
+        {
+          "level": 2,
+          "id": "operator-in",
+          "text": "Operator “in”"
+        },
+        {
+          "level": 2,
+          "id": "exceptions",
+          "text": "Exceptions"
+        },
+        {
+          "level": 2,
+          "id": "extension-functions",
+          "text": "Extension Functions"
+        },
+        {
+          "level": 2,
+          "id": "nullability",
+          "text": "Nullability"
+        },
+        {
+          "level": 2,
+          "id": "lambdas",
+          "text": "Lambdas"
+        },
+        {
+          "level": 3,
+          "id": "extensions-on-collections",
+          "text": "Extensions on Collections"
+        },
+        {
+          "level": 2,
+          "id": "functional-programming",
+          "text": "Functional Programming"
+        },
+        {
+          "level": 2,
+          "id": "properties",
+          "text": "Properties"
+        },
+        {
+          "level": 3,
+          "id": "lazylate-initialisation",
+          "text": "Lazy/late Initialisation"
+        },
+        {
+          "level": 2,
+          "id": "oriented-object-programming",
+          "text": "Oriented-Object Programming"
+        },
+        {
+          "level": 3,
+          "id": "visibility-modifiers",
+          "text": "Visibility Modifiers"
+        },
+        {
+          "level": 3,
+          "id": "constructors",
+          "text": "Constructors"
+        },
+        {
+          "level": 3,
+          "id": "class-modifiers",
+          "text": "Class Modifiers"
+        },
+        {
+          "level": 3,
+          "id": "objects",
+          "text": "Objects"
+        },
+        {
+          "level": 3,
+          "id": "constants",
+          "text": "Constants"
+        },
+        {
+          "level": 3,
+          "id": "operator-overload",
+          "text": "Operator Overload"
+        },
+        {
+          "level": 3,
+          "id": "conventions",
+          "text": "Conventions"
+        },
+        {
+          "level": 2,
+          "id": "inline-functions",
+          "text": "Inline functions"
+        },
+        {
+          "level": 3,
+          "id": "inlining",
+          "text": "Inlining"
+        },
+        {
+          "level": 2,
+          "id": "sequences",
+          "text": "Sequences"
+        },
+        {
+          "level": 3,
+          "id": "library-functions",
+          "text": "Library functions"
+        },
+        {
+          "level": 2,
+          "id": "lambda-with-receiver",
+          "text": "Lambda with Receiver"
+        },
+        {
+          "level": 3,
+          "id": "useful-library-functions",
+          "text": "Useful library functions"
+        },
+        {
+          "level": 4,
+          "id": "recap",
+          "text": "Recap"
+        },
+        {
+          "level": 2,
+          "id": "types-1",
+          "text": "Types"
+        },
+        {
+          "level": 3,
+          "id": "types-hiarchy",
+          "text": "Types Hiarchy"
+        },
+        {
+          "level": 3,
+          "id": "nullabe-types",
+          "text": "Nullabe Types"
+        },
+        {
+          "level": 3,
+          "id": "collections-types",
+          "text": "Collections Types"
+        },
+        {
+          "level": 2,
+          "id": "misc",
+          "text": "Misc."
+        },
+        {
+          "level": 3,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 12
+    },
+    "/projects/": {
+      "file": "projects/index.html",
+      "title": "Projects | Mouaad Aallam",
+      "description": "Projects, experiments, and open-source work by Mouaad Aallam across software engineering and infrastructure.",
+      "canonical": "https://aallam.com/projects/",
+      "ogImage": "https://aallam.com/assets/images/social-card.png",
+      "ogTitle": "Projects",
+      "ogDescription": "Projects, experiments, and open-source work by Mouaad Aallam across software engineering and infrastructure.",
+      "ogUrl": "https://aallam.com/projects/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "website",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/social-card.png",
+      "twitterTitle": "Projects",
+      "publishedTime": null,
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "Projects, experiments, and open-source work by Mouaad Aallam across software engineering and infrastructure.",
+        "headline": "Projects",
+        "image": "https://aallam.com/assets/images/social-card.png",
+        "url": "https://aallam.com/projects/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "page projects"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/reactivex-rxjava/": {
+      "file": "reactivex-rxjava/index.html",
+      "title": "Reactive Programming with RxJava | Mouaad Aallam",
+      "description": "Introduction to RxJava and reactive programming. Learn the fundamentals of ReactiveX for building asynchronous, event-based applications in Java.",
+      "canonical": "https://aallam.com/reactivex-rxjava/",
+      "ogImage": "https://aallam.com/assets/images/blog/reactivex.png",
+      "ogTitle": "Reactive Programming with RxJava",
+      "ogDescription": "Introduction to RxJava and reactive programming. Learn the fundamentals of ReactiveX for building asynchronous, event-based applications in Java.",
+      "ogUrl": "https://aallam.com/reactivex-rxjava/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/blog/reactivex.png",
+      "twitterTitle": "Reactive Programming with RxJava",
+      "publishedTime": "2019-01-29T23:06:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:06:00+00:00",
+        "datePublished": "2019-01-29T23:06:00+00:00",
+        "description": "Introduction to RxJava and reactive programming. Learn the fundamentals of ReactiveX for building asynchronous, event-based applications in Java.",
+        "headline": "Reactive Programming with RxJava",
+        "image": "https://aallam.com/assets/images/blog/reactivex.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/reactivex-rxjava/"
+        },
+        "url": "https://aallam.com/reactivex-rxjava/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Reactive Programming with RxJava"
+        },
+        {
+          "level": 2,
+          "id": "why-rxjava",
+          "text": "Why RxJava?"
+        },
+        {
+          "level": 2,
+          "id": "quickstart",
+          "text": "Quickstart"
+        },
+        {
+          "level": 2,
+          "id": "rxjava-vs-java-8-streams",
+          "text": "RxJava vs Java 8 streams"
+        },
+        {
+          "level": 2,
+          "id": "rxjava-series-guide",
+          "text": "RxJava Series Guide"
+        },
+        {
+          "level": 3,
+          "id": "fundamentals",
+          "text": "Fundamentals"
+        },
+        {
+          "level": 3,
+          "id": "operators",
+          "text": "Operators"
+        },
+        {
+          "level": 3,
+          "id": "advanced-topics",
+          "text": "Advanced Topics"
+        },
+        {
+          "level": 3,
+          "id": "flow-control",
+          "text": "Flow Control"
+        },
+        {
+          "level": 3,
+          "id": "backpressure",
+          "text": "Backpressure"
+        },
+        {
+          "level": 3,
+          "id": "customization",
+          "text": "Customization"
+        },
+        {
+          "level": 2,
+          "id": "sources",
+          "text": "Sources"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 3,
+      "readingTime": 2
+    },
+    "/rxjava-action-operators/": {
+      "file": "rxjava-action-operators/index.html",
+      "title": "RxJava: Action Operators | Mouaad Aallam",
+      "description": "RxJava action operators for logging, debugging, and inspecting stream lifecycles.",
+      "canonical": "https://aallam.com/rxjava-action-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-action-operators.png",
+      "ogTitle": "RxJava: Action Operators",
+      "ogDescription": "RxJava action operators for logging, debugging, and inspecting stream lifecycles.",
+      "ogUrl": "https://aallam.com/rxjava-action-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-action-operators.png",
+      "twitterTitle": "RxJava: Action Operators",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava action operators for logging, debugging, and inspecting stream lifecycles.",
+        "headline": "RxJava: Action Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-action-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-action-operators/"
+        },
+        "url": "https://aallam.com/rxjava-action-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Action Operators"
+        },
+        {
+          "level": 2,
+          "id": "doonnext",
+          "text": "doOnNext()"
+        },
+        {
+          "level": 2,
+          "id": "dooncomplete",
+          "text": "doOnComplete()"
+        },
+        {
+          "level": 2,
+          "id": "doonerror",
+          "text": "doOnError()"
+        },
+        {
+          "level": 2,
+          "id": "dooneach-and-doonterminate",
+          "text": "doOnEach() and doOnTerminate()"
+        },
+        {
+          "level": 2,
+          "id": "doonsubscribe",
+          "text": "doOnSubscribe()"
+        },
+        {
+          "level": 2,
+          "id": "doondispose",
+          "text": "doOnDispose()"
+        },
+        {
+          "level": 2,
+          "id": "dofinally",
+          "text": "doFinally"
+        },
+        {
+          "level": 2,
+          "id": "doonsuccess",
+          "text": "doOnSuccess()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-backpressure/": {
+      "file": "rxjava-backpressure/index.html",
+      "title": "RxJava: Backpressure | Mouaad Aallam",
+      "description": "RxJava backpressure basics for balancing fast producers and slow consumers.",
+      "canonical": "https://aallam.com/rxjava-backpressure/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-backpressure.png",
+      "ogTitle": "RxJava: Backpressure",
+      "ogDescription": "RxJava backpressure basics for balancing fast producers and slow consumers.",
+      "ogUrl": "https://aallam.com/rxjava-backpressure/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-backpressure.png",
+      "twitterTitle": "RxJava: Backpressure",
+      "publishedTime": "2019-05-01T14:18:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-05-01T14:18:00+00:00",
+        "datePublished": "2019-05-01T14:18:00+00:00",
+        "description": "RxJava backpressure basics for balancing fast producers and slow consumers.",
+        "headline": "RxJava: Backpressure",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-backpressure.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-backpressure/"
+        },
+        "url": "https://aallam.com/rxjava-backpressure/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Backpressure"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-buffering/": {
+      "file": "rxjava-buffering/index.html",
+      "title": "RxJava: Buffering | Mouaad Aallam",
+      "description": "RxJava buffering strategies for batching emissions by size, time, or skips.",
+      "canonical": "https://aallam.com/rxjava-buffering/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-buffering.png",
+      "ogTitle": "RxJava: Buffering",
+      "ogDescription": "RxJava buffering strategies for batching emissions by size, time, or skips.",
+      "ogUrl": "https://aallam.com/rxjava-buffering/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-buffering.png",
+      "twitterTitle": "RxJava: Buffering",
+      "publishedTime": "2019-03-19T13:27:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-03-19T13:27:00+00:00",
+        "datePublished": "2019-03-19T13:27:00+00:00",
+        "description": "RxJava buffering strategies for batching emissions by size, time, or skips.",
+        "headline": "RxJava: Buffering",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-buffering.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-buffering/"
+        },
+        "url": "https://aallam.com/rxjava-buffering/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Buffering"
+        },
+        {
+          "level": 2,
+          "id": "operator-buffer",
+          "text": "Operator: Buffer()"
+        },
+        {
+          "level": 3,
+          "id": "fixed-size",
+          "text": "Fixed-size"
+        },
+        {
+          "level": 3,
+          "id": "time-based-buffering",
+          "text": "Time-based buffering"
+        },
+        {
+          "level": 3,
+          "id": "boundary-based-buffering",
+          "text": "Boundary-based buffering"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-collection-operators/": {
+      "file": "rxjava-collection-operators/index.html",
+      "title": "RxJava: Collection Operators | Mouaad Aallam",
+      "description": "RxJava collection operators for gathering emissions into lists, maps, and custom containers.",
+      "canonical": "https://aallam.com/rxjava-collection-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-collection-operators.png",
+      "ogTitle": "RxJava: Collection Operators",
+      "ogDescription": "RxJava collection operators for gathering emissions into lists, maps, and custom containers.",
+      "ogUrl": "https://aallam.com/rxjava-collection-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-collection-operators.png",
+      "twitterTitle": "RxJava: Collection Operators",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava collection operators for gathering emissions into lists, maps, and custom containers.",
+        "headline": "RxJava: Collection Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-collection-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-collection-operators/"
+        },
+        "url": "https://aallam.com/rxjava-collection-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Collection Operators"
+        },
+        {
+          "level": 2,
+          "id": "tolist",
+          "text": "toList()"
+        },
+        {
+          "level": 2,
+          "id": "tosortedlist",
+          "text": "toSortedList()"
+        },
+        {
+          "level": 2,
+          "id": "tomap",
+          "text": "toMap()"
+        },
+        {
+          "level": 2,
+          "id": "tomultimap",
+          "text": "toMultiMap()"
+        },
+        {
+          "level": 2,
+          "id": "collect",
+          "text": "collect()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-combining-observables/": {
+      "file": "rxjava-combining-observables/index.html",
+      "title": "RxJava: Combining Observables | Mouaad Aallam",
+      "description": "RxJava operators for combining streams with merge, concat, zip, and combineLatest.",
+      "canonical": "https://aallam.com/rxjava-combining-observables/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-combining-observables.png",
+      "ogTitle": "RxJava: Combining Observables",
+      "ogDescription": "RxJava operators for combining streams with merge, concat, zip, and combineLatest.",
+      "ogUrl": "https://aallam.com/rxjava-combining-observables/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-combining-observables.png",
+      "twitterTitle": "RxJava: Combining Observables",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava operators for combining streams with merge, concat, zip, and combineLatest.",
+        "headline": "RxJava: Combining Observables",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-combining-observables.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-combining-observables/"
+        },
+        "url": "https://aallam.com/rxjava-combining-observables/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Combining Observables"
+        },
+        {
+          "level": 2,
+          "id": "merging",
+          "text": "Merging"
+        },
+        {
+          "level": 3,
+          "id": "flatmap",
+          "text": "flatMap()"
+        },
+        {
+          "level": 2,
+          "id": "concatenation",
+          "text": "Concatenation"
+        },
+        {
+          "level": 3,
+          "id": "concatmap",
+          "text": "concatMap"
+        },
+        {
+          "level": 2,
+          "id": "ambiguous",
+          "text": "Ambiguous"
+        },
+        {
+          "level": 2,
+          "id": "zipping",
+          "text": "Zipping"
+        },
+        {
+          "level": 2,
+          "id": "combine-latest",
+          "text": "Combine Latest"
+        },
+        {
+          "level": 3,
+          "id": "withlatestfrom",
+          "text": "withLatestFrom()"
+        },
+        {
+          "level": 2,
+          "id": "grouping",
+          "text": "Grouping"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-concurrency/": {
+      "file": "rxjava-concurrency/index.html",
+      "title": "RxJava: Concurrency | Mouaad Aallam",
+      "description": "RxJava concurrency with subscribeOn, observeOn, and Schedulers.",
+      "canonical": "https://aallam.com/rxjava-concurrency/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-concurrency.png",
+      "ogTitle": "RxJava: Concurrency",
+      "ogDescription": "RxJava concurrency with subscribeOn, observeOn, and Schedulers.",
+      "ogUrl": "https://aallam.com/rxjava-concurrency/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-concurrency.png",
+      "twitterTitle": "RxJava: Concurrency",
+      "publishedTime": "2019-03-03T23:55:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-03-03T23:55:00+00:00",
+        "datePublished": "2019-03-03T23:55:00+00:00",
+        "description": "RxJava concurrency with subscribeOn, observeOn, and Schedulers.",
+        "headline": "RxJava: Concurrency",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-concurrency.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-concurrency/"
+        },
+        "url": "https://aallam.com/rxjava-concurrency/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Concurrency"
+        },
+        {
+          "level": 2,
+          "id": "schedulers",
+          "text": "Schedulers"
+        },
+        {
+          "level": 2,
+          "id": "operator-subscribeon",
+          "text": "Operator: subscribeOn()"
+        },
+        {
+          "level": 3,
+          "id": "notes",
+          "text": "Notes"
+        },
+        {
+          "level": 2,
+          "id": "operator-observeon",
+          "text": "Operator: observeOn()"
+        },
+        {
+          "level": 3,
+          "id": "notes-1",
+          "text": "Notes"
+        },
+        {
+          "level": 2,
+          "id": "operator-unsubscribeon",
+          "text": "Operator: unsubscribeOn()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 3
+    },
+    "/rxjava-custom-operators/": {
+      "file": "rxjava-custom-operators/index.html",
+      "title": "RxJava: Custom Operators | Mouaad Aallam",
+      "description": "Build custom RxJava operators when the standard toolbox is not enough.",
+      "canonical": "https://aallam.com/rxjava-custom-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-custom-operators.png",
+      "ogTitle": "RxJava: Custom Operators",
+      "ogDescription": "Build custom RxJava operators when the standard toolbox is not enough.",
+      "ogUrl": "https://aallam.com/rxjava-custom-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-custom-operators.png",
+      "twitterTitle": "RxJava: Custom Operators",
+      "publishedTime": "2019-05-02T18:21:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-05-02T18:21:00+00:00",
+        "datePublished": "2019-05-02T18:21:00+00:00",
+        "description": "Build custom RxJava operators when the standard toolbox is not enough.",
+        "headline": "RxJava: Custom Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-custom-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-custom-operators/"
+        },
+        "url": "https://aallam.com/rxjava-custom-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Custom Operators"
+        },
+        {
+          "level": 2,
+          "id": "observableoperator",
+          "text": "ObservableOperator"
+        },
+        {
+          "level": 2,
+          "id": "flowableoperator",
+          "text": "FlowableOperator"
+        },
+        {
+          "level": 2,
+          "id": "singles-maybes-and-completables",
+          "text": "Singles, Maybes, and Completables"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-disposing/": {
+      "file": "rxjava-disposing/index.html",
+      "title": "RxJava: Disposing | Mouaad Aallam",
+      "description": "How RxJava Disposables stop work, release resources, and prevent leaks.",
+      "canonical": "https://aallam.com/rxjava-disposing/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-disposing.png",
+      "ogTitle": "RxJava: Disposing",
+      "ogDescription": "How RxJava Disposables stop work, release resources, and prevent leaks.",
+      "ogUrl": "https://aallam.com/rxjava-disposing/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-disposing.png",
+      "twitterTitle": "RxJava: Disposing",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "How RxJava Disposables stop work, release resources, and prevent leaks.",
+        "headline": "RxJava: Disposing",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-disposing.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-disposing/"
+        },
+        "url": "https://aallam.com/rxjava-disposing/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Disposing"
+        },
+        {
+          "level": 2,
+          "id": "disposable-within-an-observer",
+          "text": "Disposable within an Observer"
+        },
+        {
+          "level": 2,
+          "id": "compositedisposable",
+          "text": "CompositeDisposable"
+        },
+        {
+          "level": 2,
+          "id": "disposal-with-observablecreate",
+          "text": "Disposal with Observable.create()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-flowable/": {
+      "file": "rxjava-flowable/index.html",
+      "title": "RxJava: Flowable | Mouaad Aallam",
+      "description": "RxJava Flowable and backpressure-aware streams.",
+      "canonical": "https://aallam.com/rxjava-flowable/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-flowable.png",
+      "ogTitle": "RxJava: Flowable",
+      "ogDescription": "RxJava Flowable and backpressure-aware streams.",
+      "ogUrl": "https://aallam.com/rxjava-flowable/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-flowable.png",
+      "twitterTitle": "RxJava: Flowable",
+      "publishedTime": "2019-05-01T14:18:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-05-01T14:18:00+00:00",
+        "datePublished": "2019-05-01T14:18:00+00:00",
+        "description": "RxJava Flowable and backpressure-aware streams.",
+        "headline": "RxJava: Flowable",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-flowable.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-flowable/"
+        },
+        "url": "https://aallam.com/rxjava-flowable/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Flowable"
+        },
+        {
+          "level": 2,
+          "id": "flowables-when",
+          "text": "Flowables, when?"
+        },
+        {
+          "level": 3,
+          "id": "backpressureexception",
+          "text": "BackpressureException"
+        },
+        {
+          "level": 2,
+          "id": "creating-a-flowable",
+          "text": "Creating a Flowable"
+        },
+        {
+          "level": 2,
+          "id": "backpressure-operators",
+          "text": "Backpressure Operators"
+        },
+        {
+          "level": 3,
+          "id": "onbackpressurebuffer",
+          "text": "onBackPressureBuffer()"
+        },
+        {
+          "level": 3,
+          "id": "onbackpressurelatest",
+          "text": "onBackPressureLatest()"
+        },
+        {
+          "level": 3,
+          "id": "onbackpressuredrop",
+          "text": "onBackPressureDrop()"
+        },
+        {
+          "level": 2,
+          "id": "flowablegenerate",
+          "text": "Flowable.generate()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 3
+    },
+    "/rxjava-hot-vs-cold-observable/": {
+      "file": "rxjava-hot-vs-cold-observable/index.html",
+      "title": "RxJava: Hot vs Cold Observable | Mouaad Aallam",
+      "description": "Hot vs. cold Observables in RxJava, when each emits, and when to use them.",
+      "canonical": "https://aallam.com/rxjava-hot-vs-cold-observable/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-hot-vs-cold-observable.png",
+      "ogTitle": "RxJava: Hot vs Cold Observable",
+      "ogDescription": "Hot vs. cold Observables in RxJava, when each emits, and when to use them.",
+      "ogUrl": "https://aallam.com/rxjava-hot-vs-cold-observable/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-hot-vs-cold-observable.png",
+      "twitterTitle": "RxJava: Hot vs Cold Observable",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "Hot vs. cold Observables in RxJava, when each emits, and when to use them.",
+        "headline": "RxJava: Hot vs Cold Observable",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-hot-vs-cold-observable.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-hot-vs-cold-observable/"
+        },
+        "url": "https://aallam.com/rxjava-hot-vs-cold-observable/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Hot vs Cold Observable"
+        },
+        {
+          "level": 2,
+          "id": "cold-observables",
+          "text": "Cold Observables"
+        },
+        {
+          "level": 2,
+          "id": "hot-observables",
+          "text": "Hot Observables"
+        },
+        {
+          "level": 3,
+          "id": "connectableobservable",
+          "text": "ConnectableObservable"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-multicasting/": {
+      "file": "rxjava-multicasting/index.html",
+      "title": "RxJava: Multicasting | Mouaad Aallam",
+      "description": "RxJava multicasting with ConnectableObservable to share one source across observers.",
+      "canonical": "https://aallam.com/rxjava-multicasting/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-multicasting.png",
+      "ogTitle": "RxJava: Multicasting",
+      "ogDescription": "RxJava multicasting with ConnectableObservable to share one source across observers.",
+      "ogUrl": "https://aallam.com/rxjava-multicasting/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-multicasting.png",
+      "twitterTitle": "RxJava: Multicasting",
+      "publishedTime": "2019-02-04T17:36:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-02-04T17:36:00+00:00",
+        "datePublished": "2019-02-04T17:36:00+00:00",
+        "description": "RxJava multicasting with ConnectableObservable to share one source across observers.",
+        "headline": "RxJava: Multicasting",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-multicasting.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-multicasting/"
+        },
+        "url": "https://aallam.com/rxjava-multicasting/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Multicasting"
+        },
+        {
+          "level": 2,
+          "id": "automatic-connection",
+          "text": "Automatic connection"
+        },
+        {
+          "level": 3,
+          "id": "autoconnect",
+          "text": "autoConnect()"
+        },
+        {
+          "level": 3,
+          "id": "refcount",
+          "text": "refCount()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-observable-and-observer/": {
+      "file": "rxjava-observable-and-observer/index.html",
+      "title": "RxJava: Observable & Observer | Mouaad Aallam",
+      "description": "RxJava Observable and Observer basics, from creation operators to subscription flow.",
+      "canonical": "https://aallam.com/rxjava-observable-and-observer/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-observable-and-observer.png",
+      "ogTitle": "RxJava: Observable & Observer",
+      "ogDescription": "RxJava Observable and Observer basics, from creation operators to subscription flow.",
+      "ogUrl": "https://aallam.com/rxjava-observable-and-observer/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-observable-and-observer.png",
+      "twitterTitle": "RxJava: Observable & Observer",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava Observable and Observer basics, from creation operators to subscription flow.",
+        "headline": "RxJava: Observable &amp; Observer",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-observable-and-observer.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-observable-and-observer/"
+        },
+        "url": "https://aallam.com/rxjava-observable-and-observer/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Observable & Observer"
+        },
+        {
+          "level": 2,
+          "id": "observable",
+          "text": "Observable"
+        },
+        {
+          "level": 2,
+          "id": "observer",
+          "text": "Observer"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-observable-factories/": {
+      "file": "rxjava-observable-factories/index.html",
+      "title": "RxJava: (More) Observable Factories | Mouaad Aallam",
+      "description": "Advanced RxJava Observable factories: range, interval, timer, defer, fromCallable, and empty for various emission patterns.",
+      "canonical": "https://aallam.com/rxjava-observable-factories/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-observable-factories.png",
+      "ogTitle": "RxJava: (More) Observable Factories",
+      "ogDescription": "Advanced RxJava Observable factories: range, interval, timer, defer, fromCallable, and empty for various emission patterns.",
+      "ogUrl": "https://aallam.com/rxjava-observable-factories/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-observable-factories.png",
+      "twitterTitle": "RxJava: (More) Observable Factories",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "Advanced RxJava Observable factories: range, interval, timer, defer, fromCallable, and empty for various emission patterns.",
+        "headline": "RxJava: (More) Observable Factories",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-observable-factories.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-observable-factories/"
+        },
+        "url": "https://aallam.com/rxjava-observable-factories/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: (More) Observable Factories"
+        },
+        {
+          "level": 2,
+          "id": "observablerange",
+          "text": "Observable.range"
+        },
+        {
+          "level": 2,
+          "id": "observableinterval",
+          "text": "Observable.interval()"
+        },
+        {
+          "level": 2,
+          "id": "observablefuture",
+          "text": "Observable.future()"
+        },
+        {
+          "level": 2,
+          "id": "observableempty",
+          "text": "Observable.empty()"
+        },
+        {
+          "level": 2,
+          "id": "observablenever",
+          "text": "Observable.never()"
+        },
+        {
+          "level": 2,
+          "id": "observableerror",
+          "text": "Observable.error()"
+        },
+        {
+          "level": 2,
+          "id": "observabledefer",
+          "text": "Observable.defer()"
+        },
+        {
+          "level": 2,
+          "id": "observablefromcallable",
+          "text": "Observable.fromCallable()"
+        },
+        {
+          "level": 2,
+          "id": "single-completable-and-maybe",
+          "text": "Single, Completable, and Maybe"
+        },
+        {
+          "level": 3,
+          "id": "single",
+          "text": "Single"
+        },
+        {
+          "level": 3,
+          "id": "maybe",
+          "text": "Maybe"
+        },
+        {
+          "level": 3,
+          "id": "completable",
+          "text": "Completable"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 2
+    },
+    "/rxjava-parallelisation/": {
+      "file": "rxjava-parallelisation/index.html",
+      "title": "RxJava: Parallelisation | Mouaad Aallam",
+      "description": "RxJava parallelization patterns with flatMap and Schedulers.",
+      "canonical": "https://aallam.com/rxjava-parallelisation/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-parallelisation.png",
+      "ogTitle": "RxJava: Parallelisation",
+      "ogDescription": "RxJava parallelization patterns with flatMap and Schedulers.",
+      "ogUrl": "https://aallam.com/rxjava-parallelisation/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-parallelisation.png",
+      "twitterTitle": "RxJava: Parallelisation",
+      "publishedTime": "2019-03-04T00:06:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-03-04T00:06:00+00:00",
+        "datePublished": "2019-03-04T00:06:00+00:00",
+        "description": "RxJava parallelization patterns with flatMap and Schedulers.",
+        "headline": "RxJava: Parallelisation",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-parallelisation.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-parallelisation/"
+        },
+        "url": "https://aallam.com/rxjava-parallelisation/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Parallelisation"
+        },
+        {
+          "level": 3,
+          "id": "operator-flatmap",
+          "text": "Operator: flatMap()"
+        },
+        {
+          "level": 3,
+          "id": "operator-groupby",
+          "text": "Operator: groupBy()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-recovery-operators/": {
+      "file": "rxjava-recovery-operators/index.html",
+      "title": "RxJava: Recovery Operators | Mouaad Aallam",
+      "description": "RxJava recovery operators for handling errors without breaking the stream.",
+      "canonical": "https://aallam.com/rxjava-recovery-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-recovery-operators.png",
+      "ogTitle": "RxJava: Recovery Operators",
+      "ogDescription": "RxJava recovery operators for handling errors without breaking the stream.",
+      "ogUrl": "https://aallam.com/rxjava-recovery-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-recovery-operators.png",
+      "twitterTitle": "RxJava: Recovery Operators",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava recovery operators for handling errors without breaking the stream.",
+        "headline": "RxJava: Recovery Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-recovery-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-recovery-operators/"
+        },
+        "url": "https://aallam.com/rxjava-recovery-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Recovery Operators"
+        },
+        {
+          "level": 2,
+          "id": "onerrorreturnitem",
+          "text": "onErrorReturnItem()"
+        },
+        {
+          "level": 2,
+          "id": "onerrorreturn",
+          "text": "onErrorReturn()"
+        },
+        {
+          "level": 2,
+          "id": "onerrorresumenext",
+          "text": "OnErrorResumeNext()"
+        },
+        {
+          "level": 2,
+          "id": "retry",
+          "text": "retry()"
+        },
+        {
+          "level": 2,
+          "id": "retryuntil",
+          "text": "retryUntil()"
+        },
+        {
+          "level": 2,
+          "id": "retrywhen",
+          "text": "retryWhen()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-reducing-operators/": {
+      "file": "rxjava-reducing-operators/index.html",
+      "title": "RxJava: Reducing Operators | Mouaad Aallam",
+      "description": "RxJava reducing operators for collapsing many emissions into one result.",
+      "canonical": "https://aallam.com/rxjava-reducing-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-reducing-operators.png",
+      "ogTitle": "RxJava: Reducing Operators",
+      "ogDescription": "RxJava reducing operators for collapsing many emissions into one result.",
+      "ogUrl": "https://aallam.com/rxjava-reducing-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-reducing-operators.png",
+      "twitterTitle": "RxJava: Reducing Operators",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava reducing operators for collapsing many emissions into one result.",
+        "headline": "RxJava: Reducing Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-reducing-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-reducing-operators/"
+        },
+        "url": "https://aallam.com/rxjava-reducing-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Reducing Operators"
+        },
+        {
+          "level": 2,
+          "id": "count",
+          "text": "count()"
+        },
+        {
+          "level": 2,
+          "id": "reduce",
+          "text": "reduce()"
+        },
+        {
+          "level": 2,
+          "id": "all",
+          "text": "all()"
+        },
+        {
+          "level": 2,
+          "id": "any",
+          "text": "any()"
+        },
+        {
+          "level": 2,
+          "id": "contains",
+          "text": "contains()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-replaying-and-caching/": {
+      "file": "rxjava-replaying-and-caching/index.html",
+      "title": "RxJava: Replaying and Caching | Mouaad Aallam",
+      "description": "RxJava replay and cache operators for sharing past emissions with new observers.",
+      "canonical": "https://aallam.com/rxjava-replaying-and-caching/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-replaying-and-caching.png",
+      "ogTitle": "RxJava: Replaying and Caching",
+      "ogDescription": "RxJava replay and cache operators for sharing past emissions with new observers.",
+      "ogUrl": "https://aallam.com/rxjava-replaying-and-caching/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-replaying-and-caching.png",
+      "twitterTitle": "RxJava: Replaying and Caching",
+      "publishedTime": "2019-02-04T17:36:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-02-04T17:36:00+00:00",
+        "datePublished": "2019-02-04T17:36:00+00:00",
+        "description": "RxJava replay and cache operators for sharing past emissions with new observers.",
+        "headline": "RxJava: Replaying and Caching",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-replaying-and-caching.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-replaying-and-caching/"
+        },
+        "url": "https://aallam.com/rxjava-replaying-and-caching/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Replaying and Caching"
+        },
+        {
+          "level": 2,
+          "id": "replay",
+          "text": "replay()"
+        },
+        {
+          "level": 2,
+          "id": "cache",
+          "text": "cache()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-subjects/": {
+      "file": "rxjava-subjects/index.html",
+      "title": "RxJava: Subjects | Mouaad Aallam",
+      "description": "RxJava Subjects for multicasting events with PublishSubject and related types.",
+      "canonical": "https://aallam.com/rxjava-subjects/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-subjects.png",
+      "ogTitle": "RxJava: Subjects",
+      "ogDescription": "RxJava Subjects for multicasting events with PublishSubject and related types.",
+      "ogUrl": "https://aallam.com/rxjava-subjects/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-subjects.png",
+      "twitterTitle": "RxJava: Subjects",
+      "publishedTime": "2019-02-04T17:38:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-02-04T17:38:00+00:00",
+        "datePublished": "2019-02-04T17:38:00+00:00",
+        "description": "RxJava Subjects for multicasting events with PublishSubject and related types.",
+        "headline": "RxJava: Subjects",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-subjects.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-subjects/"
+        },
+        "url": "https://aallam.com/rxjava-subjects/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Subjects"
+        },
+        {
+          "level": 2,
+          "id": "publishsubject",
+          "text": "PublishSubject"
+        },
+        {
+          "level": 3,
+          "id": "when-to-use",
+          "text": "When to use"
+        },
+        {
+          "level": 3,
+          "id": "when-goes-wrong",
+          "text": "When goes wrong"
+        },
+        {
+          "level": 3,
+          "id": "serialising",
+          "text": "Serialising"
+        },
+        {
+          "level": 2,
+          "id": "other-subjects",
+          "text": "Other Subjects"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-subscriber/": {
+      "file": "rxjava-subscriber/index.html",
+      "title": "RxJava: Subscriber | Mouaad Aallam",
+      "description": "RxJava Subscriber, Subscription, and request-based backpressure control.",
+      "canonical": "https://aallam.com/rxjava-subscriber/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-subscriber.png",
+      "ogTitle": "RxJava: Subscriber",
+      "ogDescription": "RxJava Subscriber, Subscription, and request-based backpressure control.",
+      "ogUrl": "https://aallam.com/rxjava-subscriber/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-subscriber.png",
+      "twitterTitle": "RxJava: Subscriber",
+      "publishedTime": "2019-05-01T14:18:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-05-01T14:18:00+00:00",
+        "datePublished": "2019-05-01T14:18:00+00:00",
+        "description": "RxJava Subscriber, Subscription, and request-based backpressure control.",
+        "headline": "RxJava: Subscriber",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-subscriber.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-subscriber/"
+        },
+        "url": "https://aallam.com/rxjava-subscriber/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Subscriber"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-supressing-operators/": {
+      "file": "rxjava-supressing-operators/index.html",
+      "title": "RxJava: Suppressing Operators | Mouaad Aallam",
+      "description": "RxJava suppressing operators: filter, take, skip, distinct, elementAt for controlling which emissions pass through the chain.",
+      "canonical": "https://aallam.com/rxjava-supressing-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-supressing-operators.png",
+      "ogTitle": "RxJava: Suppressing Operators",
+      "ogDescription": "RxJava suppressing operators: filter, take, skip, distinct, elementAt for controlling which emissions pass through the chain.",
+      "ogUrl": "https://aallam.com/rxjava-supressing-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-supressing-operators.png",
+      "twitterTitle": "RxJava: Suppressing Operators",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "RxJava suppressing operators: filter, take, skip, distinct, elementAt for controlling which emissions pass through the chain.",
+        "headline": "RxJava: Suppressing Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-supressing-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-supressing-operators/"
+        },
+        "url": "https://aallam.com/rxjava-supressing-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Suppressing Operators"
+        },
+        {
+          "level": 2,
+          "id": "filter",
+          "text": "filter()"
+        },
+        {
+          "level": 2,
+          "id": "take",
+          "text": "take()"
+        },
+        {
+          "level": 2,
+          "id": "skip",
+          "text": "skip()"
+        },
+        {
+          "level": 2,
+          "id": "takewhile--takeuntil",
+          "text": "takeWhile() & takeUntil()"
+        },
+        {
+          "level": 2,
+          "id": "skipwhile--skipuntil",
+          "text": "skipWhile() & skipUntil()"
+        },
+        {
+          "level": 2,
+          "id": "distinct",
+          "text": "distinct()"
+        },
+        {
+          "level": 2,
+          "id": "distinctuntilchanged",
+          "text": "distinctUntilChanged()"
+        },
+        {
+          "level": 2,
+          "id": "elementat",
+          "text": "elementAt()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 2
+    },
+    "/rxjava-switching/": {
+      "file": "rxjava-switching/index.html",
+      "title": "RxJava: Switching | Mouaad Aallam",
+      "description": "RxJava switchMap and switching patterns for cancelling stale work.",
+      "canonical": "https://aallam.com/rxjava-switching/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-switching.png",
+      "ogTitle": "RxJava: Switching",
+      "ogDescription": "RxJava switchMap and switching patterns for cancelling stale work.",
+      "ogUrl": "https://aallam.com/rxjava-switching/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-switching.png",
+      "twitterTitle": "RxJava: Switching",
+      "publishedTime": "2019-03-19T13:27:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-03-19T13:27:00+00:00",
+        "datePublished": "2019-03-19T13:27:00+00:00",
+        "description": "RxJava switchMap and switching patterns for cancelling stale work.",
+        "headline": "RxJava: Switching",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-switching.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-switching/"
+        },
+        "url": "https://aallam.com/rxjava-switching/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Switching"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-throttling/": {
+      "file": "rxjava-throttling/index.html",
+      "title": "RxJava: Throttling | Mouaad Aallam",
+      "description": "RxJava throttling operators for taming rapid event streams.",
+      "canonical": "https://aallam.com/rxjava-throttling/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-throttling.png",
+      "ogTitle": "RxJava: Throttling",
+      "ogDescription": "RxJava throttling operators for taming rapid event streams.",
+      "ogUrl": "https://aallam.com/rxjava-throttling/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-throttling.png",
+      "twitterTitle": "RxJava: Throttling",
+      "publishedTime": "2019-03-19T13:27:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-03-19T13:27:00+00:00",
+        "datePublished": "2019-03-19T13:27:00+00:00",
+        "description": "RxJava throttling operators for taming rapid event streams.",
+        "headline": "RxJava: Throttling",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-throttling.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-throttling/"
+        },
+        "url": "https://aallam.com/rxjava-throttling/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Throttling"
+        },
+        {
+          "level": 3,
+          "id": "operator-throttlelast--sample",
+          "text": "Operator: throttleLast() / sample()"
+        },
+        {
+          "level": 3,
+          "id": "operator-throttlefirst",
+          "text": "Operator: throttleFirst()"
+        },
+        {
+          "level": 3,
+          "id": "operator-throttlewithtimeout",
+          "text": "Operator: throttleWithTimeout()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-transformers/": {
+      "file": "rxjava-transformers/index.html",
+      "title": "RxJava: Transformers | Mouaad Aallam",
+      "description": "RxJava transformers for packaging reusable operator chains.",
+      "canonical": "https://aallam.com/rxjava-transformers/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-transformers.png",
+      "ogTitle": "RxJava: Transformers",
+      "ogDescription": "RxJava transformers for packaging reusable operator chains.",
+      "ogUrl": "https://aallam.com/rxjava-transformers/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-transformers.png",
+      "twitterTitle": "RxJava: Transformers",
+      "publishedTime": "2019-05-02T18:21:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-05-02T18:21:00+00:00",
+        "datePublished": "2019-05-02T18:21:00+00:00",
+        "description": "RxJava transformers for packaging reusable operator chains.",
+        "headline": "RxJava: Transformers",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-transformers.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-transformers/"
+        },
+        "url": "https://aallam.com/rxjava-transformers/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Transformers"
+        },
+        {
+          "level": 2,
+          "id": "observabletransformer",
+          "text": "ObservableTransformer"
+        },
+        {
+          "level": 2,
+          "id": "flowabletransformer",
+          "text": "FlowableTransformer"
+        },
+        {
+          "level": 2,
+          "id": "shared-states",
+          "text": "Shared States"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-transforming-operators/": {
+      "file": "rxjava-transforming-operators/index.html",
+      "title": "RxJava: Transforming Operators | Mouaad Aallam",
+      "description": "Master RxJava transforming operators: map, flatMap, concatMap, switchMap, and scan for transforming and flattening emissions.",
+      "canonical": "https://aallam.com/rxjava-transforming-operators/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-transforming-operators.png",
+      "ogTitle": "RxJava: Transforming Operators",
+      "ogDescription": "Master RxJava transforming operators: map, flatMap, concatMap, switchMap, and scan for transforming and flattening emissions.",
+      "ogUrl": "https://aallam.com/rxjava-transforming-operators/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-transforming-operators.png",
+      "twitterTitle": "RxJava: Transforming Operators",
+      "publishedTime": "2019-01-29T23:47:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-01-29T23:47:00+00:00",
+        "datePublished": "2019-01-29T23:47:00+00:00",
+        "description": "Master RxJava transforming operators: map, flatMap, concatMap, switchMap, and scan for transforming and flattening emissions.",
+        "headline": "RxJava: Transforming Operators",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-transforming-operators.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-transforming-operators/"
+        },
+        "url": "https://aallam.com/rxjava-transforming-operators/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Transforming Operators"
+        },
+        {
+          "level": 2,
+          "id": "map",
+          "text": "map()"
+        },
+        {
+          "level": 2,
+          "id": "cast",
+          "text": "cast()"
+        },
+        {
+          "level": 2,
+          "id": "startwith",
+          "text": "startWith()"
+        },
+        {
+          "level": 2,
+          "id": "defaultifempty",
+          "text": "defaultIfEmpty()"
+        },
+        {
+          "level": 2,
+          "id": "switchifempty",
+          "text": "switchIfEmpty()"
+        },
+        {
+          "level": 2,
+          "id": "sorted",
+          "text": "sorted()"
+        },
+        {
+          "level": 2,
+          "id": "delay",
+          "text": "delay()"
+        },
+        {
+          "level": 2,
+          "id": "repeat",
+          "text": "repeat()"
+        },
+        {
+          "level": 2,
+          "id": "scan",
+          "text": "scan()"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/rxjava-windowing/": {
+      "file": "rxjava-windowing/index.html",
+      "title": "RxJava: Windowing | Mouaad Aallam",
+      "description": "RxJava windowing for splitting a stream into smaller Observables.",
+      "canonical": "https://aallam.com/rxjava-windowing/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/rxjava-windowing.png",
+      "ogTitle": "RxJava: Windowing",
+      "ogDescription": "RxJava windowing for splitting a stream into smaller Observables.",
+      "ogUrl": "https://aallam.com/rxjava-windowing/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/rxjava-windowing.png",
+      "twitterTitle": "RxJava: Windowing",
+      "publishedTime": "2019-03-19T13:27:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2019-03-19T13:27:00+00:00",
+        "datePublished": "2019-03-19T13:27:00+00:00",
+        "description": "RxJava windowing for splitting a stream into smaller Observables.",
+        "headline": "RxJava: Windowing",
+        "image": "https://aallam.com/assets/images/generated/posts/rxjava-windowing.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/rxjava-windowing/"
+        },
+        "url": "https://aallam.com/rxjava-windowing/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "RxJava: Windowing"
+        },
+        {
+          "level": 3,
+          "id": "fixed-size",
+          "text": "Fixed-size"
+        },
+        {
+          "level": 3,
+          "id": "time-based",
+          "text": "Time-based"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Related Posts"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 4,
+      "readingTime": 1
+    },
+    "/sitemap.xml": {
+      "file": "sitemap.xml",
+      "title": null,
+      "description": null,
+      "canonical": null,
+      "ogImage": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogUrl": null,
+      "ogSiteName": null,
+      "ogType": null,
+      "twitterCard": null,
+      "twitterImage": null,
+      "twitterTitle": null,
+      "publishedTime": null,
+      "jsonLd": null,
+      "noindex": false,
+      "bodyClasses": [],
+      "headings": [],
+      "hasThemeToggle": false,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/tags/": {
+      "file": "tags/index.html",
+      "title": "Tags | Mouaad Aallam",
+      "description": "Browse posts by topic across software engineering, architecture, JVM, Kotlin, RxJava, and infrastructure.",
+      "canonical": "https://aallam.com/tags/",
+      "ogImage": "https://aallam.com/assets/images/social-card.png",
+      "ogTitle": "Tags",
+      "ogDescription": "Browse posts by topic across software engineering, architecture, JVM, Kotlin, RxJava, and infrastructure.",
+      "ogUrl": "https://aallam.com/tags/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "website",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/social-card.png",
+      "twitterTitle": "Tags",
+      "publishedTime": null,
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "description": "Browse posts by topic across software engineering, architecture, JVM, Kotlin, RxJava, and infrastructure.",
+        "headline": "Tags",
+        "image": "https://aallam.com/assets/images/social-card.png",
+        "url": "https://aallam.com/tags/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "page tags"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "Mouaad Aallam"
+        },
+        {
+          "level": 1,
+          "id": null,
+          "text": "Tags"
+        },
+        {
+          "level": 2,
+          "id": "jekyll",
+          "text": "#jekyll"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Hello World!"
+        },
+        {
+          "level": 2,
+          "id": "git",
+          "text": "#git"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Hello World!"
+        },
+        {
+          "level": 2,
+          "id": "kotlin",
+          "text": "#Kotlin"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Reactive Programming with RxJava"
+        },
+        {
+          "level": 2,
+          "id": "java",
+          "text": "#Java"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Java 8 Interface Methods for Android"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Reactive Programming with RxJava"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "JVM Architecture"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Java Memory Model"
+        },
+        {
+          "level": 2,
+          "id": "android",
+          "text": "#Android"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Java 8 Interface Methods for Android"
+        },
+        {
+          "level": 2,
+          "id": "reactivex",
+          "text": "#ReactiveX"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Reactive Programming with RxJava"
+        },
+        {
+          "level": 2,
+          "id": "rxjava",
+          "text": "#RxJava"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Reactive Programming with RxJava"
+        },
+        {
+          "level": 2,
+          "id": "jvm",
+          "text": "#JVM"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "JVM Architecture"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Java Memory Model"
+        },
+        {
+          "level": 2,
+          "id": "libraries",
+          "text": "#Libraries"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "API Design Lessons from Building Libraries"
+        },
+        {
+          "level": 2,
+          "id": "open-source",
+          "text": "#Open Source"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "API Design Lessons from Building Libraries"
+        },
+        {
+          "level": 2,
+          "id": "software-engineering",
+          "text": "#Software Engineering"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "API Design Lessons from Building Libraries"
+        },
+        {
+          "level": 2,
+          "id": "tla",
+          "text": "#TLA+"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Finding a Race Condition with TLA+"
+        },
+        {
+          "level": 2,
+          "id": "caching",
+          "text": "#Caching"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Finding a Race Condition with TLA+"
+        },
+        {
+          "level": 2,
+          "id": "concurrency",
+          "text": "#Concurrency"
+        },
+        {
+          "level": 3,
+          "id": null,
+          "text": "Finding a Race Condition with TLA+"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": null
+    },
+    "/v8-memory-and-the-node-event-loop/": {
+      "file": "v8-memory-and-the-node-event-loop/index.html",
+      "title": "V8 Memory and the Node Event Loop | Mouaad Aallam",
+      "description": "Why a Node.js callback can run late even when the file is ready. Explore V8 garbage collection and the event loop with two interactive guides.",
+      "canonical": "https://aallam.com/v8-memory-and-the-node-event-loop/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/v8-memory-and-the-node-event-loop.png",
+      "ogTitle": "V8 Memory and the Node Event Loop",
+      "ogDescription": "Why a Node.js callback can run late even when the file is ready. Explore V8 garbage collection and the event loop with two interactive guides.",
+      "ogUrl": "https://aallam.com/v8-memory-and-the-node-event-loop/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/v8-memory-and-the-node-event-loop.png",
+      "twitterTitle": "V8 Memory and the Node Event Loop",
+      "publishedTime": "2026-07-28T00:10:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2026-07-28T00:10:00+00:00",
+        "datePublished": "2026-07-28T00:10:00+00:00",
+        "description": "Why a Node.js callback can run late even when the file is ready. Explore V8 garbage collection and the event loop with two interactive guides.",
+        "headline": "V8 Memory and the Node Event Loop",
+        "image": "https://aallam.com/assets/images/generated/posts/v8-memory-and-the-node-event-loop.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/v8-memory-and-the-node-event-loop/"
+        },
+        "url": "https://aallam.com/v8-memory-and-the-node-event-loop/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "V8 Memory and the Node Event Loop"
+        },
+        {
+          "level": 2,
+          "id": "the-v8-heap",
+          "text": "The V8 heap"
+        },
+        {
+          "level": 2,
+          "id": "the-node-event-loop",
+          "text": "The Node event loop"
+        },
+        {
+          "level": 2,
+          "id": "where-the-two-halves-meet",
+          "text": "Where the two halves meet"
+        },
+        {
+          "level": 2,
+          "id": "references",
+          "text": "References"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": false,
+      "relatedCount": 0,
+      "readingTime": 3
+    },
+    "/writing-libraries-is-writing-contracts/": {
+      "file": "writing-libraries-is-writing-contracts/index.html",
+      "title": "API Design Lessons from Building Libraries | Mouaad Aallam",
+      "description": "What building public libraries and SDKs taught me about binary compatibility, choosing defaults, and giving callers control.",
+      "canonical": "https://aallam.com/writing-libraries-is-writing-contracts/",
+      "ogImage": "https://aallam.com/assets/images/generated/posts/writing-libraries-is-writing-contracts.png",
+      "ogTitle": "API Design Lessons from Building Libraries",
+      "ogDescription": "What building public libraries and SDKs taught me about binary compatibility, choosing defaults, and giving callers control.",
+      "ogUrl": "https://aallam.com/writing-libraries-is-writing-contracts/",
+      "ogSiteName": "Mouaad Aallam",
+      "ogType": "article",
+      "twitterCard": "summary_large_image",
+      "twitterImage": "https://aallam.com/assets/images/generated/posts/writing-libraries-is-writing-contracts.png",
+      "twitterTitle": "API Design Lessons from Building Libraries",
+      "publishedTime": "2026-05-09T10:00:00+00:00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "dateModified": "2026-05-09T10:00:00+00:00",
+        "datePublished": "2026-05-09T10:00:00+00:00",
+        "description": "What building public libraries and SDKs taught me about binary compatibility, choosing defaults, and giving callers control.",
+        "headline": "API Design Lessons from Building Libraries",
+        "image": "https://aallam.com/assets/images/generated/posts/writing-libraries-is-writing-contracts.png",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://aallam.com/writing-libraries-is-writing-contracts/"
+        },
+        "url": "https://aallam.com/writing-libraries-is-writing-contracts/"
+      },
+      "noindex": false,
+      "bodyClasses": [
+        "wrapper-large",
+        "post"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "id": null,
+          "text": "API Design Lessons from Building Libraries"
+        },
+        {
+          "level": 2,
+          "id": "what-am-i-shipping",
+          "text": "What am I shipping?"
+        },
+        {
+          "level": 2,
+          "id": "how-much-should-i-decide-for-the-caller",
+          "text": "How much should I decide for the caller?"
+        },
+        {
+          "level": 4,
+          "id": null,
+          "text": "Mouaad Aallam"
+        }
+      ],
+      "hasThemeToggle": true,
+      "hasMermaid": false,
+      "hasCopyCode": true,
+      "relatedCount": 0,
+      "readingTime": 2
+    }
+  },
+  "posts": {
+    "hello-world": {
+      "url": "/hello-world/",
+      "title": "Hello World!",
+      "date": "2016-04-06",
+      "displayDate": "Wednesday. April 06, 2016"
+    },
+    "gsoc16": {
+      "url": "/gsoc16/",
+      "title": "GSOC'16",
+      "date": "2016-05-17",
+      "displayDate": "Tuesday. May 17, 2016"
+    },
+    "debian-chroot-in-ubuntu": {
+      "url": "/debian-chroot-in-ubuntu/",
+      "title": "Debian Chroot in Ubuntu",
+      "date": "2016-06-11",
+      "displayDate": "Saturday. June 11, 2016"
+    },
+    "debconf-in-debian-packages": {
+      "url": "/debconf-in-debian-packages/",
+      "title": "Debconf in Debian Packages",
+      "date": "2016-07-10",
+      "displayDate": "Sunday. July 10, 2016"
+    },
+    "gsoc16-the-end": {
+      "url": "/gsoc16-the-end/",
+      "title": "GSoC'16: The End",
+      "date": "2016-08-30",
+      "displayDate": "Tuesday. August 30, 2016"
+    },
+    "data-mining-recommender-systems": {
+      "url": "/data-mining-recommender-systems/",
+      "title": "Data Mining : Recommender Systems",
+      "date": "2016-12-20",
+      "displayDate": "Tuesday. December 20, 2016"
+    },
+    "kotlin-for-java-developers": {
+      "url": "/kotlin-for-java-developers/",
+      "title": "Kotlin for Java Developers",
+      "date": "2018-10-29",
+      "displayDate": "Monday. October 29, 2018"
+    },
+    "java-8-interface-methods-for-android": {
+      "url": "/java-8-interface-methods-for-android/",
+      "title": "Java 8 Interface Methods for Android",
+      "date": "2018-11-23",
+      "displayDate": "Friday. November 23, 2018"
+    },
+    "reactivex-rxjava": {
+      "url": "/reactivex-rxjava/",
+      "title": "Reactive Programming with RxJava",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "asynchronous-programming-with-kotlin": {
+      "url": "/asynchronous-programming-with-kotlin/",
+      "title": "Asynchronous Programming with Kotlin",
+      "date": "2019-06-05",
+      "displayDate": "Wednesday. June 05, 2019"
+    },
+    "kotlin-coroutines-basics": {
+      "url": "/kotlin-coroutines-basics/",
+      "title": "Kotlin Coroutines Basics",
+      "date": "2019-06-08",
+      "displayDate": "Saturday. June 08, 2019"
+    },
+    "java-virtual-machine-architecture": {
+      "url": "/java-virtual-machine-architecture/",
+      "title": "JVM Architecture",
+      "date": "2019-08-08",
+      "displayDate": "Thursday. August 08, 2019"
+    },
+    "java-memory-model": {
+      "url": "/java-memory-model/",
+      "title": "Java Memory Model",
+      "date": "2019-08-24",
+      "displayDate": "Saturday. August 24, 2019"
+    },
+    "code-execution-for-mcp": {
+      "url": "/code-execution-for-mcp/",
+      "title": "Code execution for MCP",
+      "date": "2026-04-12",
+      "displayDate": "Sunday. April 12, 2026"
+    },
+    "writing-libraries-is-writing-contracts": {
+      "url": "/writing-libraries-is-writing-contracts/",
+      "title": "API Design Lessons from Building Libraries",
+      "date": "2026-05-09",
+      "displayDate": "Saturday. May 09, 2026"
+    },
+    "v8-memory-and-the-node-event-loop": {
+      "url": "/v8-memory-and-the-node-event-loop/",
+      "title": "V8 Memory and the Node Event Loop",
+      "date": "2026-07-28",
+      "displayDate": "Tuesday. July 28, 2026"
+    },
+    "configuration-is-a-distributed-system": {
+      "url": "/configuration-is-a-distributed-system/",
+      "title": "The Secret Exists. The Worker Still Fails.",
+      "date": "2026-08-02",
+      "displayDate": "Sunday. August 02, 2026"
+    },
+    "finding-a-race-condition-with-tla-plus": {
+      "url": "/finding-a-race-condition-with-tla-plus/",
+      "title": "Finding a Race Condition with TLA+",
+      "date": "2026-12-20",
+      "displayDate": "Sunday. December 20, 2026"
+    },
+    "rxjava-observable-and-observer": {
+      "url": "/rxjava-observable-and-observer/",
+      "title": "RxJava: Observable & Observer",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-collection-operators": {
+      "url": "/rxjava-collection-operators/",
+      "title": "RxJava: Collection Operators",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-disposing": {
+      "url": "/rxjava-disposing/",
+      "title": "RxJava: Disposing",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-hot-vs-cold-observable": {
+      "url": "/rxjava-hot-vs-cold-observable/",
+      "title": "RxJava: Hot vs Cold Observable",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-observable-factories": {
+      "url": "/rxjava-observable-factories/",
+      "title": "RxJava: (More) Observable Factories",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-reducing-operators": {
+      "url": "/rxjava-reducing-operators/",
+      "title": "RxJava: Reducing Operators",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-supressing-operators": {
+      "url": "/rxjava-supressing-operators/",
+      "title": "RxJava: Suppressing Operators",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-transforming-operators": {
+      "url": "/rxjava-transforming-operators/",
+      "title": "RxJava: Transforming Operators",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-recovery-operators": {
+      "url": "/rxjava-recovery-operators/",
+      "title": "RxJava: Recovery Operators",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-action-operators": {
+      "url": "/rxjava-action-operators/",
+      "title": "RxJava: Action Operators",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-combining-observables": {
+      "url": "/rxjava-combining-observables/",
+      "title": "RxJava: Combining Observables",
+      "date": "2019-01-29",
+      "displayDate": "Tuesday. January 29, 2019"
+    },
+    "rxjava-multicasting": {
+      "url": "/rxjava-multicasting/",
+      "title": "RxJava: Multicasting",
+      "date": "2019-02-04",
+      "displayDate": "Monday. February 04, 2019"
+    },
+    "rxjava-replaying-and-caching": {
+      "url": "/rxjava-replaying-and-caching/",
+      "title": "RxJava: Replaying and Caching",
+      "date": "2019-02-04",
+      "displayDate": "Monday. February 04, 2019"
+    },
+    "rxjava-subjects": {
+      "url": "/rxjava-subjects/",
+      "title": "RxJava: Subjects",
+      "date": "2019-02-04",
+      "displayDate": "Monday. February 04, 2019"
+    },
+    "rxjava-concurrency": {
+      "url": "/rxjava-concurrency/",
+      "title": "RxJava: Concurrency",
+      "date": "2019-03-03",
+      "displayDate": "Sunday. March 03, 2019"
+    },
+    "rxjava-parallelisation": {
+      "url": "/rxjava-parallelisation/",
+      "title": "RxJava: Parallelisation",
+      "date": "2019-03-04",
+      "displayDate": "Monday. March 04, 2019"
+    },
+    "rxjava-buffering": {
+      "url": "/rxjava-buffering/",
+      "title": "RxJava: Buffering",
+      "date": "2019-03-19",
+      "displayDate": "Tuesday. March 19, 2019"
+    },
+    "rxjava-switching": {
+      "url": "/rxjava-switching/",
+      "title": "RxJava: Switching",
+      "date": "2019-03-19",
+      "displayDate": "Tuesday. March 19, 2019"
+    },
+    "rxjava-throttling": {
+      "url": "/rxjava-throttling/",
+      "title": "RxJava: Throttling",
+      "date": "2019-03-19",
+      "displayDate": "Tuesday. March 19, 2019"
+    },
+    "rxjava-windowing": {
+      "url": "/rxjava-windowing/",
+      "title": "RxJava: Windowing",
+      "date": "2019-03-19",
+      "displayDate": "Tuesday. March 19, 2019"
+    },
+    "rxjava-backpressure": {
+      "url": "/rxjava-backpressure/",
+      "title": "RxJava: Backpressure",
+      "date": "2019-05-01",
+      "displayDate": "Wednesday. May 01, 2019"
+    },
+    "rxjava-custom-operators": {
+      "url": "/rxjava-custom-operators/",
+      "title": "RxJava: Custom Operators",
+      "date": "2019-05-02",
+      "displayDate": "Thursday. May 02, 2019"
+    },
+    "rxjava-flowable": {
+      "url": "/rxjava-flowable/",
+      "title": "RxJava: Flowable",
+      "date": "2019-05-01",
+      "displayDate": "Wednesday. May 01, 2019"
+    },
+    "rxjava-subscriber": {
+      "url": "/rxjava-subscriber/",
+      "title": "RxJava: Subscriber",
+      "date": "2019-05-01",
+      "displayDate": "Wednesday. May 01, 2019"
+    },
+    "rxjava-transformers": {
+      "url": "/rxjava-transformers/",
+      "title": "RxJava: Transformers",
+      "date": "2019-05-02",
+      "displayDate": "Thursday. May 02, 2019"
+    }
+  },
+  "feeds": {
+    "feed.xml": [
+      {
+        "title": "Finding a Race Condition with TLA+",
+        "link": "https://aallam.com/finding-a-race-condition-with-tla-plus/",
+        "published": "2026-12-20T00:00:00+00:00",
+        "updated": "2026-12-20T00:00:00+00:00",
+        "id": "https://aallam.com/finding-a-race-condition-with-tla-plus",
+        "categories": [
+          "TLA+",
+          "Caching",
+          "Concurrency"
+        ],
+        "summary": "A workspace switches to French, then reads English again. A small TLA+ model shows how a delayed cache fill can bring back an old setting.",
+        "image": "https://aallam.com/assets/images/generated/posts/finding-a-race-condition-with-tla-plus.png",
+        "hasContent": true
+      },
+      {
+        "title": "API Design Lessons from Building Libraries",
+        "link": "https://aallam.com/writing-libraries-is-writing-contracts/",
+        "published": "2026-05-09T10:00:00+00:00",
+        "updated": "2026-05-09T10:00:00+00:00",
+        "id": "https://aallam.com/writing-libraries-is-writing-contracts",
+        "categories": [
+          "Libraries",
+          "Open Source",
+          "Software Engineering"
+        ],
+        "summary": "What building public libraries and SDKs taught me about binary compatibility, choosing defaults, and giving callers control.",
+        "image": "https://aallam.com/assets/images/generated/posts/writing-libraries-is-writing-contracts.png",
+        "hasContent": true
+      },
+      {
+        "title": "Java Memory Model",
+        "link": "https://aallam.com/java-memory-model/",
+        "published": "2019-08-24T14:42:00+00:00",
+        "updated": "2019-08-24T14:42:00+00:00",
+        "id": "https://aallam.com/java-memory-model",
+        "categories": [
+          "Java",
+          "JVM"
+        ],
+        "summary": "Deep dive into Java Memory Model covering sequential consistency, happens-before relationships, volatile, synchronized, and concurrency optimization patterns.",
+        "image": "https://aallam.com/assets/images/generated/posts/java-memory-model.png",
+        "hasContent": true
+      },
+      {
+        "title": "JVM Architecture",
+        "link": "https://aallam.com/java-virtual-machine-architecture/",
+        "published": "2019-08-08T16:16:00+00:00",
+        "updated": "2019-08-08T16:16:00+00:00",
+        "id": "https://aallam.com/java-virtual-machine-architecture",
+        "categories": [
+          "Java",
+          "JVM"
+        ],
+        "summary": "Overview of Java 8 JVM architecture: class loading, runtime data areas, execution, JIT compilation, garbage collection, and JNI in HotSpot.",
+        "image": "https://aallam.com/assets/images/generated/posts/java-virtual-machine-architecture.png",
+        "hasContent": true
+      },
+      {
+        "title": "Reactive Programming with RxJava",
+        "link": "https://aallam.com/reactivex-rxjava/",
+        "published": "2019-01-29T23:06:00+00:00",
+        "updated": "2019-01-29T23:06:00+00:00",
+        "id": "https://aallam.com/reactivex-rxjava",
+        "categories": [
+          "ReactiveX",
+          "RxJava",
+          "Java",
+          "Kotlin"
+        ],
+        "summary": "Introduction to RxJava and reactive programming. Learn the fundamentals of ReactiveX for building asynchronous, event-based applications in Java.",
+        "image": "https://aallam.com/assets/images/blog/reactivex.png",
+        "hasContent": true
+      },
+      {
+        "title": "Java 8 Interface Methods for Android",
+        "link": "https://aallam.com/java-8-interface-methods-for-android/",
+        "published": "2018-11-23T18:07:00+00:00",
+        "updated": "2018-11-23T18:07:00+00:00",
+        "id": "https://aallam.com/java-8-interface-methods-for-android",
+        "categories": [
+          "Java",
+          "Android"
+        ],
+        "summary": "Explore Java 8 interface features for Android development: default methods, static methods, and functional interfaces with practical examples.",
+        "image": "https://aallam.com/assets/images/generated/posts/java-8-interface-methods-for-android.png",
+        "hasContent": true
+      },
+      {
+        "title": "Hello World!",
+        "link": "https://aallam.com/hello-world/",
+        "published": "2016-04-06T00:00:00+00:00",
+        "updated": "2016-04-06T00:00:00+00:00",
+        "id": "https://aallam.com/hello-world",
+        "categories": [
+          "[\"General\"]",
+          "jekyll",
+          "git"
+        ],
+        "summary": "The first post of the website/blog",
+        "image": "https://aallam.com/assets/images/generated/posts/hello-world.png",
+        "hasContent": true
+      }
+    ],
+    "feed-gsoc.xml": []
+  },
+  "sitemap": [
+    "https://aallam.com/",
+    "https://aallam.com/about/",
+    "https://aallam.com/blog/",
+    "https://aallam.com/finding-a-race-condition-with-tla-plus/",
+    "https://aallam.com/hello-world/",
+    "https://aallam.com/java-8-interface-methods-for-android/",
+    "https://aallam.com/java-memory-model/",
+    "https://aallam.com/java-virtual-machine-architecture/",
+    "https://aallam.com/projects/",
+    "https://aallam.com/reactivex-rxjava/",
+    "https://aallam.com/tags/",
+    "https://aallam.com/writing-libraries-is-writing-contracts/"
+  ],
+  "postCards": {
+    "hello-world.png": {
+      "imageUrl": "/assets/images/generated/posts/hello-world.png",
+      "readTimeLabel": "1 min read"
+    },
+    "java-8-interface-methods-for-android.png": {
+      "imageUrl": "/assets/images/generated/posts/java-8-interface-methods-for-android.png",
+      "readTimeLabel": "1 min read"
+    },
+    "java-virtual-machine-architecture.png": {
+      "imageUrl": "/assets/images/generated/posts/java-virtual-machine-architecture.png",
+      "readTimeLabel": "6 min read"
+    },
+    "java-memory-model.png": {
+      "imageUrl": "/assets/images/generated/posts/java-memory-model.png",
+      "readTimeLabel": "4 min read"
+    },
+    "code-execution-for-mcp.png": {
+      "imageUrl": "/assets/images/generated/posts/code-execution-for-mcp.png",
+      "readTimeLabel": "5 min read"
+    },
+    "writing-libraries-is-writing-contracts.png": {
+      "imageUrl": "/assets/images/generated/posts/writing-libraries-is-writing-contracts.png",
+      "readTimeLabel": "2 min read"
+    },
+    "v8-memory-and-the-node-event-loop.png": {
+      "imageUrl": "/assets/images/generated/posts/v8-memory-and-the-node-event-loop.png",
+      "readTimeLabel": "3 min read"
+    },
+    "configuration-is-a-distributed-system.png": {
+      "imageUrl": "/assets/images/generated/posts/configuration-is-a-distributed-system.png",
+      "readTimeLabel": "5 min read"
+    },
+    "finding-a-race-condition-with-tla-plus.png": {
+      "imageUrl": "/assets/images/generated/posts/finding-a-race-condition-with-tla-plus.png",
+      "readTimeLabel": "5 min read"
+    },
+    "rxjava-observable-and-observer.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-observable-and-observer.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-collection-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-collection-operators.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-disposing.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-disposing.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-hot-vs-cold-observable.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-hot-vs-cold-observable.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-observable-factories.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-observable-factories.png",
+      "readTimeLabel": "2 min read"
+    },
+    "rxjava-reducing-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-reducing-operators.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-supressing-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-supressing-operators.png",
+      "readTimeLabel": "2 min read"
+    },
+    "rxjava-transforming-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-transforming-operators.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-recovery-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-recovery-operators.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-action-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-action-operators.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-combining-observables.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-combining-observables.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-multicasting.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-multicasting.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-replaying-and-caching.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-replaying-and-caching.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-subjects.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-subjects.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-concurrency.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-concurrency.png",
+      "readTimeLabel": "3 min read"
+    },
+    "rxjava-parallelisation.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-parallelisation.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-buffering.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-buffering.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-switching.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-switching.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-throttling.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-throttling.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-windowing.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-windowing.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-backpressure.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-backpressure.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-custom-operators.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-custom-operators.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-flowable.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-flowable.png",
+      "readTimeLabel": "3 min read"
+    },
+    "rxjava-subscriber.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-subscriber.png",
+      "readTimeLabel": "1 min read"
+    },
+    "rxjava-transformers.png": {
+      "imageUrl": "/assets/images/generated/posts/rxjava-transformers.png",
+      "readTimeLabel": "1 min read"
+    }
+  },
+  "staticFiles": [
+    "assets/fonts/README.md",
+    "assets/fonts/jetbrains-mono-v24-italic-cyrillic-ext.woff2",
+    "assets/fonts/jetbrains-mono-v24-italic-cyrillic.woff2",
+    "assets/fonts/jetbrains-mono-v24-italic-greek.woff2",
+    "assets/fonts/jetbrains-mono-v24-italic-latin-ext.woff2",
+    "assets/fonts/jetbrains-mono-v24-italic-latin.woff2",
+    "assets/fonts/jetbrains-mono-v24-italic-vietnamese.woff2",
+    "assets/fonts/jetbrains-mono-v24-normal-cyrillic-ext.woff2",
+    "assets/fonts/jetbrains-mono-v24-normal-cyrillic.woff2",
+    "assets/fonts/jetbrains-mono-v24-normal-greek.woff2",
+    "assets/fonts/jetbrains-mono-v24-normal-latin-ext.woff2",
+    "assets/fonts/jetbrains-mono-v24-normal-latin.woff2",
+    "assets/fonts/jetbrains-mono-v24-normal-vietnamese.woff2",
+    "assets/fonts/jetbrainsmono-OFL.txt",
+    "assets/fonts/newsreader-OFL.txt",
+    "assets/fonts/newsreader-v26-italic-latin-ext.woff2",
+    "assets/fonts/newsreader-v26-italic-latin.woff2",
+    "assets/fonts/newsreader-v26-italic-vietnamese.woff2",
+    "assets/fonts/newsreader-v26-normal-latin-ext.woff2",
+    "assets/fonts/newsreader-v26-normal-latin.woff2",
+    "assets/fonts/newsreader-v26-normal-vietnamese.woff2",
+    "assets/fonts/source-sans-3-v20-italic-cyrillic-ext.woff2",
+    "assets/fonts/source-sans-3-v20-italic-cyrillic.woff2",
+    "assets/fonts/source-sans-3-v20-italic-greek-ext.woff2",
+    "assets/fonts/source-sans-3-v20-italic-greek.woff2",
+    "assets/fonts/source-sans-3-v20-italic-latin-ext.woff2",
+    "assets/fonts/source-sans-3-v20-italic-latin.woff2",
+    "assets/fonts/source-sans-3-v20-italic-vietnamese.woff2",
+    "assets/fonts/source-sans-3-v20-normal-cyrillic-ext.woff2",
+    "assets/fonts/source-sans-3-v20-normal-cyrillic.woff2",
+    "assets/fonts/source-sans-3-v20-normal-greek-ext.woff2",
+    "assets/fonts/source-sans-3-v20-normal-greek.woff2",
+    "assets/fonts/source-sans-3-v20-normal-latin-ext.woff2",
+    "assets/fonts/source-sans-3-v20-normal-latin.woff2",
+    "assets/fonts/source-sans-3-v20-normal-vietnamese.woff2",
+    "assets/fonts/sourcesans3-OFL.txt",
+    "assets/images/blog/GSOC16-Goodies.png",
+    "assets/images/blog/chroot-debian.png",
+    "assets/images/blog/coroutines_structure.svg",
+    "assets/images/blog/datamining.png",
+    "assets/images/blog/debconf.png",
+    "assets/images/blog/debian-nd.svg",
+    "assets/images/blog/direct_vs_code_execution.svg",
+    "assets/images/blog/gsoc.png",
+    "assets/images/blog/gsoc_certificate_Mouaad_Aallam.png",
+    "assets/images/blog/intro_coroutines_header.gif",
+    "assets/images/blog/intro_coroutines_request.png",
+    "assets/images/blog/intro_coroutines_yield_continue.png",
+    "assets/images/blog/job_lifecycle.svg",
+    "assets/images/blog/kotlin_coroutines_banner.png",
+    "assets/images/blog/kotlin_for_java_developers_certificate_aallam.png",
+    "assets/images/blog/reactivex.png",
+    "assets/images/blog/song_recommendation_percentage_song_plays.png",
+    "assets/images/blog/song_recommendation_ranking_factorization_recommender_box_whisker_optim.png",
+    "assets/images/blog/song_recommendation_ranking_factorization_recommender_optim_single_user.png",
+    "assets/images/blog/song_recommendation_simple.png",
+    "assets/images/favicon/apple-touch-icon-114x114.png",
+    "assets/images/favicon/apple-touch-icon-120x120.png",
+    "assets/images/favicon/apple-touch-icon-144x144.png",
+    "assets/images/favicon/apple-touch-icon-152x152.png",
+    "assets/images/favicon/apple-touch-icon-57x57.png",
+    "assets/images/favicon/apple-touch-icon-60x60.png",
+    "assets/images/favicon/apple-touch-icon-72x72.png",
+    "assets/images/favicon/apple-touch-icon-76x76.png",
+    "assets/images/favicon/favicon-128.png",
+    "assets/images/favicon/favicon-16x16.png",
+    "assets/images/favicon/favicon-196x196.png",
+    "assets/images/favicon/favicon-32x32.png",
+    "assets/images/favicon/favicon-96x96.png",
+    "assets/images/generated/posts/code-execution-for-mcp.png",
+    "assets/images/generated/posts/configuration-is-a-distributed-system.png",
+    "assets/images/generated/posts/finding-a-race-condition-with-tla-plus.png",
+    "assets/images/generated/posts/hello-world.png",
+    "assets/images/generated/posts/java-8-interface-methods-for-android.png",
+    "assets/images/generated/posts/java-memory-model.png",
+    "assets/images/generated/posts/java-virtual-machine-architecture.png",
+    "assets/images/generated/posts/rxjava-action-operators.png",
+    "assets/images/generated/posts/rxjava-backpressure.png",
+    "assets/images/generated/posts/rxjava-buffering.png",
+    "assets/images/generated/posts/rxjava-collection-operators.png",
+    "assets/images/generated/posts/rxjava-combining-observables.png",
+    "assets/images/generated/posts/rxjava-concurrency.png",
+    "assets/images/generated/posts/rxjava-custom-operators.png",
+    "assets/images/generated/posts/rxjava-disposing.png",
+    "assets/images/generated/posts/rxjava-flowable.png",
+    "assets/images/generated/posts/rxjava-hot-vs-cold-observable.png",
+    "assets/images/generated/posts/rxjava-multicasting.png",
+    "assets/images/generated/posts/rxjava-observable-and-observer.png",
+    "assets/images/generated/posts/rxjava-observable-factories.png",
+    "assets/images/generated/posts/rxjava-parallelisation.png",
+    "assets/images/generated/posts/rxjava-recovery-operators.png",
+    "assets/images/generated/posts/rxjava-reducing-operators.png",
+    "assets/images/generated/posts/rxjava-replaying-and-caching.png",
+    "assets/images/generated/posts/rxjava-subjects.png",
+    "assets/images/generated/posts/rxjava-subscriber.png",
+    "assets/images/generated/posts/rxjava-supressing-operators.png",
+    "assets/images/generated/posts/rxjava-switching.png",
+    "assets/images/generated/posts/rxjava-throttling.png",
+    "assets/images/generated/posts/rxjava-transformers.png",
+    "assets/images/generated/posts/rxjava-transforming-operators.png",
+    "assets/images/generated/posts/rxjava-windowing.png",
+    "assets/images/generated/posts/v8-memory-and-the-node-event-loop.png",
+    "assets/images/generated/posts/writing-libraries-is-writing-contracts.png",
+    "assets/images/profile.webp",
+    "assets/images/social-card.png",
+    "keybase.txt",
+    "robots.txt"
+  ]
+}

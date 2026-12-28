@@ -1,15 +1,17 @@
-import { getCollection } from "astro:content";
-import { parseLegacyPostDate, formatPostDate } from "./dates";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { formatPostDate } from "./dates";
 import { hasPreformattedContent } from "./markdown-content";
-import { normalizePostTags, normalizeTagValue } from "./post-data";
 import { readingTimeMinutes } from "./reading-time";
-import { legacyPostSlug, legacyPostUrl } from "./urls";
+import { postUrl } from "./urls";
 
-/** Normalized metadata and raw Markdown body for one legacy Jekyll post. */
-export interface LegacyPost {
+/** Astro collection entry for one blog post. */
+export type PostEntry = CollectionEntry<"blog">;
+
+/** Normalized metadata and raw Markdown body for one blog post. */
+export interface Post {
+  entry: PostEntry;
   id: string;
-  sourcePath: string;
-  slug: string;
+  filePath: string;
   url: string;
   title: string;
   description: string;
@@ -35,30 +37,27 @@ export interface LegacyPost {
 /**
  * Load every post from the `blog` content collection, sorted newest first.
  *
- * Legacy slugs, dates, flags, and tag normalization keep the existing Jekyll URLs and metadata.
- *
  * @returns All published and hidden posts in reverse chronological order.
  */
-export async function getAllPosts(): Promise<LegacyPost[]> {
+export async function getAllPosts(): Promise<Post[]> {
   const entries = await getCollection("blog");
 
-  const posts = entries.map((entry): LegacyPost => {
-    const sourcePath = entry.filePath ?? `_posts/${entry.id}.md`;
+  const posts = entries.map((entry): Post => {
     const data = entry.data;
-    const date = parseLegacyPostDate(sourcePath, data.date);
     const body = entry.body ?? "";
+    const filePath = entry.filePath ?? `src/content/blog/${entry.id}.md`;
 
     return {
+      entry,
       id: entry.id,
-      sourcePath,
-      slug: legacyPostSlug(sourcePath),
-      url: legacyPostUrl(sourcePath, data.permalink),
+      filePath,
+      url: postUrl(entry.id),
       title: data.title,
       description: data.description,
-      date,
-      displayDate: formatPostDate(date, "long"),
-      tags: normalizePostTags(data),
-      category: normalizeTagValue(data.category),
+      date: data.date,
+      displayDate: formatPostDate(data.date, "long"),
+      tags: data.tags,
+      category: data.category,
       image: data.image,
       archived: data.archived,
       unlisted: data.unlisted,
@@ -69,7 +68,7 @@ export async function getAllPosts(): Promise<LegacyPost[]> {
       series: data.series,
       mermaid: data.mermaid,
       hasCodeBlock: hasPreformattedContent(body),
-      readingTimeMinutes: readingTimeMinutes(body),
+      readingTimeMinutes: data.readingTime ?? readingTimeMinutes(body),
       headerImage: data.headerImage,
       body,
     };

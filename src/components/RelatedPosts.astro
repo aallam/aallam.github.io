@@ -1,9 +1,9 @@
 ---
-import type { LegacyPost } from "../lib/posts";
+import type { Post } from "../lib/posts";
 import { withBase } from "../lib/urls";
 
 export interface Props {
-  posts: LegacyPost[];
+  posts: Post[];
 }
 
 const { posts } = Astro.props;

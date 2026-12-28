@@ -1,15 +1,15 @@
-import type { LegacyPost } from "./posts";
+import type { Post } from "./posts";
 import { visiblePosts } from "./content-visibility";
 
 /** One visible tag section on the tags page. */
 export interface TagIndexEntry {
   tag: string;
   slug: string;
-  posts: LegacyPost[];
+  posts: Post[];
 }
 
 /**
- * Slugify a tag name using Jekyll's default slug rules.
+ * Slugify a tag name for use as a URL fragment.
  *
  * @param tag Raw tag name.
  * @returns Lowercase URL fragment slug.
@@ -22,7 +22,7 @@ export function tagSlug(tag: string): string {
 }
 
 /**
- * Build visible tag sections in the legacy Jekyll ordering.
+ * Build visible tag sections in the established site ordering.
  *
  * Tag sections are ordered by first appearance in ascending post reading order, and each section
  * lists its visible posts oldest first.
@@ -30,9 +30,9 @@ export function tagSlug(tag: string): string {
  * @param posts All posts loaded from the collection.
  * @returns Visible tag sections with heading slugs and ordered posts.
  */
-export function buildTagIndex(posts: readonly LegacyPost[]): TagIndexEntry[] {
+export function buildTagIndex(posts: readonly Post[]): TagIndexEntry[] {
   const readingOrder = [...posts].sort((a, b) => a.date.getTime() - b.date.getTime());
-  const tagPosts = new Map<string, LegacyPost[]>();
+  const tagPosts = new Map<string, Post[]>();
 
   for (const post of readingOrder) {
     for (const tag of post.tags) {

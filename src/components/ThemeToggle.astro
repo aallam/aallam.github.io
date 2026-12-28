@@ -7,3 +7,31 @@
     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.42-1.42" />
   </svg>
 </button>
+
+<script>
+  import { initThemeToggle } from "../scripts/theme-toggle";
+
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+  if (meta && button) {
+    let storage: Storage | null = null;
+    try {
+      storage = window.localStorage;
+    } catch {
+      storage = null;
+    }
+
+    initThemeToggle({
+      root: document.documentElement,
+      meta,
+      button,
+      storage,
+      events: window,
+      matchMedia: (query) => window.matchMedia(query),
+      notify: (theme) => {
+        document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+      },
+    });
+  }
+</script>

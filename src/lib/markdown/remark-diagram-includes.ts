@@ -3,7 +3,7 @@ import path from "node:path";
 
 /** Options for resolving inline diagram markers. */
 export interface DiagramIncludesOptions {
-  /** Absolute directory containing the legacy inline SVG diagrams. */
+  /** Absolute directory containing the inline SVG diagrams. */
   diagramDir: string;
 }
 

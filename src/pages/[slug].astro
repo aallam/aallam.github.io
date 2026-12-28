@@ -1,0 +1,31 @@
+---
+import { render } from "astro:content";
+import { siteConfig } from "../config";
+import { relatedPosts } from "../lib/content-visibility";
+import { getAllPosts, type Post } from "../lib/posts";
+import PostLayout from "../layouts/PostLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      related: siteConfig.related ? relatedPosts(posts, post, 5) : [],
+    },
+  }));
+}
+
+interface Props {
+  post: Post;
+  related: Post[];
+}
+
+const { post, related } = Astro.props;
+const { Content } = await render(post.entry);
+---
+
+<PostLayout post={post} related={related}>
+  <Content />
+</PostLayout>

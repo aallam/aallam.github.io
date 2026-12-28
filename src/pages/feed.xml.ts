@@ -6,11 +6,11 @@ import { renderMarkdownHtml } from "../lib/markdown/site-markdown";
 import { postImage } from "../lib/post-image";
 import { getAllPosts } from "../lib/posts";
 import { smartifyText } from "../lib/seo";
-import { absoluteUrl, legacyPostId, normalizeBase } from "../lib/urls";
+import { absoluteUrl, configuredBase, postFeedId } from "../lib/urls";
 import { normalizeWhitespaceText, stripHtmlTags, xmlEscape } from "../lib/xml";
 
 export const GET: APIRoute = async () => {
-  const base = normalizeBase(process.env.BASE_PATH || "/");
+  const base = configuredBase();
   const posts = visiblePosts(await getAllPosts()).slice(0, 10);
   const now = formatXmlSchemaDate(new Date());
   const entries = [];
@@ -33,7 +33,7 @@ export const GET: APIRoute = async () => {
       <link href="${xmlEscape(link)}" rel="alternate" type="text/html" title="${postTitle}" />
       <published>${formatXmlSchemaDate(post.date)}</published>
       <updated>${formatXmlSchemaDate(post.date)}</updated>
-      <id>${xmlEscape(absoluteUrl(legacyPostId(post.sourcePath), base))}</id>
+      <id>${xmlEscape(postFeedId(post, base))}</id>
       <content type="html" xml:base="${xmlEscape(link)}"><![CDATA[${content}]]></content>
       <author>
         <name></name>

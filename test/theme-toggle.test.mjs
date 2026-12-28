@@ -2,14 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const rootDir = process.cwd();
 
 async function loadThemeModule() {
-  const source = fs.readFileSync(path.join(rootDir, "public", "assets", "js", "theme-toggle.js"), "utf8");
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
-
-  return import(dataUrl);
+  return import(pathToFileURL(path.join(rootDir, "src", "scripts", "theme-toggle.ts")).href);
 }
 
 function createStorage(initial = {}) {
@@ -317,7 +315,8 @@ test("built pages initialize the theme before styles and hide the toggle until r
   assert.match(button, /\bdata-theme-toggle\b/);
   assert.match(button, /\bhidden\b/);
   assert.equal((button.match(/<svg\b/g) ?? []).length, 2, "expected both theme icons");
-  assert.match(html, /\/assets\/js\/theme-toggle\.js/);
+  assert.match(html, /<script type="module">[\s\S]*themechange/);
+  assert.doesNotMatch(html, /\/assets\/js\//);
   assert.match(html, /\.theme-toggle\[hidden\]\{display:none\}/);
   assert.match(html, /\.theme-toggle\{display:none\s*!important\}/);
 });
@@ -325,8 +324,10 @@ test("built pages initialize the theme before styles and hide the toggle until r
 test("built Mermaid pages load the diagram module", () => {
   const html = fs.readFileSync(path.join(rootDir, "dist", "code-execution-for-mcp", "index.html"), "utf8");
 
+  assert.match(html, /data-mermaid-script/);
   assert.match(html, /mermaid@11\.14\.0/);
-  assert.match(html, /\/assets\/js\/mermaid-diagrams\.js/);
-  assert.match(html, /initMermaidDiagrams\(\{\s*document,\s*mermaid\s*\}\)/);
-  assert.doesNotMatch(html, /querySelectorAll\("pre\.mermaid"\)/);
+  assert.match(html, /pre\.mermaid/);
+  assert.match(html, /Unable to render/);
+  assert.doesNotMatch(html, /\.\.\/scripts\//);
+  assert.doesNotMatch(html, /\/assets\/js\//);
 });

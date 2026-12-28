@@ -4,7 +4,7 @@ import { visiblePosts } from "../lib/content-visibility";
 import { formatRfc822Date } from "../lib/dates";
 import { renderMarkdownHtml } from "../lib/markdown/site-markdown";
 import { getAllPosts } from "../lib/posts";
-import { absoluteUrl, normalizeBase } from "../lib/urls";
+import { absoluteUrl, configuredBase } from "../lib/urls";
 import { xmlEscape } from "../lib/xml";
 
 function renderCategoryElement(category: string): string {
@@ -12,7 +12,7 @@ function renderCategoryElement(category: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const base = normalizeBase(process.env.BASE_PATH || "/");
+  const base = configuredBase();
   const posts = visiblePosts(await getAllPosts())
     .filter((post) => post.tags.includes("GSOC"))
     .slice(0, 10);

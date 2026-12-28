@@ -7,7 +7,9 @@ import { absoluteUrl, withBase } from "../lib/urls";
 import Analytics from "../components/Analytics.astro";
 import Favicon from "../components/Favicon.astro";
 import Icons from "../components/Icons.astro";
+import MermaidScript from "../components/MermaidScript.astro";
 import SeoHead from "../components/SeoHead.astro";
+import ThemeInit from "../components/ThemeInit.astro";
 
 export interface Props {
   seo: SeoResult;
@@ -20,41 +22,6 @@ const { seo, noindex = false, pageKind, mermaid = false } = Astro.props;
 
 const wrapperClass = `wrapper-${siteConfig.width}`;
 const innerClass = wrapperClassFor(pageKind);
-const themeTogglePath = withBase("/assets/js/theme-toggle.js");
-const mermaidPath = withBase("/assets/js/mermaid-diagrams.js");
-
-const themeScript = `
-        import { initThemeToggle } from "${themeTogglePath}";
-
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        const button = document.querySelector("[data-theme-toggle]");
-
-        if (meta && button) {
-            let storage = null;
-            try {
-                storage = window.localStorage;
-            } catch (_) {}
-
-            initThemeToggle({
-                root: document.documentElement,
-                meta,
-                button,
-                storage,
-                events: window,
-                matchMedia: (query) => window.matchMedia(query),
-                notify: (theme) => {
-                    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
-                },
-            });
-        }
-    `;
-
-const mermaidScript = `
-        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.14.0/dist/mermaid.esm.min.mjs";
-        import { initMermaidDiagrams } from "${mermaidPath}";
-
-        initMermaidDiagrams({ document, mermaid });
-    `;
 ---
 
 <!DOCTYPE html>
@@ -63,15 +30,7 @@ const mermaidScript = `
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem("theme");
-        if (theme === "light" || theme === "dark") {
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="color-scheme"]').content = theme;
-        }
-      } catch (_) {}
-    </script>
+    <ThemeInit />
 
     <meta name="author" content={siteConfig.name} />
 
@@ -97,8 +56,6 @@ const mermaidScript = `
 
     <Icons />
 
-    <script type="module" is:inline set:html={themeScript}></script>
-
-    {mermaid && <script type="module" is:inline set:html={mermaidScript}></script>}
+    {mermaid && <MermaidScript />}
   </body>
 </html>

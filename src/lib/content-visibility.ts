@@ -16,7 +16,7 @@ export interface SitemapPage {
 /**
  * Return true unless a post is explicitly archived or unlisted.
  *
- * @param post Any item carrying legacy visibility flags.
+ * @param post Any item carrying visibility flags.
  * @returns Whether the post should appear on public discovery surfaces.
  */
 export function isVisible(post: VisibilityFlags): boolean {

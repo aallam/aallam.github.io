@@ -13,31 +13,29 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "predev": "tsx scripts/generate-post-cards.ts",
     "build": "astro build",
-    "prebuild": "tsx scripts/generate-post-cards.ts",
     "test": "npm run check",
     "test:unit": "node --import tsx --test test/*.test.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit --runExternalCode",
     "check": "npm run build && npm run typecheck && npm run test:unit"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
-    "@types/node": "^26.6.12",
     "astro": "^7.5.3",
+    "remark-parse": "^11.0.0",
     "sass": "^1.109.0",
-    "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.12",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
-    "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "unified": "^11.0.5",
-    "unist-util-visit": "^5.2.0",
-    "yaml": "^2.9.1"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

@@ -6,17 +6,17 @@ import {
   extractAtomEntries,
   extractRssEntries,
   extractSitemapFromXml,
-} from "../scripts/lib/parity-extract.mjs";
+} from "./helpers/contract-extract.mjs";
 
 const rootDir = process.cwd();
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 const feedXml = fs.readFileSync(path.join(rootDir, "dist", "feed.xml"), "utf8");
 const gsocFeedXml = fs.readFileSync(path.join(rootDir, "dist", "feed-gsoc.xml"), "utf8");
 const sitemapXml = fs.readFileSync(path.join(rootDir, "dist", "sitemap.xml"), "utf8");
 
-test("Atom feed entries match the Jekyll fixture in content and order", () => {
+test("Atom feed entries match the site contract in content and order", () => {
   const entries = extractAtomEntries(feedXml);
 
   assert.deepEqual(entries, fixture.feeds["feed.xml"]);
@@ -33,7 +33,7 @@ test("feed content uses the full rendered post pipeline", () => {
   assert.match(feedXml, /<div class="table-scroll"><table>/);
 });
 
-test("GSoC RSS feed matches the Jekyll fixture", () => {
+test("GSoC RSS feed matches the site contract", () => {
   assert.deepEqual(extractRssEntries(gsocFeedXml), fixture.feeds["feed-gsoc.xml"]);
   assert.match(gsocFeedXml, /<rss version="2\.0" xmlns:atom="http:\/\/www\.w3\.org\/2005\/Atom">/);
   assert.match(gsocFeedXml, /<atom:link href="https:\/\/aallam\.com\/feed-gsoc\.xml" rel="self"/);
@@ -41,13 +41,13 @@ test("GSoC RSS feed matches the Jekyll fixture", () => {
   assert.doesNotMatch(gsocFeedXml, /<item>/);
 });
 
-test("sitemap URLs match the fixture set and legacy order", () => {
+test("sitemap URLs match the contract set and order", () => {
   const urls = Array.from(sitemapXml.matchAll(/<loc>([\s\S]*?)<\/loc>/g), (match) => match[1]);
 
   assert.deepEqual(extractSitemapFromXml(sitemapXml), fixture.sitemap);
 
   const sitemapUrlSet = new Set(fixture.sitemap);
-  const visiblePosts = Object.values(fixture.postRoutes)
+  const visiblePosts = Object.values(fixture.posts)
     .filter((post) => sitemapUrlSet.has(`https://aallam.com${post.url}`))
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((post) => `https://aallam.com${post.url}`);

@@ -11,7 +11,6 @@ import { rehypeBaseUrl } from "../src/lib/markdown/rehype-base-url.ts";
 import { rehypeInlineCodeBreaks } from "../src/lib/markdown/rehype-inline-code-breaks.ts";
 import { rehypeTableScroll } from "../src/lib/markdown/rehype-table-scroll.ts";
 import { remarkDiagramIncludes } from "../src/lib/markdown/remark-diagram-includes.ts";
-import { remarkKramdownListBlocks } from "../src/lib/markdown/remark-kramdown-list-blocks.ts";
 import { remarkMarkdownAlerts } from "../src/lib/markdown/remark-markdown-alerts.ts";
 
 const rootDir = process.cwd();
@@ -97,37 +96,29 @@ test("alert markup replaces the marker, keeps body lines, and uses type icons", 
   }
 });
 
-test("fenced code after a list item stays in the list and dedents like Kramdown", async () => {
+test("normalized fenced code stays inside list items under CommonMark", async () => {
   const markdown = [
     "* Item:",
-    "```kotlin",
-    "fun main() {",
-    "    println(1)",
-    "}",
-    "```",
+    "  ```kotlin",
+    "  fun main() {",
+    "      println(1)",
+    "  }",
+    "  ```",
     "* Next",
     "",
     "```",
     "    keep indent",
     "```",
   ].join("\n");
-  const output = await renderMarkdown(markdown, {
-    remarkPlugins: [remarkKramdownListBlocks],
-  });
+  const output = await renderMarkdown(markdown);
 
   assert.equal((output.match(/<ul>/g) ?? []).length, 1);
   assert.match(
     output,
-    /<li>Item:\n<pre><code class="language-kotlin">fun main\(\) \{\n  println\(1\)\n\}\n<\/code><\/pre>\n<\/li>/,
+    /<li>Item:\n<pre><code class="language-kotlin">fun main\(\) \{\n    println\(1\)\n\}\n<\/code><\/pre>\n<\/li>/,
   );
   assert.match(output, /<li>Next<\/li>/);
   assert.match(output, /<pre><code> {4}keep indent\n<\/code><\/pre>/);
-
-  const legacy = await renderMarkdown(
-    "* Item:\n```bash legacy-highlight\necho hi\n```\n",
-    { remarkPlugins: [remarkKramdownListBlocks] },
-  );
-  assert.match(legacy, /<li>Item:<\/li>\n<\/ul>\n<pre><code class="language-bash">echo hi/);
 });
 
 test("diagram markers inline SVG contents and fail clearly when missing", async () => {
@@ -236,20 +227,6 @@ flowchart LR
   assert.match(output, /<pre class="mermaid">/);
   assert.match(output, /flowchart LR/);
   assert.match(output, /<img src="\/assets\/image\.svg" alt="Alt text">/);
-});
-
-test("built posts contain no legacy Liquid or Kramdown syntax", () => {
-  const postFiles = fs
-    .readdirSync(path.join(rootDir, "dist"))
-    .flatMap((entry) => {
-      const candidate = path.join(rootDir, "dist", entry, "index.html");
-      return fs.existsSync(candidate) ? [candidate] : [];
-    });
-
-  for (const file of postFiles) {
-    const html = fs.readFileSync(file, "utf8");
-    assert.doesNotMatch(html, /\{%|\{\{|\{:width=/, `legacy syntax leaked in ${file}`);
-  }
 });
 
 test("built posts include alert, diagram, table, and Mermaid contracts", () => {

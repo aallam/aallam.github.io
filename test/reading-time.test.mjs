@@ -7,11 +7,13 @@ import {
   isFenceClosing,
   stripFencedBlocks,
 } from "../src/lib/markdown-fences.ts";
+import { postSchema } from "../src/lib/post-schema.ts";
+import { parsePostSource } from "../src/lib/post-source.ts";
 import { readingTimeMinutes, wordCount } from "../src/lib/reading-time.ts";
 
 const rootDir = process.cwd();
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 
 function prose(words) {
@@ -40,15 +42,6 @@ test("stripFencedBlocks removes fence lines and content", () => {
   assert.equal(stripFencedBlocks(content), "before\n\n\n\n\n\n\n\n\nafter\n");
 });
 
-test("stripFencedBlocks can keep selected fenced content", () => {
-  const content = "before\n```ruby\nputs 1\n```\nafter\n";
-
-  assert.equal(
-    stripFencedBlocks(content, { keepContent: (line) => line.includes("ruby") }),
-    "before\n\nputs 1\n\nafter\n",
-  );
-});
-
 test("reading time rounds with a one-minute floor", () => {
   assert.equal(readingTimeMinutes(prose(179)), 1);
   assert.equal(readingTimeMinutes(prose(359)), 1);
@@ -56,7 +49,7 @@ test("reading time rounds with a one-minute floor", () => {
   assert.equal(readingTimeMinutes(prose(540)), 3);
 });
 
-test("reading time ignores markup, code, diagrams, and Liquid markup", () => {
+test("reading time ignores markup, code, and diagrams", () => {
   const content = `${prose(358)}
 
 \`\`\`ruby
@@ -68,7 +61,6 @@ also not prose
 ~~~
 
 \`inline code\` [label](https://example.com) ![diagram](image.png)
-{% include diagrams/example.svg %}
 <svg><text>diagram</text></svg>
 <script>ignore()</script>
 <style>.ignore { color: red; }</style>
@@ -87,15 +79,16 @@ test("markdown and rendered html count the same words", () => {
   assert.equal(wordCount(prose(360)), 360);
 });
 
-test("every post reading time matches the Jekyll fixture", () => {
-  for (const [sourceKey, post] of Object.entries(fixture.postRoutes)) {
-    const source = fs.readFileSync(path.join(rootDir, post.sourcePath), "utf8");
-    const body = source.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
+test("every post reading time matches the site contract", () => {
+  for (const [id, post] of Object.entries(fixture.posts)) {
+    const source = fs.readFileSync(path.join(rootDir, "src", "content", "blog", `${id}.md`), "utf8");
+    const { data, body } = parsePostSource(source);
+    const frontMatter = postSchema.parse(data);
+    const minutes = frontMatter.readingTime ?? readingTimeMinutes(body);
 
-    assert.equal(
-      readingTimeMinutes(body),
-      fixture.routes[post.url].readingTime,
-      `reading time changed for ${sourceKey}`,
-    );
+    assert.equal(minutes, fixture.routes[post.url].readingTime, `reading time changed for ${id}`);
   }
+
+  assert.equal(fixture.routes["/debconf-in-debian-packages/"].readingTime, 2);
+  assert.equal(fixture.routes["/data-mining-recommender-systems/"].readingTime, 7);
 });

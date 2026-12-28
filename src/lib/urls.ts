@@ -1,7 +1,19 @@
 import { siteConfig } from "../config";
 
-function defaultBase(): string {
-  return normalizeBase(process.env.BASE_PATH || "/");
+/**
+ * Resolve the configured deployment base path for Astro and Node scripts.
+ *
+ * Astro exposes the normalized Vite base through `import.meta.env.BASE_URL`. When these helpers
+ * run directly under Node tests or scripts, fall back to `BASE_PATH`.
+ *
+ * @returns A leading and trailing slash-prefixed base path.
+ */
+export function configuredBase(): string {
+  const envBase =
+    typeof import.meta.env === "object" && import.meta.env !== null
+      ? import.meta.env.BASE_URL
+      : undefined;
+  return normalizeBase(envBase ?? process.env.BASE_PATH ?? "/");
 }
 
 function hasSchemeOrProtocolRelative(value: string): boolean {
@@ -35,7 +47,7 @@ export function normalizeBase(value: string): string {
  * @param base Normalized or unnormalized base path.
  * @returns The path prefixed with the base path exactly once.
  */
-export function withBase(path: string, base = defaultBase()): string {
+export function withBase(path: string, base = configuredBase()): string {
   if (path.startsWith("#") || hasSchemeOrProtocolRelative(path)) {
     return path;
   }
@@ -75,7 +87,7 @@ export function withBase(path: string, base = defaultBase()): string {
  * @param base Base path used for internal paths.
  * @returns An absolute URL.
  */
-export function absoluteUrl(path: string, base = defaultBase()): string {
+export function absoluteUrl(path: string, base = configuredBase()): string {
   if (hasSchemeOrProtocolRelative(path)) {
     return path;
   }
@@ -85,7 +97,7 @@ export function absoluteUrl(path: string, base = defaultBase()): string {
 }
 
 /**
- * Encode a share-link query value while keeping legacy-compatible path characters readable.
+ * Encode a share-link query value while keeping path characters readable.
  *
  * @param value Raw share text or URL.
  * @returns URI-encoded query value with query delimiters escaped.
@@ -95,76 +107,26 @@ export function encodeShareQueryValue(value: string): string {
 }
 
 /**
- * Derive the legacy Jekyll URL slug from a post source path.
+ * Derive the published URL for a post entry ID.
  *
- * Jekyll's `/:title/` permalink drops the filename date prefix and slugifies the remaining title,
- * so punctuation such as `reactivex:-rxjava` becomes `reactivex-rxjava`.
- *
- * @param sourcePath Path to a post Markdown file, relative or absolute.
- * @returns The published post slug without surrounding slashes.
- */
-export function legacyPostSlug(sourcePath: string): string {
-  const filename = sourcePath.replace(/\\/g, "/").split("/").pop() ?? sourcePath;
-  const title = filename.replace(/\.(?:md|markdown)$/i, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
-
-  return title
-    .toLowerCase()
-    .replace(/[^\p{M}\p{L}\p{Nd}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function normalizePostPermalink(permalink: string, sourcePath: string): string {
-  if (/^[a-z][a-z0-9+.-]*:/i.test(permalink) || permalink.startsWith("//")) {
-    throw new Error(`Unsupported post permalink for ${sourcePath}: ${permalink}`);
-  }
-
-  const path = permalink.replace(/^\/+|\/+$/g, "");
-  if (!path) {
-    throw new Error(`Unsupported post permalink for ${sourcePath}: ${permalink}`);
-  }
-
-  return `/${path}/`;
-}
-
-/**
- * Convert a root-relative post URL into the Astro catch-all route parameter.
- *
- * @param url Root-relative post URL such as `/custom-post/`.
- * @returns The route parameter without surrounding slashes.
- */
-export function postRouteParam(url: string): string {
-  return url.replace(/^\/+|\/+$/g, "");
-}
-
-/**
- * Derive the legacy published URL for a post source path.
- *
- * @param sourcePath Path to a post Markdown file, relative or absolute.
- * @param permalink Optional front matter permalink path.
+ * @param id Content collection entry ID without a file extension.
  * @returns A root-relative post URL with a trailing slash.
  */
-export function legacyPostUrl(sourcePath: string, permalink?: string): string {
-  const normalizedPermalink = permalink?.trim();
-  if (normalizedPermalink) {
-    return normalizePostPermalink(normalizedPermalink, sourcePath);
+export function postUrl(id: string): string {
+  const slug = id.replace(/^\/+|\/+$/g, "");
+  if (!slug) {
+    throw new Error(`Unsupported post ID: ${id}`);
   }
-
-  return `/${legacyPostSlug(sourcePath)}/`;
+  return `/${slug}/`;
 }
 
 /**
- * Derive the legacy Jekyll document ID for a post source path.
+ * Derive the stable Atom document ID for a post.
  *
- * Unlike the URL slug, Jekyll's document ID preserves punctuation from the filename after
- * removing the date prefix and extension.
- *
- * @param sourcePath Path to a post Markdown file, relative or absolute.
- * @returns A root-relative document ID without a trailing slash.
+ * @param post Post carrying its root-relative URL.
+ * @param base Deployment base path, defaulting to `BASE_PATH` or `/`.
+ * @returns An absolute document URL without a trailing slash.
  */
-export function legacyPostId(sourcePath: string): string {
-  const filename = sourcePath.replace(/\\/g, "/").split("/").pop() ?? sourcePath;
-  const legacyTitle = filename
-    .replace(/\.(?:md|markdown)$/i, "")
-    .replace(/^\d{4}-\d{2}-\d{2}-/, "");
-  return `/${legacyTitle}`;
+export function postFeedId(post: { url: string }, base = configuredBase()): string {
+  return absoluteUrl(post.url.replace(/\/+$/, ""), base);
 }

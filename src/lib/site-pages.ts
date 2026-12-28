@@ -8,7 +8,7 @@ export interface StaticPageMeta {
 }
 
 /**
- * Static page routes in the order used by the legacy sitemap.
+ * Static page routes in the order used by the sitemap.
  *
  * Keep this registry as the single source for canonical page URLs, page kinds, and sitemap
  * inclusion for non-post pages.

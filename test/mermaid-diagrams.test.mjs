@@ -1,15 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const rootDir = process.cwd();
 
 async function loadMermaidModule() {
-  const source = fs.readFileSync(path.join(rootDir, "public", "assets", "js", "mermaid-diagrams.js"), "utf8");
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
-
-  return import(dataUrl);
+  return import(pathToFileURL(path.join(rootDir, "src", "scripts", "mermaid-diagrams.ts")).href);
 }
 
 class FakeElement {

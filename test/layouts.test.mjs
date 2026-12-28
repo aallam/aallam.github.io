@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { extractHtmlContract } from "../scripts/lib/parity-extract.mjs";
+import { extractHtmlContract } from "./helpers/contract-extract.mjs";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 
 const nonPostRoutes = ["/", "/about/", "/blog/", "/projects/", "/tags/", "/404.html"];
@@ -40,7 +40,7 @@ function readBuiltRoute(route) {
   return fs.readFileSync(path.join(distDir, fixture.routes[route].file), "utf8");
 }
 
-test("non-post routes match the Jekyll route contract", () => {
+test("non-post routes match the site route contract", () => {
   for (const route of nonPostRoutes) {
     const expected = fixture.routes[route];
     const filePath = path.join(distDir, expected.file);
@@ -70,12 +70,14 @@ test("navigation, theme toggle, favicon, and asset paths preserve shell markup",
     assert.match(html, /<button class="theme-toggle" type="button" data-theme-toggle hidden/);
     assert.equal((html.match(/class="theme-toggle-icon/g) ?? []).length, 2);
     assert.match(html, /data-theme-toggle/);
-    assert.match(html, /\/assets\/js\/theme-toggle\.js/);
+    assert.match(html, /<script type="module">[\s\S]*themechange/);
     assert.match(html, /\/assets\/images\/favicon\/favicon-32x32\.png/);
     assert.match(html, /\/assets\/images\/favicon\/apple-touch-icon-57x57\.png/);
     assert.match(html, /\/assets\/fonts\/newsreader-v26-normal-latin\.woff2/);
     assert.match(html, /\/assets\/fonts\/source-sans-3-v20-normal-latin\.woff2/);
-    assert.doesNotMatch(html, /\/assets\/js\/copy-code\.js/);
+    assert.doesNotMatch(html, /\/assets\/js\//);
+    assert.doesNotMatch(html, /data-copy-code-script/);
+    assert.doesNotMatch(html, /data-mermaid-script/);
     assert.doesNotMatch(html, /mermaid@11\.14\.0/);
   }
 
@@ -102,7 +104,7 @@ test("all page and post route files are emitted", () => {
     "projects/index.html",
     "tags/index.html",
     "404.html",
-    ...Object.values(fixture.postRoutes).map((post) => `${post.url.slice(1)}index.html`),
+    ...Object.values(fixture.posts).map((post) => `${post.url.slice(1)}index.html`),
   ];
 
   for (const file of expectedFiles) {

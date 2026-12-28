@@ -4,11 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHighlighter } from "shiki";
 import { aallamShikiTheme } from "../src/lib/shiki/theme.ts";
-import { kramdownCompatibilityTransformer } from "../src/lib/shiki/transformers.ts";
+import { siteSyntaxTransformer } from "../src/lib/shiki/transformers.ts";
 
 const rootDir = process.cwd();
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 const tlaGrammar = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src", "lib", "shiki", "tla.tmLanguage.json"), "utf8"),
@@ -59,21 +59,21 @@ function expectedCodeBlockCount(markdown) {
 }
 
 test("every post code block renders through Shiki and keeps its source blocks", () => {
-  const totalBlocks = Object.values(fixture.postRoutes).reduce((sum, post) => {
-    const source = fs.readFileSync(path.join(rootDir, post.sourcePath), "utf8");
+  const totalBlocks = Object.entries(fixture.posts).reduce((sum, [id, post]) => {
+    const source = fs.readFileSync(path.join(rootDir, "src", "content", "blog", `${id}.md`), "utf8");
     const markdown = source.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
     const expected = expectedCodeBlockCount(markdown);
     const html = fs.readFileSync(path.join(rootDir, "dist", post.url.slice(1), "index.html"), "utf8");
     const actual = (html.match(/<pre class="astro-code[^"]*"/g) ?? []).length;
 
-    assert.equal(actual, expected, `code block count changed for ${post.sourcePath}`);
+    assert.equal(actual, expected, `code block count changed for ${id}`);
     return sum + actual;
   }, 0);
 
   assert.ok(totalBlocks > 0, "expected highlighted code blocks across posts");
 });
 
-test("legacy highlight code text is preserved in rendered output", () => {
+test("code fence text is preserved in rendered output", () => {
   const hello = htmlToText(
     fs.readFileSync(path.join(rootDir, "dist", "hello-world", "index.html"), "utf8"),
   );
@@ -129,7 +129,7 @@ test("TLA+ grammar highlights comments, strings, numbers, and operators", async 
   assert.match(html, /color:inherit;font-weight:bold/);
 });
 
-test("legacy language token compatibility matches the Rouge mapping", async () => {
+test("language token adjustments match the site syntax palette", async () => {
   const highlighter = await createHighlighter({
     langs: ["java", "typescript", "python", "shellscript", "c"],
     themes: [aallamShikiTheme],
@@ -139,7 +139,7 @@ test("legacy language token compatibility matches the Rouge mapping", async () =
       lang,
       theme: "aallam",
       defaultColor: false,
-      transformers: [kramdownCompatibilityTransformer],
+      transformers: [siteSyntaxTransformer],
     });
 
   const java = render(

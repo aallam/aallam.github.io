@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { SITEMAP_STATIC_PAGES, STATIC_PAGES } from "../src/lib/site-pages.ts";
 
-test("static page registry preserves legacy sitemap order and excludes 404", () => {
+test("static page registry preserves sitemap order and excludes 404", () => {
   assert.deepEqual(
     Object.values(STATIC_PAGES).map(({ url, pageKind, sitemap }) => [url, pageKind, sitemap]),
     [

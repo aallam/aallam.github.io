@@ -1,5 +1,5 @@
 ---
-import type { LegacyPost } from "../lib/posts";
+import type { Post } from "../lib/posts";
 import { postImage } from "../lib/post-image";
 import { formatIsoDate, formatXmlSchemaDate } from "../lib/dates";
 import { tagSlug } from "../lib/tags";
@@ -7,13 +7,14 @@ import { withBase } from "../lib/urls";
 import { siteConfig } from "../config";
 import { seoForPost } from "../lib/seo";
 import Author from "../components/Author.astro";
+import CopyCode from "../components/CopyCode.astro";
 import ReadTime from "../components/ReadTime.astro";
 import RelatedPosts from "../components/RelatedPosts.astro";
 import PageLayout from "./PageLayout.astro";
 
 export interface Props {
-  post: LegacyPost;
-  related: LegacyPost[];
+  post: Post;
+  related: Post[];
 }
 
 const { post, related } = Astro.props;
@@ -68,11 +69,7 @@ const seo = seoForPost(post);
 
   <slot />
 
-  {
-    post.hasCodeBlock && (
-      <script type="module" is:inline src={withBase("/assets/js/copy-code.js")}></script>
-    )
-  }
+  {post.hasCodeBlock && <CopyCode />}
 
   {siteConfig.related && related.length > 0 && <RelatedPosts posts={related} />}
 

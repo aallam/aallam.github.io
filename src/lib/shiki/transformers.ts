@@ -330,13 +330,13 @@ function transformShell(tokens: TokenLike[][]): TokenLike[][] {
 }
 
 /**
- * Apply small token-level compatibility fixes so Shiki output matches the legacy Rouge styling.
+ * Apply token-level adjustments that keep Shiki output aligned with the site's syntax palette.
  *
- * It restores Rouge-like variable and function coloring, class literals, and shell highlighting
- * without changing the source text or markup.
+ * It handles variable and function coloring, class literals, and shell highlighting without
+ * changing the source text or markup.
  */
-export const kramdownCompatibilityTransformer: ShikiTransformer = {
-  name: "kramdown-compatibility",
+export const siteSyntaxTransformer: ShikiTransformer = {
+  name: "site-syntax",
   tokens(tokens) {
     const lang = this.options.lang ?? "";
     if (lang === "java") {

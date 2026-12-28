@@ -2,14 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const rootDir = process.cwd();
 
 async function loadCopyCodeModule() {
-  const source = fs.readFileSync(path.join(rootDir, "public", "assets", "js", "copy-code.js"), "utf8");
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
-
-  return import(dataUrl);
+  return import(pathToFileURL(path.join(rootDir, "src", "scripts", "copy-code.ts")).href);
 }
 
 class FakeElement {
@@ -299,5 +297,16 @@ test("built posts load copy-code as a module", () => {
     "utf8",
   );
 
-  assert.match(html, /<script type="module" src="\/assets\/js\/copy-code\.js">/);
+  assert.match(html, /data-copy-code-script/);
+  assert.match(html, /<script type="module">[\s\S]*Copy code to clipboard/);
+  assert.match(html, /pre:not\(\.mermaid\) > code/);
+  assert.doesNotMatch(html, /\.\.\/scripts\//);
+  assert.doesNotMatch(html, /\/assets\/js\//);
+});
+
+test("posts without code blocks omit copy-code wiring", () => {
+  const html = fs.readFileSync(path.join(rootDir, "dist", "gsoc16", "index.html"), "utf8");
+
+  assert.doesNotMatch(html, /data-copy-code-script/);
+  assert.doesNotMatch(html, /\/assets\/js\//);
 });

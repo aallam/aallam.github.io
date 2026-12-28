@@ -5,7 +5,7 @@ export type PageKind = "home" | "blog" | "projects" | "tags" | "about" | "404" |
  * Return the wrapper class used by the shared page shell for a route kind.
  *
  * @param kind Stable page identity.
- * @returns The legacy wrapper class name.
+ * @returns The wrapper class name.
  */
 export function wrapperClassFor(kind: PageKind): string {
   return kind === "post" ? "post" : `page ${kind}`;

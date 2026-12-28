@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   absoluteUrl,
+  configuredBase,
   encodeShareQueryValue,
-  legacyPostSlug,
-  legacyPostUrl,
   normalizeBase,
-  postRouteParam,
+  postFeedId,
+  postUrl,
   withBase,
 } from "../src/lib/urls.ts";
 
@@ -32,11 +32,12 @@ test("withBase prefixes internal paths and keeps external references intact", ()
   assert.equal(withBase("/preview/assets/x", "/preview/"), "/preview/assets/x");
 });
 
-test("withBase reads BASE_PATH when no explicit base is provided", () => {
+test("configuredBase reads BASE_PATH when no Astro environment is present", () => {
   const previous = process.env.BASE_PATH;
   process.env.BASE_PATH = "/preview";
 
   try {
+    assert.equal(configuredBase(), "/preview/");
     assert.equal(withBase("/blog/"), "/preview/blog/");
     assert.equal(absoluteUrl("/feed.xml"), "https://aallam.com/preview/feed.xml");
   } finally {
@@ -65,39 +66,16 @@ test("encodeShareQueryValue preserves compatible URLs and escapes query delimite
   assert.equal(encodeShareQueryValue("A & B? #1"), "A%20%26%20B%3F%20%231");
 });
 
-test("legacyPostSlug and legacyPostUrl preserve colon and nested post URLs", () => {
-  assert.equal(legacyPostSlug("_posts/2019-01-29-reactivex:-rxjava.md"), "reactivex-rxjava");
-  assert.equal(legacyPostUrl("_posts/2019-01-29-reactivex:-rxjava.md"), "/reactivex-rxjava/");
+test("postUrl and postFeedId derive clean public post URLs", () => {
+  assert.equal(postUrl("hello-world"), "/hello-world/");
+  assert.equal(postUrl("reactivex-rxjava"), "/reactivex-rxjava/");
+  assert.throws(() => postUrl(""), /Unsupported post ID/);
   assert.equal(
-    legacyPostSlug("_posts/rxjava/2019-01-30-rxjava:-collection-operators.md"),
-    "rxjava-collection-operators",
+    postFeedId({ url: "/reactivex-rxjava/" }, "/"),
+    "https://aallam.com/reactivex-rxjava",
   );
   assert.equal(
-    legacyPostUrl("_posts/rxjava/2019-01-30-rxjava:-collection-operators.md"),
-    "/rxjava-collection-operators/",
+    postFeedId({ url: "/hello-world/" }, "/preview/"),
+    "https://aallam.com/preview/hello-world",
   );
-  assert.equal(
-    legacyPostUrl("_posts/2019-08-08-java-virtual-machine-architecture.md"),
-    "/java-virtual-machine-architecture/",
-  );
-});
-
-test("legacyPostUrl honors normalized front matter permalinks", () => {
-  const sourcePath = "_posts/2026-08-02-configuration-is-a-distributed-system.md";
-
-  assert.equal(
-    legacyPostUrl(sourcePath, "/configuration-is-a-distributed-system/"),
-    "/configuration-is-a-distributed-system/",
-  );
-  assert.equal(legacyPostUrl(sourcePath, "/custom-path/"), "/custom-path/");
-  assert.equal(legacyPostUrl(sourcePath, "custom-path"), "/custom-path/");
-  assert.equal(legacyPostUrl(sourcePath, ""), "/configuration-is-a-distributed-system/");
-  assert.equal(legacyPostUrl(sourcePath), "/configuration-is-a-distributed-system/");
-  assert.throws(() => legacyPostUrl(sourcePath, "https://example.com/custom/"), /permalink/i);
-  assert.throws(() => legacyPostUrl(sourcePath, "//example.com/custom/"), /permalink/i);
-});
-
-test("postRouteParam maps the effective post URL to the Astro catch-all parameter", () => {
-  assert.equal(postRouteParam(legacyPostUrl("_posts/2026-08-02-example.md", "/custom-post/")), "custom-post");
-  assert.equal(postRouteParam("/nested/custom-post/"), "nested/custom-post");
 });

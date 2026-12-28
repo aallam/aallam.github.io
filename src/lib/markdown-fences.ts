@@ -1,4 +1,4 @@
-/** Fence character and opening run length, matching the legacy Markdown fence rules. */
+/** Fence character and opening run length. */
 export type Fence = [character: string, length: number];
 
 const OPENING_PATTERN = /^ {0,3}(`{3,}|~{3,})(.*)$/;
@@ -42,46 +42,36 @@ export function isFenceClosing(line: string, fence: Fence): boolean {
   return pattern.test(normalizedLine);
 }
 
-/** Options for stripping fenced code blocks from Markdown or rendered text. */
-export interface StripFencedBlocksOptions {
-  /** Return true to keep the body lines of the fence whose opening line matches. */
-  keepContent?: (openingLine: string) => boolean;
-}
-
 type FencedLineState = "plain" | "opening" | "inside" | "closing";
 
 interface FencedLine {
   line: string;
   state: FencedLineState;
-  openingLine: string;
 }
 
 function* fencedLines(text: string): Generator<FencedLine> {
   let fence: Fence | null = null;
-  let openingLine = "";
 
   for (const line of text.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
     if (fence) {
       if (isFenceClosing(line, fence)) {
-        yield { line, state: "closing", openingLine };
+        yield { line, state: "closing" };
         fence = null;
-        openingLine = "";
         continue;
       }
 
-      yield { line, state: "inside", openingLine };
+      yield { line, state: "inside" };
       continue;
     }
 
     const opening = fenceOpening(line);
     if (opening) {
       fence = opening;
-      openingLine = line;
-      yield { line, state: "opening", openingLine };
+      yield { line, state: "opening" };
       continue;
     }
 
-    yield { line, state: "plain", openingLine: "" };
+    yield { line, state: "plain" };
   }
 }
 
@@ -105,22 +95,10 @@ export function hasFencedCodeBlock(text: string): boolean {
  * Replace fenced code blocks, including their fence lines, with blank lines.
  *
  * @param text Markdown or rendered text.
- * @param options Optional policy for preserving selected fence bodies.
- * @returns Text with excluded fence content removed while preserving line count.
+ * @returns Text with fenced code removed while preserving line count.
  */
-export function stripFencedBlocks(
-  text: string,
-  options: StripFencedBlocksOptions = {},
-): string {
-  return Array.from(fencedLines(text), ({ line, state, openingLine }) => {
-    if (state === "plain") {
-      return line;
-    }
-
-    if (state === "inside" && options.keepContent?.(openingLine)) {
-      return line;
-    }
-
-    return "\n";
-  }).join("");
+export function stripFencedBlocks(text: string): string {
+  return Array.from(fencedLines(text), ({ line, state }) =>
+    state === "plain" ? line : "\n",
+  ).join("");
 }

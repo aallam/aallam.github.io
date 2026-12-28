@@ -66,7 +66,7 @@ function transformBlockquote(node: Blockquote): void {
 }
 
 /**
- * Convert blockquote Markdown alerts (`> [!NOTE]`) to the legacy alert markup.
+ * Convert blockquote Markdown alerts (`> [!NOTE]`) to the site alert markup.
  *
  * Alerts inside fenced code blocks stay literal because the Markdown parser already keeps them in
  * code nodes instead of blockquotes.

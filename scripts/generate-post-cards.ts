@@ -3,8 +3,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { siteConfig } from "../src/config.ts";
-import { parseLegacyPostDate } from "../src/lib/dates.ts";
 import { parsePostSource } from "../src/lib/post-source.ts";
+import { postSchema, type PostFrontMatter } from "../src/lib/post-schema.ts";
 import {
   CARD_HEIGHT,
   CARD_WIDTH,
@@ -63,35 +63,26 @@ function walkMarkdownFiles(dirPath: string): string[] {
     .sort((left, right) => left.localeCompare(right));
 }
 
-function frontMatterString(
-  data: Record<string, unknown>,
-  key: "title" | "description",
-  sourcePath: string,
-): string {
-  const value = data[key];
-  if (value === undefined || value === null) {
-    return "";
-  }
-  if (typeof value === "string") {
-    return value;
-  }
-
-  throw new Error(`Post ${sourcePath} has a non-string ${key} front matter value`);
-}
-
 /**
  * Load posts that do not define an explicit front matter image.
  *
- * @param rootDir Repository root containing `_posts/`.
+ * @param rootDir Repository root containing `src/content/blog/`.
  * @returns Ordered card source records for generated social cards.
  */
 export function loadPostCardSources(rootDir: string): PostCardSource[] {
-  const postsDir = path.join(rootDir, "_posts");
+  const postsDir = path.join(rootDir, "src", "content", "blog");
 
   return walkMarkdownFiles(postsDir).flatMap((sourcePath) => {
     const source = fs.readFileSync(sourcePath, "utf8");
     const { data, body } = parsePostSource(source);
-    if (Object.hasOwn(data, "image")) {
+    let parsed: PostFrontMatter;
+    try {
+      parsed = postSchema.parse(data);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(`Invalid post front matter in ${sourcePath}: ${detail}`);
+    }
+    if (parsed.image) {
       return [];
     }
 
@@ -101,10 +92,12 @@ export function loadPostCardSources(rootDir: string): PostCardSource[] {
       {
         sourcePath,
         filename,
-        title: frontMatterString(data, "title", sourcePath),
-        description: frontMatterString(data, "description", sourcePath),
-        date: parseLegacyPostDate(sourcePath, data.date),
-        readTimeMinutes: siteConfig.readTime ? readingTimeMinutes(body) : null,
+        title: parsed.title,
+        description: parsed.description,
+        date: parsed.date,
+        readTimeMinutes: siteConfig.readTime
+          ? (parsed.readingTime ?? readingTimeMinutes(body))
+          : null,
       },
     ];
   });

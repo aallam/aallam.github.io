@@ -2,11 +2,11 @@ import type { APIRoute } from "astro";
 import { sitemapPages, visiblePosts } from "../lib/content-visibility";
 import { getAllPosts } from "../lib/posts";
 import { SITEMAP_STATIC_PAGES } from "../lib/site-pages";
-import { absoluteUrl, normalizeBase } from "../lib/urls";
+import { absoluteUrl, configuredBase } from "../lib/urls";
 import { xmlEscape } from "../lib/xml";
 
 export const GET: APIRoute = async () => {
-  const base = normalizeBase(process.env.BASE_PATH || "/");
+  const base = configuredBase();
   const posts = visiblePosts(await getAllPosts());
   const pages = sitemapPages(SITEMAP_STATIC_PAGES);
   const urls = [

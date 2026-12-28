@@ -10,12 +10,12 @@ import {
   extractXmlRouteContract,
   posixPath,
   routeForHtmlFile,
-} from "../scripts/lib/parity-extract.mjs";
+} from "./helpers/contract-extract.mjs";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
 );
 
 function walkFiles(dirPath) {
@@ -48,13 +48,13 @@ function collectDistRoutes() {
   return routes;
 }
 
-test("every Jekyll route exists in dist with the exact same metadata contract", () => {
+test("every route exists in dist with the exact same metadata contract", () => {
   const routes = collectDistRoutes();
 
   assert.deepEqual(
     Object.keys(routes).sort(),
     Object.keys(fixture.routes).sort(),
-    "public route set drifted from the Jekyll baseline",
+    "public route set drifted from the site contract",
   );
 
   for (const [route, expected] of Object.entries(fixture.routes)) {
@@ -62,10 +62,10 @@ test("every Jekyll route exists in dist with the exact same metadata contract", 
   }
 });
 
-test("all post, page, feed, and sitemap files exist at their legacy paths", () => {
+test("all post, page, feed, and sitemap files exist at their public paths", () => {
   const expectedFiles = [
     ...Object.values(fixture.routes).map((route) => route.file),
-    ...Object.values(fixture.postRoutes).map((post) => `${post.url.slice(1)}index.html`),
+    ...Object.values(fixture.posts).map((post) => `${post.url.slice(1)}index.html`),
   ];
 
   for (const file of new Set(expectedFiles)) {
@@ -73,8 +73,8 @@ test("all post, page, feed, and sitemap files exist at their legacy paths", () =
   }
 });
 
-test("static asset inventory matches the Jekyll baseline plus CNAME", () => {
-  const actualStaticFiles = walkFiles(distDir)
+test("public static asset inventory matches the contract plus CNAME", () => {
+  const allDistFiles = walkFiles(distDir)
     .map((filePath) => posixPath(path.relative(distDir, filePath)))
     .filter(
       (relativeFile) =>
@@ -84,6 +84,7 @@ test("static asset inventory matches the Jekyll baseline plus CNAME", () => {
         !relativeFile.startsWith("test/"),
     )
     .sort();
+  const actualStaticFiles = allDistFiles.filter((relativeFile) => !relativeFile.startsWith("_astro/"));
   const expectedStaticFiles = [...fixture.staticFiles, "CNAME"].sort();
 
   assert.deepEqual(actualStaticFiles, expectedStaticFiles);
@@ -91,9 +92,30 @@ test("static asset inventory matches the Jekyll baseline plus CNAME", () => {
   const expectedAssetFiles = fixture.staticFiles.filter((file) => file.startsWith("assets/"));
   const actualAssetFiles = actualStaticFiles.filter((file) => file.startsWith("assets/"));
   assert.deepEqual(actualAssetFiles, expectedAssetFiles);
+
+  for (const bundledFile of allDistFiles.filter((file) => file.startsWith("_astro/"))) {
+    assert.ok(fs.statSync(path.join(distDir, bundledFile)).size > 0, `empty bundle ${bundledFile}`);
+  }
 });
 
-test("static robots.txt is served without Jekyll front matter or Liquid", () => {
+test("built pages reference existing bundled scripts and no removed public script paths", () => {
+  const builtPages = walkFiles(distDir)
+    .map((filePath) => ({ filePath, relativeFile: posixPath(path.relative(distDir, filePath)) }))
+    .filter(({ relativeFile }) => relativeFile.endsWith(".html"));
+
+  assert.ok(builtPages.length > 0, "expected built HTML pages");
+
+  for (const { filePath, relativeFile } of builtPages) {
+    const html = fs.readFileSync(filePath, "utf8");
+
+    assert.doesNotMatch(html, /\/assets\/js\//, `${relativeFile} references a removed public script path`);
+    if (routeForHtmlFile(relativeFile)) {
+      assert.match(html, /<script type="module">[\s\S]*themechange/, `${relativeFile} is missing theme wiring`);
+    }
+  }
+});
+
+test("static robots.txt is served without front matter or template syntax", () => {
   const robots = fs.readFileSync(path.join(distDir, "robots.txt"), "utf8");
 
   assert.doesNotMatch(robots, /^---|\{\{|\{%/);
@@ -101,7 +123,7 @@ test("static robots.txt is served without Jekyll front matter or Liquid", () => 
   assert.match(robots, /^Sitemap: https:\/\/aallam\.com\/sitemap\.xml$/m);
 });
 
-test("feeds and sitemap entries match the Jekyll fixture", () => {
+test("feeds and sitemap entries match the site contract", () => {
   const feed = fs.readFileSync(path.join(distDir, "feed.xml"), "utf8");
   const gsocFeed = fs.readFileSync(path.join(distDir, "feed-gsoc.xml"), "utf8");
   const sitemap = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");

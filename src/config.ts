@@ -14,7 +14,7 @@ export interface SiteConfig {
   description: string;
   url: string;
   picture: string;
-  doodle: string;
+  showDoodle: boolean;
   externalImage: boolean;
   analyticsGoogle: string | false;
   social: SiteSocialConfig;
@@ -38,7 +38,7 @@ export const siteConfig: SiteConfig = {
   description: "Mouaad Aallam's personal website/blog",
   url: "https://aallam.com",
   picture: "assets/images/profile.webp",
-  doodle: "./assets/images/doodle/coffee.png",
+  showDoodle: true,
   externalImage: false,
   analyticsGoogle: "G-EEV09HJQNE",
   social: {

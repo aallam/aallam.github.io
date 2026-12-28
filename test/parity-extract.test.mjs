@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractRssEntries } from "../scripts/lib/parity-extract.mjs";
+import { extractRssEntries } from "./helpers/contract-extract.mjs";
 
 test("RSS extraction strips HTML after decoding XML entities", () => {
   const rss = `<?xml version="1.0"?>

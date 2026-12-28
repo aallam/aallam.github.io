@@ -1,10 +1,10 @@
 import { siteConfig } from "../config";
 import { formatXmlSchemaDate } from "./dates";
 import { postImage } from "./post-image";
-import type { LegacyPost } from "./posts";
-import { absoluteUrl, normalizeBase } from "./urls";
+import type { Post } from "./posts";
+import { absoluteUrl, configuredBase } from "./urls";
 
-/** Page-level inputs used to build the legacy SEO metadata contract. */
+/** Page-level inputs used to build the site SEO metadata contract. */
 export interface SeoPageInput {
   title: string;
   description: string;
@@ -30,11 +30,11 @@ export interface SeoResult {
 }
 
 function defaultBase(): string {
-  return normalizeBase(process.env.BASE_PATH || "/");
+  return configuredBase();
 }
 
 /**
- * Apply the smart apostrophe substitution used by the legacy SEO and feed templates.
+ * Apply the smart apostrophe substitution used by the SEO and feed templates.
  *
  * @param value Plain text.
  * @returns Text with internal straight apostrophes converted to typographic apostrophes.
@@ -166,20 +166,20 @@ function buildSeo(input: SeoPageInput, base: string): SeoResult {
  *
  * @param page Page title, description, canonical path, and optional image/date metadata.
  * @param base Deployment base path, defaulting to `BASE_PATH` or `/`.
- * @returns SEO values matching the legacy jekyll-seo-tag contract.
+ * @returns SEO values matching the site metadata contract.
  */
 export function seoForPage(page: SeoPageInput, base = defaultBase()): SeoResult {
   return buildSeo(page, base);
 }
 
 /**
- * Build SEO metadata for a legacy or migrated blog post.
+ * Build SEO metadata for a blog post.
  *
  * @param post Post metadata from the content collection.
  * @param base Deployment base path, defaulting to `BASE_PATH` or `/`.
  * @returns SEO values including the effective social image and BlogPosting JSON-LD.
  */
-export function seoForPost(post: LegacyPost, base = defaultBase()): SeoResult {
+export function seoForPost(post: Post, base = defaultBase()): SeoResult {
   return buildSeo(
     {
       title: post.title,

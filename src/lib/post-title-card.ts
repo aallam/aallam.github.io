@@ -189,8 +189,8 @@ function readTimeBlock(minutes: number | null): string {
 /**
  * Render the complete social card SVG for one post.
  *
- * The layout, typography, colors, wrapping rules, and read-time footer match the legacy Jekyll
- * title-card generator.
+ * The layout, typography, colors, wrapping rules, and read-time footer match the established
+ * title-card design.
  *
  * @param input Post card metadata.
  * @returns The complete SVG document with a trailing newline.
