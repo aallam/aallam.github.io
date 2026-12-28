@@ -47,13 +47,17 @@ export function initCopyCode({
     block.append(pre, button, status);
 
     let reset: unknown;
-    button.addEventListener("pointerleave", () => button.removeAttribute("data-dismissed"));
-    button.addEventListener("blur", () => button.removeAttribute("data-dismissed"));
+    button.addEventListener("pointerleave", () => {
+      delete button.dataset.dismissed;
+    });
+    button.addEventListener("blur", () => {
+      delete button.dataset.dismissed;
+    });
     button.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") button.setAttribute("data-dismissed", "");
+      if (event.key === "Escape") button.dataset.dismissed = "";
     });
     button.addEventListener("click", async () => {
-      button.setAttribute("data-dismissed", "");
+      button.dataset.dismissed = "";
       try {
         // Drop the fence's final newline so pasted shell commands wait for Enter.
         await navigator.clipboard.writeText((code.textContent ?? "").replace(/\n$/, ""));

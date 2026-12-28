@@ -20,6 +20,22 @@ function hasSchemeOrProtocolRelative(value: string): boolean {
   return /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value);
 }
 
+function stripLeadingSlashes(value: string): string {
+  let start = 0;
+  while (value[start] === "/") {
+    start += 1;
+  }
+  return value.slice(start);
+}
+
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 /**
  * Normalize a deployment base path to either `/` or `/<prefix>/`.
  *
@@ -33,7 +49,7 @@ export function normalizeBase(value: string): string {
     return "/";
   }
 
-  const withoutLeading = trimmed.replace(/^\/+/, "").replace(/\/+$/, "");
+  const withoutLeading = stripTrailingSlashes(stripLeadingSlashes(trimmed));
   return withoutLeading ? `/${withoutLeading}/` : "/";
 }
 
@@ -92,7 +108,7 @@ export function absoluteUrl(path: string, base = configuredBase()): string {
     return path;
   }
 
-  const origin = siteConfig.url.replace(/\/+$/, "");
+  const origin = stripTrailingSlashes(siteConfig.url);
   return `${origin}${withBase(path, base)}`;
 }
 
@@ -103,7 +119,7 @@ export function absoluteUrl(path: string, base = configuredBase()): string {
  * @returns URI-encoded query value with query delimiters escaped.
  */
 export function encodeShareQueryValue(value: string): string {
-  return encodeURI(value).replace(/[&?#]/g, (character) => encodeURIComponent(character));
+  return encodeURI(value).replaceAll(/[&?#]/g, (character) => encodeURIComponent(character));
 }
 
 /**
@@ -113,7 +129,7 @@ export function encodeShareQueryValue(value: string): string {
  * @returns A root-relative post URL with a trailing slash.
  */
 export function postUrl(id: string): string {
-  const slug = id.replace(/^\/+|\/+$/g, "");
+  const slug = stripTrailingSlashes(stripLeadingSlashes(id));
   if (!slug) {
     throw new Error(`Unsupported post ID: ${id}`);
   }
@@ -128,5 +144,5 @@ export function postUrl(id: string): string {
  * @returns An absolute document URL without a trailing slash.
  */
 export function postFeedId(post: { url: string }, base = configuredBase()): string {
-  return absoluteUrl(post.url.replace(/\/+$/, ""), base);
+  return absoluteUrl(stripTrailingSlashes(post.url), base);
 }

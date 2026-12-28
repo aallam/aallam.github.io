@@ -12,6 +12,10 @@ export interface ThemeToggleOptions {
   notify?: (theme: Theme) => void;
 }
 
+function normalizeTheme(value: string | null | undefined): Theme | null {
+  return value === "light" || value === "dark" ? value : null;
+}
+
 /**
  * Connect the theme toggle to the root theme attribute, color-scheme meta, storage, and system preference.
  *
@@ -32,10 +36,6 @@ export function initThemeToggle({
 }: ThemeToggleOptions): void {
   const systemDarkQuery = matchMedia("(prefers-color-scheme: dark)");
   let storedTheme = readStoredTheme();
-
-  function normalizeTheme(value: string | null | undefined): Theme | null {
-    return value === "light" || value === "dark" ? value : null;
-  }
 
   function readStoredTheme(): Theme | null {
     try {

@@ -17,22 +17,22 @@ export const GET: APIRoute = async () => {
     .filter((post) => post.tags.includes("GSOC"))
     .slice(0, 10);
   const now = formatRfc822Date(new Date());
-  const items = [];
+  const items = await Promise.all(
+    posts.map(async (post) => {
+      const link = absoluteUrl(post.url, base);
+      const rendered = await renderMarkdownHtml(post.body, base);
+      const categories = [...post.tags, ...post.category];
+      const categoryXml = categories.map(renderCategoryElement).join("\n");
 
-  for (const post of posts) {
-    const link = absoluteUrl(post.url, base);
-    const rendered = await renderMarkdownHtml(post.body, base);
-    const categories = [...post.tags, ...post.category];
-    const categoryXml = categories.map(renderCategoryElement).join("\n");
-
-    items.push(`      <item>
+      return `      <item>
         <title>${xmlEscape(post.title)}</title>
         <description>${xmlEscape(rendered)}</description>
         <pubDate>${formatRfc822Date(post.date)}</pubDate>
         <link>${xmlEscape(link)}</link>
         <guid isPermaLink="true">${xmlEscape(link)}</guid>
-${categoryXml}${categories.length > 0 ? "\n" : ""}      </item>`);
-  }
+${categoryXml}${categories.length > 0 ? "\n" : ""}      </item>`;
+    }),
+  );
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

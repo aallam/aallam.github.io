@@ -37,18 +37,18 @@ function titleMarkup(type: AlertType): string {
 
 function transformBlockquote(node: Blockquote): void {
   const firstBlock = node.children[0];
-  if (!firstBlock || firstBlock.type !== "paragraph") {
+  if (firstBlock?.type !== "paragraph") {
     return;
   }
 
   const paragraph = firstBlock as Paragraph;
   const firstChild = paragraph.children[0];
-  if (!firstChild || firstChild.type !== "text") {
+  if (firstChild?.type !== "text") {
     return;
   }
 
   const textNode = firstChild as Text;
-  const match = textNode.value.match(ALERT_MARKER_PATTERN);
+  const match = ALERT_MARKER_PATTERN.exec(textNode.value);
   if (!match) {
     return;
   }

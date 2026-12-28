@@ -13,22 +13,21 @@ export const GET: APIRoute = async () => {
   const base = configuredBase();
   const posts = visiblePosts(await getAllPosts()).slice(0, 10);
   const now = formatXmlSchemaDate(new Date());
-  const entries = [];
+  const entries = await Promise.all(
+    posts.map(async (post) => {
+      const postTitle = xmlEscape(
+        normalizeWhitespaceText(stripHtmlTags(smartifyText(post.title))),
+      );
+      const link = absoluteUrl(post.url, base);
+      const content = (await renderMarkdownHtml(post.body, base)).trim();
+      const image = xmlEscape(absoluteUrl(postImage(post), base));
+      const categories = [
+        ...(post.category.length > 0 ? [JSON.stringify(post.category)] : []),
+        ...post.tags,
+      ];
+      const summary = normalizeWhitespaceText(stripHtmlTags(post.description));
 
-  for (const post of posts) {
-    const postTitle = xmlEscape(
-      normalizeWhitespaceText(stripHtmlTags(smartifyText(post.title))),
-    );
-    const link = absoluteUrl(post.url, base);
-    const content = (await renderMarkdownHtml(post.body, base)).trim();
-    const image = xmlEscape(absoluteUrl(postImage(post), base));
-    const categories = [
-      ...(post.category.length > 0 ? [JSON.stringify(post.category)] : []),
-      ...post.tags,
-    ];
-    const summary = normalizeWhitespaceText(stripHtmlTags(post.description));
-
-    entries.push(`    <entry>
+      return `    <entry>
       <title type="html">${postTitle}</title>
       <link href="${xmlEscape(link)}" rel="alternate" type="text/html" title="${postTitle}" />
       <published>${formatXmlSchemaDate(post.date)}</published>
@@ -44,8 +43,9 @@ ${categories.map((category) => `      <category term="${xmlEscape(category)}" />
           : ""
       }      <media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="${image}" />
       <media:content medium="image" url="${image}" xmlns:media="http://search.yahoo.com/mrss/" />
-    </entry>`);
-  }
+    </entry>`;
+    }),
+  );
 
   const xml = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">

@@ -103,7 +103,7 @@ export async function initMermaidDiagrams({
     tokenScope.remove();
   }
 
-  for (const theme of DIAGRAM_THEMES) {
+  const renderTheme = async (theme: MermaidTheme): Promise<void> => {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "loose",
@@ -111,16 +111,25 @@ export async function initMermaidDiagrams({
       themeVariables: variablesByTheme[theme],
     });
 
-    for (const [index, diagram] of diagrams.entries()) {
-      try {
-        const { svg } = await mermaid.render(`mermaid-${theme}-${index}`, diagram.source ?? "");
-        diagram.variants[theme].innerHTML = svg;
-        diagram.rendered.add(theme);
-      } catch (error) {
-        logger.error(`Unable to render ${theme} Mermaid diagram`, error);
-      }
-    }
-  }
+    await diagrams.reduce(
+      (previous, diagram, index) =>
+        previous.then(async () => {
+          try {
+            const { svg } = await mermaid.render(`mermaid-${theme}-${index}`, diagram.source ?? "");
+            diagram.variants[theme].innerHTML = svg;
+            diagram.rendered.add(theme);
+          } catch (error) {
+            logger.error(`Unable to render ${theme} Mermaid diagram`, error);
+          }
+        }),
+      Promise.resolve(),
+    );
+  };
+
+  await DIAGRAM_THEMES.reduce(
+    (previous, theme) => previous.then(() => renderTheme(theme)),
+    Promise.resolve(),
+  );
 
   for (const diagram of diagrams) {
     if (DIAGRAM_THEMES.every((theme) => diagram.rendered.has(theme))) {

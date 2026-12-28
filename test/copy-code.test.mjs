@@ -14,6 +14,21 @@ class FakeElement {
   constructor(tagName) {
     this.tagName = tagName;
     this.attributes = new Map();
+    this.dataset = new Proxy(
+      {},
+      {
+        set: (_, property, value) => {
+          const name = String(property).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+          this.attributes.set(`data-${name}`, String(value));
+          return true;
+        },
+        deleteProperty: (_, property) => {
+          const name = String(property).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+          this.attributes.delete(`data-${name}`);
+          return true;
+        },
+      },
+    );
     this.listeners = new Map();
     this.children = [];
     this.parentElement = null;

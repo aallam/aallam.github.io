@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 
 /** Convert platform separators to POSIX for deterministic fixture keys. */
@@ -25,12 +26,12 @@ export function decodeEntities(value) {
   return value
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, decimal) => String.fromCodePoint(Number(decimal)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, "\u00a0")
-    .replace(/&amp;/g, "&");
+    .replaceAll("&quot;", '"')
+    .replaceAll("&apos;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&nbsp;", "\u00a0")
+    .replaceAll("&amp;", "&");
 }
 
 /** Collapse all whitespace runs to single spaces and trim. */
@@ -40,7 +41,23 @@ export function normalizeWhitespace(value) {
 
 /** Remove HTML tags without decoding entities. */
 export function stripTags(value) {
-  return value.replace(/<[^>]*>/g, "");
+  let result = "";
+  let index = 0;
+  while (index < value.length) {
+    const start = value.indexOf("<", index);
+    if (start === -1) {
+      result += value.slice(index);
+      break;
+    }
+    result += value.slice(index, start);
+    const end = value.indexOf(">", start + 1);
+    if (end === -1) {
+      result += value.slice(start);
+      break;
+    }
+    index = end + 1;
+  }
+  return result;
 }
 
 /** Return decoded, whitespace-normalized text content from an HTML fragment. */
@@ -91,16 +108,19 @@ export function extractHtmlContract(html, relativeFile) {
     const match = html.match(pattern);
     return match ? decodeEntities(match[1]) : null;
   };
-  const jsonLdMatch = html.match(
-    /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/i,
-  );
   let jsonLd = null;
-
-  if (jsonLdMatch) {
-    try {
-      jsonLd = JSON.parse(jsonLdMatch[1]);
-    } catch {
-      jsonLd = jsonLdMatch[1];
+  const lowerHtml = html.toLowerCase();
+  const jsonLdStart = lowerHtml.indexOf('<script type="application/ld+json">');
+  if (jsonLdStart !== -1) {
+    const contentStart = jsonLdStart + '<script type="application/ld+json">'.length;
+    const contentEnd = lowerHtml.indexOf("</script>", contentStart);
+    if (contentEnd !== -1) {
+      const jsonLdText = html.slice(contentStart, contentEnd).trim();
+      try {
+        jsonLd = JSON.parse(jsonLdText);
+      } catch {
+        jsonLd = jsonLdText;
+      }
     }
   }
 

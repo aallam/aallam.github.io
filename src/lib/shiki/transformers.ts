@@ -77,7 +77,7 @@ function splitIdentifiers(token: TokenLike, pattern: RegExp, color: string): Tok
 
 function splitJavaToken(token: TokenLike): TokenLike[] | null {
   if (token.color === "var(--code-number)") {
-    const match = token.content.match(JAVA_LONG_HEX);
+    const match = JAVA_LONG_HEX.exec(token.content);
     if (match) {
       return [
         { ...token, content: match[1], offset: token.offset },
@@ -257,8 +257,10 @@ function splitShellCaseDefault(token: TokenLike): TokenLike[] | null {
     parts.push(makeToken(token, leading, offset, "inherit", 0));
     offset += leading.length;
   }
-  parts.push(makeToken(token, "*", offset, "inherit", FONT_STYLE_BOLD));
-  parts.push(makeToken(token, ")", offset + 1, "inherit", 0));
+  parts.push(
+    makeToken(token, "*", offset, "inherit", FONT_STYLE_BOLD),
+    makeToken(token, ")", offset + 1, "inherit", 0),
+  );
   return parts;
 }
 

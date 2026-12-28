@@ -1,10 +1,14 @@
 /** Fence character and opening run length. */
 export type Fence = [character: string, length: number];
 
-const OPENING_PATTERN = /^ {0,3}(`{3,}|~{3,})(.*)$/;
-
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function stripLineEnding(line: string): string {
+  if (line.endsWith("\r\n")) {
+    return line.slice(0, -2);
+  }
+  if (line.endsWith("\n")) {
+    return line.slice(0, -1);
+  }
+  return line;
 }
 
 /**
@@ -14,18 +18,32 @@ function escapeRegExp(value: string): string {
  * @returns The fence tuple, or null when the line does not open a fenced block.
  */
 export function fenceOpening(line: string): Fence | null {
-  const normalized = line.replace(/\r?\n$/, "");
-  const match = normalized.match(OPENING_PATTERN);
-  if (!match) {
+  const normalized = stripLineEnding(line);
+  let markerStart = 0;
+  while (markerStart < 3 && normalized[markerStart] === " ") {
+    markerStart += 1;
+  }
+
+  const character = normalized[markerStart];
+  if (character !== "`" && character !== "~") {
     return null;
   }
 
-  const marker = match[1];
-  if (marker[0] === "`" && match[2].includes("`")) {
+  let markerEnd = markerStart;
+  while (normalized[markerEnd] === character) {
+    markerEnd += 1;
+  }
+
+  const length = markerEnd - markerStart;
+  if (length < 3) {
     return null;
   }
 
-  return [marker[0], marker.length];
+  if (character === "`" && normalized.slice(markerEnd).includes("`")) {
+    return null;
+  }
+
+  return [character, length];
 }
 
 /**
@@ -37,9 +55,27 @@ export function fenceOpening(line: string): Fence | null {
  */
 export function isFenceClosing(line: string, fence: Fence): boolean {
   const [character, length] = fence;
-  const normalizedLine = line.replace(/\r?\n$/, "");
-  const pattern = new RegExp(`^ {0,3}${escapeRegExp(character)}{${length},}[ \\t]*$`);
-  return pattern.test(normalizedLine);
+  const normalized = stripLineEnding(line);
+  let markerStart = 0;
+  while (markerStart < 3 && normalized[markerStart] === " ") {
+    markerStart += 1;
+  }
+
+  let markerEnd = markerStart;
+  while (normalized[markerEnd] === character) {
+    markerEnd += 1;
+  }
+
+  if (markerEnd - markerStart < length) {
+    return false;
+  }
+
+  for (let index = markerEnd; index < normalized.length; index += 1) {
+    if (normalized[index] !== " " && normalized[index] !== "\t") {
+      return false;
+    }
+  }
+  return true;
 }
 
 type FencedLineState = "plain" | "opening" | "inside" | "closing";
@@ -49,10 +85,23 @@ interface FencedLine {
   state: FencedLineState;
 }
 
+function* textLines(text: string): Generator<string> {
+  let start = 0;
+  while (start < text.length) {
+    const newlineIndex = text.indexOf("\n", start);
+    if (newlineIndex === -1) {
+      yield text.slice(start);
+      return;
+    }
+    yield text.slice(start, newlineIndex + 1);
+    start = newlineIndex + 1;
+  }
+}
+
 function* fencedLines(text: string): Generator<FencedLine> {
   let fence: Fence | null = null;
 
-  for (const line of text.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
+  for (const line of textLines(text)) {
     if (fence) {
       if (isFenceClosing(line, fence)) {
         yield { line, state: "closing" };

@@ -15,10 +15,16 @@ export interface TagIndexEntry {
  * @returns Lowercase URL fragment slug.
  */
 export function tagSlug(tag: string): string {
-  return tag
-    .toLowerCase()
-    .replace(/[^\p{M}\p{L}\p{Nd}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
+  const slug = tag.toLowerCase().replace(/[^\p{M}\p{L}\p{Nd}]+/gu, "-");
+  let start = 0;
+  let end = slug.length;
+  while (start < end && slug[start] === "-") {
+    start += 1;
+  }
+  while (end > start && slug[end - 1] === "-") {
+    end -= 1;
+  }
+  return slug.slice(start, end);
 }
 
 /**

@@ -59,11 +59,11 @@ export interface PostTitleCardInput {
 
 function escapeHtml(text: string): string {
   return text
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
 
 function ellipsize(text: string, maxChars: number): string {
@@ -73,7 +73,7 @@ function ellipsize(text: string, maxChars: number): string {
   if (maxChars <= 1) {
     return text.slice(0, maxChars);
   }
-  return `${text.slice(0, maxChars - 1).replace(/\s+$/, "")}…`;
+  return `${text.slice(0, maxChars - 1).trimEnd()}…`;
 }
 
 function wrapWordLines(words: string[], maxChars: number, truncate: boolean): string[] {
