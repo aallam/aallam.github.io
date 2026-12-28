@@ -11,7 +11,7 @@ jemoji:
 ---
 
 <figure class="text-center android-desugaring">
-{% include diagrams/android-desugaring.svg %}
+<!-- diagram:android-desugaring -->
 <figcaption class="caption">Java 8 language feature support using desugar bytecode transformations.</figcaption>
 </figure>
 

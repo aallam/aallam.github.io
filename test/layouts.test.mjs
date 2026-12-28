@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { extractHtmlContract } from "../scripts/lib/parity-extract.mjs";
+
+const rootDir = process.cwd();
+const distDir = path.join(rootDir, "dist");
+const fixture = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "test", "fixtures", "jekyll-parity.json"), "utf8"),
+);
+
+const nonPostRoutes = ["/", "/about/", "/blog/", "/projects/", "/tags/", "/404.html"];
+const contractFields = [
+  "title",
+  "description",
+  "canonical",
+  "ogImage",
+  "ogTitle",
+  "ogDescription",
+  "ogUrl",
+  "ogSiteName",
+  "ogType",
+  "twitterCard",
+  "twitterImage",
+  "twitterTitle",
+  "publishedTime",
+  "jsonLd",
+  "noindex",
+  "bodyClasses",
+  "headings",
+  "hasThemeToggle",
+  "hasMermaid",
+  "hasCopyCode",
+  "relatedCount",
+  "readingTime",
+];
+
+function readBuiltRoute(route) {
+  return fs.readFileSync(path.join(distDir, fixture.routes[route].file), "utf8");
+}
+
+test("non-post routes match the Jekyll route contract", () => {
+  for (const route of nonPostRoutes) {
+    const expected = fixture.routes[route];
+    const filePath = path.join(distDir, expected.file);
+
+    assert.ok(fs.existsSync(filePath), `expected ${expected.file} to exist`);
+    const actual = extractHtmlContract(fs.readFileSync(filePath, "utf8"), expected.file);
+
+    for (const field of contractFields) {
+      assert.deepEqual(actual[field], expected[field], `${route} ${field} changed`);
+    }
+  }
+});
+
+test("navigation, theme toggle, favicon, and asset paths preserve shell markup", () => {
+  const home = readBuiltRoute("/");
+  const blog = readBuiltRoute("/blog/");
+  const about = readBuiltRoute("/about/");
+  const tags = readBuiltRoute("/tags/");
+
+  assert.match(home, /<a class="link" href="\/" aria-current="page">Home<\/a>/);
+  assert.match(blog, /<a class="link" href="\/blog" aria-current="page">Blog<\/a>/);
+  assert.match(about, /<a class="link" href="\/about" aria-current="page">About<\/a>/);
+  assert.doesNotMatch(tags, /aria-current="page"/);
+  assert.doesNotMatch(home, /href="\/projects"/);
+
+  for (const html of [home, blog, about, tags]) {
+    assert.match(html, /<button class="theme-toggle" type="button" data-theme-toggle hidden/);
+    assert.equal((html.match(/class="theme-toggle-icon/g) ?? []).length, 2);
+    assert.match(html, /data-theme-toggle/);
+    assert.match(html, /\/assets\/js\/theme-toggle\.js/);
+    assert.match(html, /\/assets\/images\/favicon\/favicon-32x32\.png/);
+    assert.match(html, /\/assets\/images\/favicon\/apple-touch-icon-57x57\.png/);
+    assert.match(html, /\/assets\/fonts\/newsreader-v26-normal-latin\.woff2/);
+    assert.match(html, /\/assets\/fonts\/source-sans-3-v20-normal-latin\.woff2/);
+    assert.doesNotMatch(html, /\/assets\/js\/copy-code\.js/);
+    assert.doesNotMatch(html, /mermaid@11\.14\.0/);
+  }
+
+  assert.match(home, /\/assets\/images\/profile\.webp/);
+  assert.match(home, /data-animate/);
+  assert.match(about, /class="about-selfie"[^>]*src="\/assets\/images\/profile\.webp"/);
+});
+
+test("all page and post route files are emitted", () => {
+  const expectedFiles = [
+    "index.html",
+    "about/index.html",
+    "blog/index.html",
+    "projects/index.html",
+    "tags/index.html",
+    "404.html",
+    ...Object.values(fixture.postRoutes).map((post) => `${post.url.slice(1)}index.html`),
+  ];
+
+  for (const file of expectedFiles) {
+    assert.ok(fs.existsSync(path.join(distDir, file)), `expected dist/${file} to exist`);
+  }
+});

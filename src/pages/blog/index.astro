@@ -1,0 +1,26 @@
+---
+import BlogPostRow from "../../components/BlogPostRow.astro";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { visibleBlogPosts } from "../../lib/content-visibility";
+import { getAllPosts } from "../../lib/posts";
+import { STATIC_PAGES } from "../../lib/site-pages";
+
+const posts = visibleBlogPosts(await getAllPosts());
+---
+
+<PageLayout
+  title="Blog"
+  description="Articles about software engineering, architecture, the JVM, Kotlin, RxJava, and building reliable systems."
+  canonicalPath={STATIC_PAGES.blog.url}
+  pageKind={STATIC_PAGES.blog.pageKind}
+>
+  <section class="list">
+    {
+      posts.length === 0 ? (
+        <p class="text-center">Nothing published yet!</p>
+      ) : (
+        posts.map((post) => <BlogPostRow post={post} />)
+      )
+    }
+  </section>
+</PageLayout>

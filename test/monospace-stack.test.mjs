@@ -6,7 +6,7 @@ import path from "node:path";
 const rootDir = process.cwd();
 
 function readBuiltFile(relativePath) {
-  return fs.readFileSync(path.join(rootDir, "_site", relativePath), "utf8");
+  return fs.readFileSync(path.join(rootDir, "dist", relativePath), "utf8");
 }
 
 test("built pages serve JetBrains Mono locally", () => {
@@ -24,12 +24,12 @@ test("compiled code styles use JetBrains Mono as the primary monospace font", ()
 
   assert.match(
     html,
-    /code,tt\{[^}]*font-family:"JetBrains Mono"/,
+    /code,tt\{[^}]*font-family:\s*["']?JetBrains Mono/,
     "expected compiled inline code styles to use JetBrains Mono first",
   );
   assert.match(
     html,
-    /pre\{[^}]*font-family:"JetBrains Mono"/,
+    /pre\{[^}]*font-family:\s*["']?JetBrains Mono/,
     "expected compiled preformatted code styles to use JetBrains Mono first",
   );
 });

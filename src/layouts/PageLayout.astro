@@ -1,0 +1,56 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import type { PageKind } from "../lib/page-identity";
+import { seoForPage, type SeoResult } from "../lib/seo";
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  image?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  noindex?: boolean;
+  pageKind: PageKind;
+  mermaid?: boolean;
+  seo?: SeoResult;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  image,
+  type,
+  publishedTime,
+  noindex,
+  pageKind,
+  mermaid,
+  seo,
+} = Astro.props;
+const resolvedSeo = seo ?? seoForPage({
+  title,
+  description,
+  canonicalPath,
+  image,
+  type,
+  publishedTime,
+});
+---
+
+<BaseLayout
+  seo={resolvedSeo}
+  noindex={noindex}
+  pageKind={pageKind}
+  mermaid={mermaid}
+>
+  <Header pageKind={pageKind} />
+  <ThemeToggle />
+
+  <slot />
+
+  <Footer />
+</BaseLayout>

@@ -11,7 +11,7 @@ blog: true
 
 Hello and Welcome !
 
-{% highlight c %}
+```c legacy-highlight
 #include <stdio.h>
 
 int main(void)
@@ -19,7 +19,7 @@ int main(void)
         printf("hello, world\n");
         return 0;
 }
-{% endhighlight %}
+```
 
 I wanted to set up my own website and blog for a long time. I made a few shy attempts, but this one is here to stay! Welcome to my blog and this unavoidable "Hello, world!" post! :D
 

@@ -47,7 +47,7 @@ TLC found a way for the old setting to come back in seven steps. Watch what happ
 This is a counterexample in the model: it shows that the modeled design permits this ordering, not that a particular production system has experienced it.
 
 <figure style="margin: 1.5em auto; max-width: min(100%, 56rem)">
-{% include diagrams/cache-sequence.svg %}
+<!-- diagram:cache-sequence -->
 <figcaption style="top: 0; margin-top: 1rem; font-size: 1.5rem">B reads French before A caches English.</figcaption>
 </figure>
 
@@ -58,11 +58,12 @@ When a request starts, it records the highest version any reader has returned so
 What if C had read just before A refilled the cache? TLC can explore both orders from the same point.
 
 <figure style="margin: 1.5em auto; max-width: min(100%, 56rem)">
-{% include diagrams/cache-order.svg %}
+<!-- diagram:cache-order -->
 <figcaption style="top: 0; margin-top: 1rem; font-size: 1.5rem">Both leave Redis stale. Only one gives C a stale read.</figcaption>
 </figure>
 
-<details markdown="1">
+<details>
+
 <summary style="display: list-item; cursor: pointer; color: var(--color-accent)">Run the TLA+ model and inspect the trace</summary>
 
 Save both files alongside `tla2tools.jar` from the [TLA+ tools v1.7.4 release](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4). I used Java 21.0.2 and TLC 2.19.
@@ -164,7 +165,8 @@ For the next two experiments, set `OnlyIfEmpty` to `TRUE` and rerun. Then keep i
 
 Could the same thing happen in code? I used two promises to pause A after the database read and release it once B had returned. The database still held V2, but C got V1.
 
-<details markdown="1">
+<details>
+
 <summary style="display: list-item; cursor: pointer; color: var(--color-accent)">Reproduce the failed assertion in Node.js</summary>
 
 Save this as `cache-race.mjs`. The two stores are variables in memory. This tests the ordering without relying on network delays or a running database; it does not test the behavior of a PostgreSQL and Redis deployment.
@@ -229,7 +231,7 @@ That would stop A from overwriting V2 in the first sequence. I changed the model
 This time the writer saved V2 in PostgreSQL but hadn’t reached Redis yet. B checked the empty cache. Before B could fetch the setting, A filled the cache with V1. B fetched V2 from PostgreSQL, saw the cache was full and skipped the fill. B returned V2. C got English again.
 
 <figure style="margin: 1.5em auto; max-width: min(100%, 56rem)">
-{% include diagrams/cache-conditional-fill.svg %}
+<!-- diagram:cache-conditional-fill -->
 <figcaption style="top: 0; margin-top: 1rem; font-size: 1.5rem">B returns V2, but the cache keeps V1.</figcaption>
 </figure>
 

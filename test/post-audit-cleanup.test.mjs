@@ -10,7 +10,7 @@ function readFile(relativePath) {
 }
 
 function readBuiltFile(relativePath) {
-  return fs.readFileSync(path.join(rootDir, "_site", relativePath), "utf8");
+  return fs.readFileSync(path.join(rootDir, "dist", relativePath), "utf8");
 }
 
 function walkFiles(dirPath) {
@@ -65,7 +65,7 @@ test("machine-readable dates use ISO format", () => {
 });
 
 test("animated helpers respect reduced-motion preferences", () => {
-  const helpers = readFile(path.join("_sass", "base", "helpers.sass"));
+  const helpers = readFile(path.join("src", "styles", "base", "helpers.sass"));
 
   assert.match(
     helpers,
@@ -76,39 +76,37 @@ test("animated helpers respect reduced-motion preferences", () => {
 
 test("compiled CSS includes a dedicated print stylesheet for content pages", () => {
   const html = readBuiltFile(path.join("code-execution-for-mcp", "index.html"));
+  const printCss = html.slice(html.indexOf("@media print{"));
 
   assert.match(html, /@media print\{/, "expected built CSS to include print rules");
+  assert.match(printCss, /\.share[^{]*\{[^}]*display:none/, "expected print rules to hide share controls");
   assert.match(
-    html,
-    /\.share\{display:none/,
-    "expected print rules to hide share controls",
-  );
-  assert.match(
-    html,
-    /\.footer-main\{display:none/,
+    printCss,
+    /\.footer-main[^{]*\{[^}]*display:none/,
     "expected print rules to hide the footer",
   );
 });
 
 test("syntax highlighting uses CSS custom properties instead of hardcoded colors", () => {
-  const syntax = readFile(path.join("_sass", "base", "syntax.sass"));
+  const syntax = readFile(path.join("src", "styles", "base", "syntax.sass"));
+  const shikiTheme = readFile(path.join("src", "lib", "shiki", "theme.ts"));
 
+  assert.match(syntax, /var\(--color-/, "expected syntax styles to read runtime custom properties");
   assert.match(
-    syntax,
+    shikiTheme,
     /var\(--code-comment\)/,
-    "expected syntax colors to read from CSS custom properties",
+    "expected Shiki token colors to read existing code custom properties",
   );
   assert.doesNotMatch(
-    syntax,
+    shikiTheme,
     /#dd1144|#999988|#009999/,
     "expected syntax palette to stop hardcoding legacy light-theme hex values",
   );
 });
 
 test("Sass source no longer uses legacy Greek design tokens", () => {
-  const sassFiles = walkFiles(path.join(rootDir, "_sass"));
-  const greekTokenPattern =
-    /tokens\.\$(alpha|beta|gama|delta|epsilon|prose)\b/;
+  const sassFiles = walkFiles(path.join(rootDir, "src", "styles"));
+  const greekTokenPattern = /tokens\.\$(alpha|beta|gama|delta|epsilon|prose)\b/;
 
   const offenders = sassFiles
     .filter((filePath) => /\.(sass|scss)$/.test(filePath))
@@ -118,6 +116,6 @@ test("Sass source no longer uses legacy Greek design tokens", () => {
   assert.deepEqual(
     offenders,
     [],
-    `expected semantic token names everywhere under _sass, found: ${offenders.join(", ")}`,
+    `expected semantic token names everywhere under src/styles, found: ${offenders.join(", ")}`,
   );
 });

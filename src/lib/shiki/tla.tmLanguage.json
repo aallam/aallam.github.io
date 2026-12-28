@@ -1,0 +1,113 @@
+{
+  "name": "tla",
+  "displayName": "TLA+",
+  "scopeName": "source.tla",
+  "fileTypes": [
+    "tla"
+  ],
+  "aliases": [
+    "tlaplus",
+    "tla+"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#function"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#name"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.tla",
+          "match": "\\\\\\*.*$"
+        },
+        {
+          "name": "comment.block.tla",
+          "begin": "\\(\\*",
+          "end": "\\*\\)",
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.tla",
+      "match": "\"(?:\\\\.|[^\"\\\\\\n])*\""
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.declaration.tla",
+          "match": "\\b(?:MODULE|EXTENDS|CONSTANTS?|VARIABLES?|ASSUME|THEOREM|INSTANCE|LOCAL|RECURSIVE)\\b"
+        },
+        {
+          "name": "keyword.control.tla",
+          "match": "\\b(?:INIT|NEXT|SPECIFICATION|INVARIANTS?|PROPERT(?:Y|IES)|CHECK_DEADLOCK|CONSTRAINTS?)\\b"
+        },
+        {
+          "name": "keyword.control.tla",
+          "match": "\\b(?:IF|THEN|ELSE|CASE|OTHER|LET|IN|EXCEPT|UNCHANGED|CHOOSE|DOMAIN|SUBSET|UNION|ENABLED)\\b"
+        },
+        {
+          "name": "constant.language.tla",
+          "match": "\\b(?:TRUE|FALSE)\\b"
+        },
+        {
+          "name": "storage.type.tla",
+          "match": "\\b(?:BOOLEAN|STRING|Nat|Int|Real)\\b"
+        }
+      ]
+    },
+    "function": {
+      "name": "entity.name.function.tla",
+      "match": "[A-Za-z_]\\w*(?=\\s*(?:\\([^()\\n]*\\)\\s*)?==)"
+    },
+    "constant": {
+      "name": "variable.other.constant.tla",
+      "match": "[A-Z]\\w*"
+    },
+    "name": {
+      "name": "variable.other.tla",
+      "match": "[a-z_]\\w*"
+    },
+    "number": {
+      "name": "constant.numeric.integer.tla",
+      "match": "\\d+"
+    },
+    "operator": {
+      "name": "keyword.operator.tla",
+      "match": "\\\\[A-Za-z]+|/\\\\|\\\\/|[-+*/=<>~#'!@^|:.]+"
+    },
+    "punctuation": {
+      "name": "punctuation.other.tla",
+      "match": "."
+    }
+  }
+}

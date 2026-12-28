@@ -1,0 +1,32 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { visiblePosts } from "../../lib/content-visibility";
+import { formatIsoDate, formatPostDate } from "../../lib/dates";
+import { getAllPosts } from "../../lib/posts";
+import { STATIC_PAGES } from "../../lib/site-pages";
+import { withBase } from "../../lib/urls";
+
+const allPosts = await getAllPosts();
+const projects = visiblePosts(allPosts).filter((post) => post.projects);
+---
+
+<PageLayout
+  title="Projects"
+  description="Projects, experiments, and open-source work by Mouaad Aallam across software engineering and infrastructure."
+  canonicalPath={STATIC_PAGES.projects.url}
+  pageKind={STATIC_PAGES.projects.pageKind}
+>
+  <section class="list">
+    {
+      projects.map((post) => (
+        <div class={`item ${post.star === true ? "star" : ""}`}>
+          <a class="url" href={withBase(post.url)}>
+            <time class="date" datetime={formatIsoDate(post.date)}>{formatPostDate(post.date, "short")}</time>
+            {post.jemoji}
+            <h3 class="title">{post.title}</h3>
+          </a>
+        </div>
+      ))
+    }
+  </section>
+</PageLayout>

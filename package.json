@@ -1,6 +1,7 @@
 {
   "name": "aallam",
   "version": "1.0.0",
+  "type": "module",
   "homepage": "https://aallam.com",
   "license": "MIT",
   "bugs": {
@@ -11,14 +12,33 @@
     "url": "git+https://github.com/aallam/aallam.github.io.git"
   },
   "scripts": {
-    "build": "bundle exec jekyll build",
-    "serve": "bundle exec jekyll serve",
-    "test": "bundle exec htmlproofer ./_site",
-    "test:unit": "node --test test/*.test.mjs",
-    "test:plugins": "bundle exec rake plugins",
-    "check": "npm run build && npm run test:plugins && npm run test:unit"
+    "dev": "astro dev",
+    "predev": "tsx scripts/generate-post-cards.ts",
+    "build": "astro build",
+    "prebuild": "tsx scripts/generate-post-cards.ts",
+    "test": "npm run check",
+    "test:unit": "node --import tsx --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run build && npm run typecheck && npm run test:unit"
   },
   "dependencies": {
-    "npm": "^6.14.13"
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
+    "npm": "^6.14.13",
+    "sass": "^1.109.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
   }
 }

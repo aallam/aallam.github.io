@@ -1,15 +1,31 @@
 ## [aallam.com](https://aallam.com)
 
-Personal Website, built using [Jekyll](http://jekyllbootstrap.com) with base theme [Indigo](https://github.com/sergiokopplin/indigo).
+Personal website, built with [Astro](https://astro.build) and TypeScript. Markdown articles remain in `_posts/`, and the design system uses Sass with the Indigo-derived editorial theme.
+
+Requirements: Node 24 and `rsvg-convert` from librsvg for generated post title cards.
 
 To run locally:
 ```
-bundle exec jekyll serve --config _config.yml,_config_dev.yml
+npm install
+npm run dev
+```
+
+To build:
+```
+npm run build
+```
+
+To run the unit and parity tests (these read `dist`, so build first):
+```
+npm run test:unit
+```
+
+To run strict TypeScript checking:
+```
+npm run typecheck
 ```
 
 To build and run all checks:
 ```
 npm run check
 ```
-
-Individual checks are available with `npm run test:plugins` for Ruby plugin tests and `npm run test:unit` for Node tests. Node tests read `_site`, so they require a build first.

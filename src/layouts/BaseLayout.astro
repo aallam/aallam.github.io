@@ -1,0 +1,105 @@
+---
+import "../styles/site.scss";
+import { siteConfig } from "../config";
+import { wrapperClassFor, type PageKind } from "../lib/page-identity";
+import type { SeoResult } from "../lib/seo";
+import { absoluteUrl, withBase } from "../lib/urls";
+import Analytics from "../components/Analytics.astro";
+import Favicon from "../components/Favicon.astro";
+import Icons from "../components/Icons.astro";
+import SeoHead from "../components/SeoHead.astro";
+
+export interface Props {
+  seo: SeoResult;
+  noindex?: boolean;
+  pageKind: PageKind;
+  mermaid?: boolean;
+}
+
+const { seo, noindex = false, pageKind, mermaid = false } = Astro.props;
+
+const wrapperClass = `wrapper-${siteConfig.width}`;
+const innerClass = wrapperClassFor(pageKind);
+const themeTogglePath = withBase("/assets/js/theme-toggle.js");
+const mermaidPath = withBase("/assets/js/mermaid-diagrams.js");
+
+const themeScript = `
+        import { initThemeToggle } from "${themeTogglePath}";
+
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const button = document.querySelector("[data-theme-toggle]");
+
+        if (meta && button) {
+            let storage = null;
+            try {
+                storage = window.localStorage;
+            } catch (_) {}
+
+            initThemeToggle({
+                root: document.documentElement,
+                meta,
+                button,
+                storage,
+                events: window,
+                matchMedia: (query) => window.matchMedia(query),
+                notify: (theme) => {
+                    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+                },
+            });
+        }
+    `;
+
+const mermaidScript = `
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.14.0/dist/mermaid.esm.min.mjs";
+        import { initMermaidDiagrams } from "${mermaidPath}";
+
+        initMermaidDiagrams({ document, mermaid });
+    `;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+        }
+      } catch (_) {}
+    </script>
+
+    <meta name="author" content={siteConfig.name} />
+
+    <SeoHead seo={seo} />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <Favicon />
+
+    <link rel="preload" href={withBase("/assets/fonts/newsreader-v26-normal-latin.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase("/assets/fonts/source-sans-3-v20-normal-latin.woff2")} as="font" type="font/woff2" crossorigin />
+
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href={absoluteUrl("/feed.xml")} />
+
+    <Analytics />
+  </head>
+  <body>
+    <div class={wrapperClass}>
+      <div class={innerClass}>
+        <slot />
+      </div>
+    </div>
+
+    <Icons />
+
+    <script type="module" is:inline set:html={themeScript}></script>
+
+    {mermaid && <script type="module" is:inline set:html={mermaidScript}></script>}
+  </body>
+</html>

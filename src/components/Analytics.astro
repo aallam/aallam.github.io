@@ -1,0 +1,28 @@
+---
+import { siteConfig } from "../config";
+
+const googleId = siteConfig.analyticsGoogle;
+const googleScript = googleId
+  ? `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', '${googleId}');
+`
+  : "";
+---
+
+{
+  googleId && (
+    <>
+      <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script
+        is:inline
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${googleId}`}
+      ></script>
+      <script is:inline set:html={googleScript}></script>
+    </>
+  )
+}

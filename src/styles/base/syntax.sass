@@ -1,0 +1,13 @@
+/*
+ * Shiki syntax highlighting contract.
+ *
+ * Token colors are emitted by the custom theme in src/lib/shiki/theme.ts as inline
+ * references to the runtime custom properties in theme.sass.
+ */
+
+.astro-code
+  color: inherit
+  background-color: var(--color-code-surface)
+
+  .line
+    display: inline

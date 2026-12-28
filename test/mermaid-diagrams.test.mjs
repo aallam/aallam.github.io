@@ -6,7 +6,7 @@ import path from "node:path";
 const rootDir = process.cwd();
 
 async function loadMermaidModule() {
-  const source = fs.readFileSync(path.join(rootDir, "assets", "js", "mermaid-diagrams.js"), "utf8");
+  const source = fs.readFileSync(path.join(rootDir, "public", "assets", "js", "mermaid-diagrams.js"), "utf8");
   const dataUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
 
   return import(dataUrl);

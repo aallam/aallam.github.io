@@ -20,8 +20,10 @@ That changes the shape of the system. Tool definitions do not all have to sit in
 
 This is the pattern [`execbox`](https://github.com/aallam/execbox) is built around: a reusable Node.js library layer for exposing host-defined tools and wrapped MCP servers to guest JavaScript, while keeping capability and runtime boundaries explicit.
 
-<div class="text-center" markdown="1">
-![Direct MCP tool calling versus code execution][0]{:width="90%"}
+<div class="text-center">
+
+<p><img src="/assets/images/blog/direct_vs_code_execution.svg" alt="Direct MCP tool calling versus code execution" width="90%" /></p>
+
 </div>
 
 ## Problem
@@ -164,6 +166,6 @@ If you want to look at the implementation:
 - [Security](https://execbox.aallam.com/security)
 - [GitHub repository][1]
 
-[0]: {{ '/assets/images/blog/direct_vs_code_execution.svg' | relative_url }}
+[0]: /assets/images/blog/direct_vs_code_execution.svg
 [1]: https://github.com/aallam/execbox
 [2]: https://modelcontextprotocol.io/docs/develop/clients/client-best-practices#programmatic-tool-calling-/-code-mode

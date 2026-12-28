@@ -6,7 +6,7 @@ import path from "node:path";
 const rootDir = process.cwd();
 
 async function loadThemeModule() {
-  const source = fs.readFileSync(path.join(rootDir, "assets", "js", "theme-toggle.js"), "utf8");
+  const source = fs.readFileSync(path.join(rootDir, "public", "assets", "js", "theme-toggle.js"), "utf8");
   const dataUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
 
   return import(dataUrl);
@@ -295,7 +295,7 @@ test("storage events synchronize stored overrides without writing", async () => 
 });
 
 test("built pages initialize the theme before styles and hide the toggle until ready", () => {
-  const html = fs.readFileSync(path.join(rootDir, "_site", "index.html"), "utf8");
+  const html = fs.readFileSync(path.join(rootDir, "dist", "index.html"), "utf8");
   const metaIndex = html.indexOf('name="color-scheme" content="light dark"');
   const storageReadIndex = html.indexOf('localStorage.getItem("theme")');
   const styleIndex = html.indexOf("<style>");
@@ -323,7 +323,7 @@ test("built pages initialize the theme before styles and hide the toggle until r
 });
 
 test("built Mermaid pages load the diagram module", () => {
-  const html = fs.readFileSync(path.join(rootDir, "_site", "code-execution-for-mcp", "index.html"), "utf8");
+  const html = fs.readFileSync(path.join(rootDir, "dist", "code-execution-for-mcp", "index.html"), "utf8");
 
   assert.match(html, /mermaid@11\.14\.0/);
   assert.match(html, /\/assets\/js\/mermaid-diagrams\.js/);

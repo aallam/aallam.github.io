@@ -11,8 +11,10 @@ jemoji:
 archived: true
 ---
 
-<div class="text-center" markdown="1">
+<div class="text-center">
+
 ![Datamining words cloud][5]
+
 </div>
 
 In data mining, a recommender system is an active information filtering system that aims to present the information items that will likely interest the user. For example, Google uses this to show you relevant advertisements, Netflix to recommend you movies that you might like, and Amazon to recommend you relevant products.
@@ -45,7 +47,7 @@ There are many frameworks and libraries for data mining, for this example :
 First, we consider the songs plays as "ratings" for the songs by users, in other words, the more a user listens to the same song, the more he likes it (and higher he evaluates it).
 We can do some analysis of the data to get as much information as possible to improve our prediction system afterward.
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -75,10 +77,12 @@ plt.grid(b=True, which="major", color="k", linestyle="-")
 plt.grid(b=True, which="minor", color="r", linestyle="-", alpha=0.2)
 plt.minorticks_on()
 plt.savefig("percentage_song_plays.png")
-{% endhighlight %}
+```
 
-<div class="text-center" markdown="1">
+<div class="text-center">
+
 ![The percentage of times the songs were played][6]
+
 </div>
 
 We note here about 58% of the songs were listened to only once.
@@ -87,7 +91,7 @@ We note here about 58% of the songs were listened to only once.
 
 The most basic method is simply to recommend the most listened songs! This method may seem obvious, and too easy, but it actually works in many cases and to solve many problems like the cold start.
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import graphlab as gl
 import graphlab.aggregate as agg
@@ -106,10 +110,12 @@ songs_total_listens = plays_df.groupby(key_columns='songID', operations={"plays"
 songs_total_listens = songs_total_listens.join(songs_df, on="songID", how="inner").sort("plays", ascending=False)
 print "# Top Songs with most total listens:"
 print songs_total_listens.print_rows()
-{% endhighlight %}
+```
 
-<div class="text-center" markdown="1">
+<div class="text-center">
+
 ![Basic music recommender system][7]
+
 </div>
 
 ### Similarity Recommender
@@ -119,7 +125,7 @@ There are many algorithms for item similarity like _cosine_, _pearson_ and _jacc
 
 In the following code, we will use the Graphlab's [item similarity recommender][8] (which uses _jaccard_ by default) to calculate similarity, train the model, and calculate the [RMSE][9].
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import graphlab as gl
 import sqlite3
@@ -139,7 +145,7 @@ rmse_data = model.evaluate_rmse(test_data, target="plays")
 
 # Print the results
 print rmse_data
-{% endhighlight %}
+```
 
 We get an overall RMSE of _6.776336098094174_
 
@@ -151,7 +157,7 @@ In this category of recommendation algorithm, we have the choice between favorin
 
 In case we care mostly about rating performance, then we should use [Factorization Recommender][11] :
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import sqlite3
 import graphlab as gl
@@ -171,7 +177,7 @@ rmse_data = model.evaluate_rmse(validation_data, target="plays")
 
 # Print the results
 print rmse_data
-{% endhighlight %}
+```
 
 We get a little bit higher overall RMSE of _6.8547462552984095_
 
@@ -179,7 +185,7 @@ We get a little bit higher overall RMSE of _6.8547462552984095_
 
 But If we care about ranking performance, then we should use [Ranking Factorization Recommender][10] instead :
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import sqlite3
 import graphlab as gl
@@ -199,7 +205,7 @@ rmse_data = model.evaluate_rmse(validation_data, target="plays")
 
 # Print the results
 print rmse_data
-{% endhighlight %}
+```
 
 We get clearly a better overall RMSE of _8.342124685755607_
 
@@ -210,7 +216,7 @@ Based on the analysis of the algorithms and the results, clearly, [Ranking Facto
 
 We note from the analysis we made at the beginning of the database that we can exclude listening to songs listened only once, and we assume that a single play of a song is not enough to take it into consideration:
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import sqlite3
 import graphlab as gl
@@ -230,7 +236,7 @@ rmse_data = model.evaluate_rmse(validation_data, target="plays")
 
 # Print the results
 print rmse_data
-{% endhighlight %}
+```
 
 Clearly, we get even better results with this optimization, the overall RMSE is _9.804972175313402_
 
@@ -238,7 +244,7 @@ Clearly, we get even better results with this optimization, the overall RMSE is 
 
 Let's use an example user to see songs the model recommends for him:
 
-{% highlight Python %}
+```python legacy-highlight
 #!/usr/bin/env python
 import sqlite3
 import graphlab as gl
@@ -257,18 +263,22 @@ song_recommendations = recommendations.join(songs_df, on="songID", how="inner").
 
 # Show the results
 print song_recommendations
-{% endhighlight %}
+```
 
 TA DA ! we get songs recommendations as expected :
 
-<div class="text-center" markdown="1">
+<div class="text-center">
+
 ![song recommendations results for one user using ranking factorization recommender and excluding song played only once][12]
+
 </div>
 
 If we recommend songs for all the users, we will get the follow plot showing the distribution of calculated scores by rank :
 
-<div class="text-center" markdown="1">
+<div class="text-center">
+
 ![box whisker plot showing song recommendations results using ranking factorization recommender excluding song played only once][13]
+
 </div>
 
 ### Conclusion
@@ -285,15 +295,15 @@ Recommendations can be generated by a wide range of algorithms. While user-based
 [2]: https://www.dropbox.com/s/6t0awghwm5vlam5/msd.sqlite3
 [3]: http://scikit-learn.org/
 [4]: https://turi.com/
-[5]: {{ '/assets/images/blog/datamining.png' | relative_url }}
-[6]: {{ '/assets/images/blog/song_recommendation_percentage_song_plays.png' | relative_url }}
-[7]: {{ '/assets/images/blog/song_recommendation_simple.png' | relative_url }}
+[5]: /assets/images/blog/datamining.png
+[6]: /assets/images/blog/song_recommendation_percentage_song_plays.png
+[7]: /assets/images/blog/song_recommendation_simple.png
 [8]: https://turi.com/products/create/docs/generated/graphlab.recommender.item_similarity_recommender.create.html
 [9]: https://en.wikipedia.org/wiki/Root-mean-square_deviation
 [10]: https://turi.com/products/create/docs/generated/graphlab.recommender.ranking_factorization_recommender.RankingFactorizationRecommender.html
 [11]: https://turi.com/products/create/docs/generated/graphlab.recommender.factorization_recommender.FactorizationRecommender.html
-[12]: {{ '/assets/images/blog/song_recommendation_ranking_factorization_recommender_optim_single_user.png' | relative_url }}
-[13]: {{ '/assets/images/blog/song_recommendation_ranking_factorization_recommender_box_whisker_optim.png' | relative_url }}
+[12]: /assets/images/blog/song_recommendation_ranking_factorization_recommender_optim_single_user.png
+[13]: /assets/images/blog/song_recommendation_ranking_factorization_recommender_box_whisker_optim.png
 [14]: https://en.wikipedia.org/wiki/Collaborative_filtering
 [15]: https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/3175648861028866/48824497172554/657465297935335/latest.html
 [16]: https://turi.com/products/create/docs/index.html

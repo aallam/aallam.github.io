@@ -1,0 +1,14 @@
+---
+import Doodle from "../components/Doodle.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { STATIC_PAGES } from "../lib/site-pages";
+---
+
+<PageLayout
+  title="Home"
+  description="Software engineer writing about systems design, cloud infrastructure, Kotlin, Java, and reliable software."
+  canonicalPath={STATIC_PAGES.home.url}
+  pageKind={STATIC_PAGES.home.pageKind}
+>
+  <Doodle />
+</PageLayout>

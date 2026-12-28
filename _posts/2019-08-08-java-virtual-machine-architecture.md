@@ -16,7 +16,7 @@ The [JVM specification](https://docs.oracle.com/javase/specs/jvms/se8/html/jvms-
 
 <figure class="text-center">
 <div class="diagram-scroll">
-{% include diagrams/jvm-architecture.svg %}
+<!-- diagram:jvm-architecture -->
 </div>
 <figcaption class="caption">Java 8 JVM architecture overview. The diagram shows one implementation; the specification does not require this layout.</figcaption>
 </figure>
@@ -36,7 +36,7 @@ In Java 8 HotSpot, class loaders find class definitions and create their runtime
 
 <figure class="text-center">
 <div class="diagram-scroll">
-{% include diagrams/jvm-class-loaders.svg %}
+<!-- diagram:jvm-class-loaders -->
 </div>
 <figcaption class="caption">Typical Java 8 HotSpot class-loader hierarchy.</figcaption>
 </figure>
@@ -75,7 +75,7 @@ The specification defines shared and per-thread data areas without prescribing t
 
 <figure class="text-center">
 <div class="diagram-scroll">
-{% include diagrams/jvm-stack-frame.svg %}
+<!-- diagram:jvm-stack-frame -->
 </div>
 <figcaption class="caption">A thread’s JVM stack contains a frame for each active method call.</figcaption>
 </figure>

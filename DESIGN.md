@@ -121,7 +121,7 @@ components:
 
 The site is quiet and editorial: expressive serif headings, restrained navigation, and room to read. Newsreader gives titles their character; Source Sans 3 carries the explanations and interface labels. Components feel refined and restrained.
 
-Hierarchy comes from type, spacing, and fine rules. Indigo marks interactions, small uppercase labels support scanning, and ordinary surfaces stay flat. Implementation sources are `_sass/base/theme.sass`, `_sass/base/variables.sass`, `_sass/base/general.sass`, the component and page styles in `_sass/`, and `_layouts/default.html`.
+Hierarchy comes from type, spacing, and fine rules. Indigo marks interactions, small uppercase labels support scanning, and ordinary surfaces stay flat. Implementation sources are `src/styles/base/theme.sass`, `src/styles/base/variables.sass`, `src/styles/base/general.sass`, the component and page styles in `src/styles/`, and `src/layouts/BaseLayout.astro`.
 
 **Key Characteristics:**
 
@@ -147,13 +147,13 @@ Deep Indigo supplies the interaction accent against White Paper and a small set 
 - **Warm Prose** (`ink-prose`): paragraphs, lists, and article links at rest.
 - **Pale Rule** (`rule`): dividers, code borders, and tag backgrounds.
 
-The `status-*` colors belong to archived/unlisted badges. Syntax highlighting, Markdown alert variants, and Mermaid diagrams have purpose-specific palettes in the source; they are not extra site-wide accents. Standalone interactive explainers under `assets/files/` have independent styles.
+The `status-*` colors belong to archived/unlisted badges. Syntax highlighting, Markdown alert variants, and Mermaid diagrams have purpose-specific palettes in the source; they are not extra site-wide accents. Standalone interactive explainers under `public/assets/files/` have independent styles.
 
 ### Dark theme
 
 The site follows the operating system color scheme by default. The optional dark theme uses a warm charcoal canvas. A stored `light` or `dark` value on `data-theme` pins an explicit override; an absent attribute means the page follows the system. The small icon toggle in the upper right switches away from the rendered theme and removes the stored override when the target matches the current system preference.
 
-All runtime color values live as semantic custom properties in `_sass/base/theme.sass`. Light values are on `:root`; dark overrides apply for an explicit dark override and for the system dark preference when no explicit light override exists, inside `@media screen`. Print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
+All runtime color values live as semantic custom properties in `src/styles/base/theme.sass`. Light values are on `:root`; dark overrides apply for an explicit dark override and for the system dark preference when no explicit light override exists, inside `@media screen`. Print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ All runtime color values live as semantic custom properties in `_sass/base/theme
 | Rule | `#ededed` | `#302d28` |
 | Status background / ink / rule | `#f7f0e2` / `#5b4519` / `#d9c6a1` | `#352a15` / `#e8c983` / `#6b5526` |
 
-Authored raster images, SVG files referenced through `<img>`, and interactive explainers under `assets/files/` keep their original palettes. Static article diagrams are inline SVG includes under `_includes/diagrams/` and follow the page theme, as do Mermaid diagrams. Content images receive a white media backing so transparent artwork remains legible.
+Authored raster images, SVG files referenced through `<img>`, and interactive explainers under `public/assets/files/` keep their original palettes. Static article diagrams are inline SVGs under `src/diagrams/` and follow the page theme, as do Mermaid diagrams. Content images receive a white media backing so transparent artwork remains legible.
 
 The sidecar's tonal ramps are synthesized preview aids, not additional implementation tokens.
 
@@ -239,7 +239,7 @@ Tags are compact pale-gray pills with uppercase labels. Tag-index labels use wid
 
 Article prose links stay underlined and use the surrounding prose color until hover or focus. The shared link focus outline is 2px indigo at 24% opacity with a 0.25rem offset; navigation overrides its opacity and offset.
 
-Blockquotes use a 2px warm-gray left rule, 2rem left padding, and the surrounding reading size. Code blocks sit on paper with a 1px pale border, small corners, and horizontal overflow. Inline code has a faint warm background, light padding, and cloned background fragments when it wraps. The `inline_code_breaks` filter inserts invisible break opportunities after identifier punctuation; it preserves code text and leaves code blocks untouched. Emergency wrapping still handles a single token wider than the column. Preserve the syntax palette rather than recoloring code as decorative branding.
+Blockquotes use a 2px warm-gray left rule, 2rem left padding, and the surrounding reading size. Code blocks sit on paper with a 1px pale border, small corners, and horizontal overflow. Inline code has a faint warm background, light padding, and cloned background fragments when it wraps. The `rehypeInlineCodeBreaks` transform inserts invisible break opportunities after identifier punctuation; it preserves code text and leaves code blocks untouched. Emergency wrapping still handles a single token wider than the column. Preserve the syntax palette rather than recoloring code as decorative branding.
 
 ### Explainers and alerts
 
@@ -262,7 +262,7 @@ Navigation transitions run for 180ms; article rows and portrait interactions use
 - **Do** keep navigation selection visible and article links recognizable without hover.
 - **Do** retain keyboard focus indicators and the reduced-motion guard on the header entrance.
 - **Do** keep code, status, alerts, and diagrams semantically distinct from the general accent.
-- **Do** add or change runtime colors in `_sass/base/theme.sass` and consume them through semantic custom properties.
+- **Do** add or change runtime colors in `src/styles/base/theme.sass` and consume them through semantic custom properties.
 - **Do** default to the operating system color scheme and let the toggle store only an explicit light or dark override.
 
 ### Don't:

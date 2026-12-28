@@ -1,0 +1,22 @@
+---
+import type { LegacyPost } from "../lib/posts";
+import { formatIsoDate, formatPostDate } from "../lib/dates";
+import { withBase } from "../lib/urls";
+
+export interface Props {
+  post: LegacyPost;
+}
+
+const { post } = Astro.props;
+---
+
+{
+  post.blog === true && (
+    <div class={`item ${post.star ? "star" : ""}`}>
+      <a class="url" href={withBase(post.url)}>
+        <time class="date" datetime={formatIsoDate(post.date)}>{formatPostDate(post.date, "short")}</time>
+        <h3 class="title">{post.title}</h3>
+      </a>
+    </div>
+  )
+}

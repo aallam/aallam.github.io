@@ -18,11 +18,13 @@ jemoji:
   }
 </style>
 
-<div class="text-center" markdown="1">
-![Kotlin for Java Developers Certificate][0]{:width="75%"}
+<div class="text-center">
+
+<p><img src="/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png" alt="Kotlin for Java Developers Certificate" width="75%" /></p>
 <figcaption class="caption">Kotlin for Java Developers Certificate</figcaption>
+
 </div>
-<br/>
+<p><br /></p>
 
 > **Note**: This article was written in 2018. While the core concepts remain valid, Kotlin has evolved significantly with version 2.x. Some APIs and best practices may have changed. Please refer to the [official Kotlin documentation](https://kotlinlang.org/docs/home.html) for the most current information.
 
@@ -97,7 +99,7 @@ s.length
 * If the lambda is the last parameter of a function, we can move it away of the function parameters `List.any({ i: Int -> i + 1})` is equivalent to `List.any() { i: Int -> i + 1}`. If a function have only one parameter as lambda parameter, we can omit the parentheses: `List.any { i: Int -> i + 1}`.
 * Lambdas parameters types can be inferred, `List.any { i: Int -> i + 1}` can become `List.any { i -> i + 1}`. If the lambda have only one parameter, we can replace it with **it** : `List.any { it + 1}`.
 * In case of multiline lambda, the last line is the returned result.
-* If a lambda parameter is not used, we can replace it with **_** _(underscore)_,  `map.mapValues{ (_, value) -> "$value" }`.
+* If a lambda parameter is not used, we can replace it with \*\*<em>\*\* _(underscore)</em>,  `map.mapValues{ (_, value) -> "$value" }`.
 * Destructing  argument can be used to replace `Map.Entry` or `Pair`.
 
 ### Extensions on Collections
@@ -405,8 +407,8 @@ package mypackage;
 * [Kotlin for Java Developers][1]
 * [Kotlin Grammar][4]
 
-[0]: {{ '/assets/images/blog/kotlin_for_java_developers_certificate_aallam.png' | relative_url }}
+[0]: /assets/images/blog/kotlin_for_java_developers_certificate_aallam.png
 [1]: https://www.coursera.org/learn/kotlin-for-java-developers
-[2]: {{ '/assets/images/blog/kotlin_precedence.png' | relative_url }}
+[2]: /assets/images/blog/kotlin_precedence.png
 [3]: https://kotlinlang.org/docs/reference/grammar.html#precedence
 [4]: https://kotlinlang.org/docs/reference/grammar.html

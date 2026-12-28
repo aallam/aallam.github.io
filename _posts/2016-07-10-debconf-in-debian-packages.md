@@ -19,31 +19,33 @@ So what is debconf ?
 
 Even better, we can make sure that the users get the questions in their own languages by using `po-debconf`.
 
-<div class="text-center" markdown="1">
+<div class="text-center">
+
 ![Debconf Frontend][7]
+
 </div>
 
 ### Steps:
 
 * Install `debconf` and `po-debconf`:
-{% highlight bash %}
+```bash legacy-highlight
 $ apt install debconf po-debconf
-{% endhighlight %} 
+```
 
 * Create `debian/templates` file. An underscore before a field name indicates that this field is translatable. Example:
 
-{% highlight control %}
+```control legacy-highlight
 Template: packagename/something
 Type: select
 Choices: choice1, choice2
 Default: choice1
 _Description: A short description here
  A longer description here about the question.
-{% endhighlight %}
+```
 
 * Create debian/config file (`packagename/something` is the same as in `debian/templates`):
 
-{% highlight sh %}
+```sh legacy-highlight
 #!/bin/sh
 
 set -e
@@ -58,35 +60,35 @@ db_go
 #DEBHELPER#
 
 exit 0
-{% endhighlight %}
+```
 
 * Create the folder `debian/po`
-{% highlight bash %}
+```bash legacy-highlight
 $ cd debian && mkdir po
-{% endhighlight %}
+```
 
 * Create the file `debian/po/POTFILES.in`:
-{% highlight bash %}
+```bash legacy-highlight
 $ echo "[type: gettext/rfc822deb] templates" > po/POTFILES.in
-{% endhighlight %}
+```
 
 * Generate the `debian/po/templates.pot`:
-{% highlight bash %}
+```bash legacy-highlight
 $ debconf-updatepo
-{% endhighlight %}
+```
 
 * Add `debconf` and `po-debconf` to `debconf/control` as dependencies:
 
-{% highlight debcontrol %}
+```debcontrol legacy-highlight
 Depends: debconf,
          po-debconf,
          ${misc:Depends}
-{% endhighlight %}
+```
 
 
 * Get and use the result (in `debian/postinst` for example with the variable `$RET`):
 
-{% highlight sh %}
+```sh legacy-highlight
 #!/bin/sh
 
 set -e
@@ -112,11 +114,11 @@ esac
 #DEBHELPER#
 
 exit 0
-{% endhighlight %}
+```
 
 * We can purge the database when purging the package with the `db_purge` command in `debian/postrm`, example:
 
-{% highlight sh %}
+```sh legacy-highlight
 #!/bin/sh
 
 set -e
@@ -144,7 +146,7 @@ esac
 #DEBHELPER#
 
 exit 0
-{% endhighlight %}
+```
 
 * Finally, we can add the entry `packagename.postrm.debhelper` to `.gitignore`.
 
@@ -166,4 +168,4 @@ exit 0
 [4]: https://manpages.debian.org/cgi-bin/man.cgi?query=debconf-devel&sektion=7
 [5]: https://manpages.debian.org/cgi-bin/man.cgi?query=po-debconf&sektion=7
 [6]: http://www.fifi.org/doc/debconf-doc/tutorial.html
-[7]: {{ '/assets/images/blog/debconf.png' | relative_url }}
+[7]: /assets/images/blog/debconf.png

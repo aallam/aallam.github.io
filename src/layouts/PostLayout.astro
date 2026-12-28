@@ -1,0 +1,87 @@
+---
+import type { LegacyPost } from "../lib/posts";
+import { postImage } from "../lib/post-image";
+import { formatIsoDate, formatXmlSchemaDate } from "../lib/dates";
+import { tagSlug } from "../lib/tags";
+import { withBase } from "../lib/urls";
+import { siteConfig } from "../config";
+import { seoForPost } from "../lib/seo";
+import Author from "../components/Author.astro";
+import Disqus from "../components/Disqus.astro";
+import ReadTime from "../components/ReadTime.astro";
+import RelatedPosts from "../components/RelatedPosts.astro";
+import PageLayout from "./PageLayout.astro";
+
+export interface Props {
+  post: LegacyPost;
+  related: LegacyPost[];
+}
+
+const { post, related } = Astro.props;
+const headerImage = post.headerImage ? postImage(post) : null;
+const seo = seoForPost(post);
+---
+
+<PageLayout
+  title={post.title}
+  description={post.description}
+  canonicalPath={post.url}
+  image={postImage(post)}
+  type="article"
+  publishedTime={formatXmlSchemaDate(post.date)}
+  noindex={post.noindex}
+  pageKind="post"
+  mermaid={post.mermaid}
+  seo={seo}
+>
+  {headerImage && <img class="title-image" src={withBase(headerImage)} alt={post.title} />}
+
+  {
+    post.unlisted ? (
+      <div class="archived"><span class="item">unlisted</span></div>
+    ) : post.archived ? (
+      <div class="archived"><span class="item">archived</span></div>
+    ) : null
+  }
+
+  <h1 class="title">{post.title}</h1>
+
+  <span class="date">
+    <time datetime={formatIsoDate(post.date)}>{post.displayDate}</time>
+    {siteConfig.readTime && " - "}
+    {siteConfig.readTime && <ReadTime minutes={post.readingTimeMinutes} />}
+  </span>
+
+  {
+    siteConfig.showTags && (
+      <div class="post-tags">
+        {post.tags.map((tag) => (
+          <>
+            <a class="item" href={withBase(`/tags/#${tagSlug(tag)}`)}>
+              {tag}
+            </a>
+            {" "}
+          </>
+        ))}
+      </div>
+    )
+  }
+
+  <slot />
+
+  {
+    post.hasCodeBlock && (
+      <script type="module" is:inline src={withBase("/assets/js/copy-code.js")}></script>
+    )
+  }
+
+  {siteConfig.related && related.length > 0 && <RelatedPosts posts={related} />}
+
+  <nav class="reading-navigation" aria-label="Article navigation">
+    <a href={withBase("/blog/")}>More articles <span aria-hidden="true">→</span></a>
+  </nav>
+
+  {siteConfig.showAuthor && <Author post={post} />}
+
+  {siteConfig.disqus && <Disqus />}
+</PageLayout>

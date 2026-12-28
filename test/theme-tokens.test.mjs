@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const rootDir = process.cwd();
-const sassRoot = path.join(rootDir, "_sass");
+const sassRoot = path.join(rootDir, "src", "styles");
 
 function walkFiles(dirPath) {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
@@ -44,9 +44,9 @@ test("theme colors are defined only in the theme token source", () => {
 
 test("inline SVG diagrams consume runtime diagram tokens", () => {
   const diagramFiles = fs
-    .readdirSync(path.join(rootDir, "_includes", "diagrams"))
+    .readdirSync(path.join(rootDir, "src", "diagrams"))
     .filter((name) => name.endsWith(".svg"))
-    .map((name) => path.join(rootDir, "_includes", "diagrams", name));
+    .map((name) => path.join(rootDir, "src", "diagrams", name));
 
   assert.ok(diagramFiles.length > 0, "expected inline diagram includes");
 
@@ -74,7 +74,7 @@ test("static article diagrams are inline SVG includes", () => {
     );
   }
 
-  const html = fs.readFileSync(path.join(rootDir, "_site", "java-virtual-machine-architecture", "index.html"), "utf8");
+  const html = fs.readFileSync(path.join(rootDir, "dist", "java-virtual-machine-architecture", "index.html"), "utf8");
 
   assert.match(html, /<svg class="diagram diagram--jvm" viewBox="0 0 960 472"/);
   assert.doesNotMatch(html, /assets\/diagrams\//);
@@ -93,7 +93,7 @@ test("Mermaid post classes are styled by runtime Mermaid tokens", () => {
     assert.match(post, /^\s*class\s+\S+\s+(model|catalog|tool|stored|working|broken)\s*$/m);
   }
 
-  const postStyles = fs.readFileSync(path.join(rootDir, "_sass", "pages", "post.sass"), "utf8");
+  const postStyles = fs.readFileSync(path.join(rootDir, "src", "styles", "pages", "post.sass"), "utf8");
 
   for (const className of ["model", "catalog", "tool", "working", "stored", "broken"]) {
     assert.match(postStyles, new RegExp(`\\.${className}\\b`), `expected a style for .${className}`);

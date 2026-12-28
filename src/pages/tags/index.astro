@@ -1,0 +1,62 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { formatIsoDate, formatPostDate } from "../../lib/dates";
+import { getAllPosts } from "../../lib/posts";
+import { STATIC_PAGES } from "../../lib/site-pages";
+import { buildTagIndex } from "../../lib/tags";
+import { withBase } from "../../lib/urls";
+
+const posts = await getAllPosts();
+const tags = buildTagIndex(posts);
+---
+
+<PageLayout
+  title="Tags"
+  description="Browse posts by topic across software engineering, architecture, JVM, Kotlin, RxJava, and infrastructure."
+  canonicalPath={STATIC_PAGES.tags.url}
+  pageKind={STATIC_PAGES.tags.pageKind}
+>
+  <section class="list">
+    <h1 class="title">Tags</h1>
+
+    {
+      tags.map((entry) => (
+        <>
+          <a class="item" href={`#${entry.slug}`}>
+            {entry.tag}
+          </a>
+          {" "}
+        </>
+      ))
+    }
+  </section>
+
+  <hr />
+
+  <section class="tag-list">
+    {
+      tags.map((entry) => (
+        <>
+          <h2 class="title" id={entry.slug}>
+            #{entry.tag}
+          </h2>
+
+          <ul class="list">
+            {entry.posts.map((post) => (
+              <li class="item">
+                <a class="url" href={withBase(post.url)}>
+                  <time class="date" datetime={formatIsoDate(post.date)}>
+                    {formatPostDate(post.date, "short")}
+                  </time>
+                  <h3 class="title">{post.title}</h3>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div class="breaker"></div>
+        </>
+      ))
+    }
+  </section>
+</PageLayout>

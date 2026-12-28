@@ -1,13 +1,13 @@
 .DS_Store
 node_modules
-_site
-.sass-cache
 .npm-debug.log
 npm-debug.log
 tmp
-.bundle
+dist
+.astro
+.astro-cache
+public/assets/images/generated
 *~
 #*#
 *.swp
-Gemfile.lock
 .idea/

@@ -94,7 +94,7 @@ class PublishedAnswer {
 A reader can see `ready == false` before publication. If it reads the published `true`, it must also see the earlier `answer = 42`, assuming no other writes race with `answer`. `volatile` does not make compound operations such as `count++` atomic.
 
 <figure class="text-center">
-{% include diagrams/jmm-volatile.svg %}
+<!-- diagram:jmm-volatile -->
 <figcaption class="caption">The write to the volatile flag publishes earlier writes to a reader that observes the flag.</figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ class ThreadLifeCycle {
 The start edge publishes `42` to the worker. The successful join edge publishes the worker's `43` to the caller.
 
 <figure class="text-center">
-{% include diagrams/jmm-thread-lifecycle.svg %}
+<!-- diagram:jmm-thread-lifecycle -->
 <figcaption class="caption">Actions before start reach the worker. Worker actions reach a thread after successful join.</figcaption>
 </figure>
 

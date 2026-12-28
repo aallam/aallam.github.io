@@ -6,7 +6,7 @@ import path from "node:path";
 const rootDir = process.cwd();
 
 async function loadCopyCodeModule() {
-  const source = fs.readFileSync(path.join(rootDir, "assets", "js", "copy-code.js"), "utf8");
+  const source = fs.readFileSync(path.join(rootDir, "public", "assets", "js", "copy-code.js"), "utf8");
   const dataUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
 
   return import(dataUrl);
@@ -295,7 +295,7 @@ test("blocks stay untouched without a clipboard writer", async () => {
 
 test("built posts load copy-code as a module", () => {
   const html = fs.readFileSync(
-    path.join(rootDir, "_site", "finding-a-race-condition-with-tla-plus", "index.html"),
+    path.join(rootDir, "dist", "finding-a-race-condition-with-tla-plus", "index.html"),
     "utf8",
   );
 

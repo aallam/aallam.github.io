@@ -1,0 +1,31 @@
+---
+import { siteConfig } from "../config";
+import { showsHeaderFor, type PageKind } from "../lib/page-identity";
+import { withBase } from "../lib/urls";
+import Nav from "./Nav.astro";
+import SocialLinks from "./SocialLinks.astro";
+
+export interface Props {
+  pageKind: PageKind;
+}
+
+const { pageKind } = Astro.props;
+const showHeader = showsHeaderFor(pageKind);
+const profileSrc = siteConfig.externalImage ? siteConfig.picture : withBase(siteConfig.picture);
+---
+
+{
+  showHeader && (
+    <header class={`header-home ${siteConfig.animation ? "animated" : ""}`}>
+      <a class="link" href={withBase("/about")}>
+        <img class="selfie" width="320" height="320" alt={siteConfig.name} src={profileSrc} />
+      </a>
+
+      <h1 class="title">{siteConfig.name}</h1>
+
+      <SocialLinks />
+    </header>
+  )
+}
+
+<Nav pageKind={pageKind} />
