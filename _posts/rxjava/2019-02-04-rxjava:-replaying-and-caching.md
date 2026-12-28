@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Replaying and Caching"
-layout: post
 date: 2019-02-04 17:36
 description: RxJava replay and cache operators for sharing past emissions with new observers.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Multicasting allows to cache values that are shared across multiple Observers.

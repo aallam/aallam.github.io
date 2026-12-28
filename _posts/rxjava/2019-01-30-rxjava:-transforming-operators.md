@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Transforming Operators"
-layout: post
 date: 2019-01-29 23:47
 description: "Master RxJava transforming operators: map, flatMap, concatMap, switchMap, and scan for transforming and flattening emissions."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Transforming operators are a series of operators in an `Observable` chain to transform emissions.

@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Collection Operators"
-layout: post
 date: 2019-01-29 23:47
 description: "RxJava collection operators for gathering emissions into lists, maps, and custom containers."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 It's possible to consider Collection operators as reducing operators since they _consolidate emissions into a single one_. Collection operators will accumulate all emissions into a collection (`List`, `Map`, `Set`…).

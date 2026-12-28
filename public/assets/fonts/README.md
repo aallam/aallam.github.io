@@ -12,7 +12,7 @@ Newsreader and Source Sans 3 are preloaded for above-the-fold text.
 | JetBrains Mono | v24 | [SIL OFL 1.1](jetbrainsmono-OFL.txt) |
 
 The file names record family, version, style, and language subset. Face declarations
-and Unicode ranges are in `_includes/fonts.scss`; weight declarations share the
+and Unicode ranges are in `src/styles/_fonts.scss`; weight declarations share the
 same variable font files rather than duplicating downloads. Newsreader retains
 its optical-size axis. Keep the licenses when updating these assets.
 

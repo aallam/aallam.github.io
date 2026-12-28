@@ -224,14 +224,11 @@ test("Shiki token variables resolve to the baseline light and dark code palette"
 
 test("theme.sass remains the only Sass color literal source", () => {
   const sassRoot = path.join(rootDir, "src", "styles");
-  const allowed = new Set([
-    path.join(sassRoot, "base", "theme.sass"),
-    path.join(sassRoot, "base", "normalize.scss"),
-  ]);
+  const themeFile = path.join(sassRoot, "base", "theme.sass");
   const colorLiteralPattern = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
   const offenders = walkFiles(sassRoot)
     .filter((filePath) => /\.(sass|scss)$/.test(filePath))
-    .filter((filePath) => !allowed.has(filePath))
+    .filter((filePath) => filePath !== themeFile)
     .filter((filePath) => colorLiteralPattern.test(fs.readFileSync(filePath, "utf8")))
     .map((filePath) => path.relative(rootDir, filePath));
 

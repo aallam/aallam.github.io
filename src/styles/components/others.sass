@@ -1,17 +1,10 @@
 @use "../base/variables" as tokens
 
-.evidence
-    background-image: linear-gradient(to bottom, var(--color-highlight-wash), var(--color-highlight-wash))
-    color: var(--color-ink-heading)
-
 .star
     > .url > .title
         width: auto !important
         display: inline
         background-image: linear-gradient(var(--color-highlight-wash), var(--color-highlight-wash))
-
-.twitter-tweet
-    margin: 10px auto
 
 .icon
     display: inline-block
@@ -68,18 +61,6 @@
 
     to
         stroke-dashoffset: 0
-
-.bigger-image
-    min-width: 130%
-    margin: 5rem 0 5rem -15%
-
-    @media #{tokens.$mobile}
-        min-width: 114%
-        margin: 2rem 0 2rem -7%
-
-    @media #{tokens.$tablet}
-        min-width: 114%
-        margin: 2rem 0 2rem -7%
 
 .breaker
     height: 1px

@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Throttling"
-layout: post
 date: 2019-03-19 13:27
 description: RxJava throttling operators for taming rapid event streams.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Unlike `buffer()` and `window()` operators, `throttle()` is an operator that omits emissions when they occur rapidly. 

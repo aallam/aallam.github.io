@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Suppressing Operators"
-layout: post
 date: 2019-01-29 23:47
 description: "RxJava suppressing operators: filter, take, skip, distinct, elementAt for controlling which emissions pass through the chain."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 The operators that will suppress emissions that fail to meet a specified criterion are _Suppressing operators_.

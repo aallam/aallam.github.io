@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Windowing"
-layout: post
 date: 2019-03-19 13:27
 description: RxJava windowing for splitting a stream into smaller Observables.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 The `window()` operator is almost identical to `buffer()`, except that it buffers into other _Observables_ rather than _collections_. This results in an `Observable<Observable<T>>` that emits Observables.

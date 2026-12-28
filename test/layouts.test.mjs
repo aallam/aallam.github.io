@@ -84,6 +84,16 @@ test("navigation, theme toggle, favicon, and asset paths preserve shell markup",
   assert.match(about, /class="about-selfie"[^>]*src="\/assets\/images\/profile\.webp"/);
 });
 
+test("shell icons and metadata use modern HTML conventions", () => {
+  const home = readBuiltRoute("/");
+  const post = readBuiltRoute("/hello-world/");
+
+  assert.doesNotMatch(home, /xlink:href|apple-touch-icon-precomposed|msapplication-/);
+  assert.doesNotMatch(post, /xlink:href/);
+  assert.match(home, /<use href="#icon-bsky"><\/use>/);
+  assert.match(home, /<meta name="twitter:image" content="https:\/\/aallam\.com\/assets\/images\/social-card\.png">/);
+});
+
 test("all page and post route files are emitted", () => {
   const expectedFiles = [
     "index.html",

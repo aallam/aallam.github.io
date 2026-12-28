@@ -1,111 +1,55 @@
 ---
 import { siteConfig } from "../config";
 
+interface SocialLink {
+  title: string;
+  href: string;
+  icon: string;
+  mail?: boolean;
+}
+
 const social = siteConfig.social;
 
-const links = [
-  {
-    title: social.facebook ? `facebook.com/${social.facebook}` : null,
-    href: social.facebook ? `https://facebook.com/${social.facebook}` : null,
-    icon: "icon-facebook",
-  },
-  {
-    title: social.twitter ? `twitter.com/${social.twitter}` : null,
-    href: social.twitter ? `https://twitter.com/${social.twitter}` : null,
-    icon: "icon-twitter",
-  },
-  {
-    title: social.mastodon ?? null,
-    href: social.mastodon ? `https://${social.mastodon}` : null,
-    icon: "icon-mastodon",
-    rel: "me noopener noreferrer",
-  },
-  {
-    title: social.google ? `plus.google.com/+${social.google}` : null,
-    href: social.google ? `https://plus.google.com/+${social.google}` : null,
-    icon: "icon-google",
-  },
-  {
-    title: social.instagram ? `instagram.com/${social.instagram}` : null,
-    href: social.instagram ? `https://instagram.com/${social.instagram}` : null,
-    icon: "icon-instagram",
-  },
-  {
-    title: social.pinterest ? `pinterest.com/${social.pinterest}` : null,
-    href: social.pinterest ? `https://pinterest.com/${social.pinterest}` : null,
-    icon: "icon-pinterest",
-  },
-  {
-    title: social.bsky ? `bsky.app/profile/${social.bsky}` : null,
-    href: social.bsky ? `https://bsky.app/profile/${social.bsky}` : null,
+const links: SocialLink[] = [
+  social.bsky && {
+    title: `bsky.app/profile/${social.bsky}`,
+    href: `https://bsky.app/profile/${social.bsky}`,
     icon: "icon-bsky",
   },
-  {
-    title: social.linkedin ? `linkedin.com/in/${social.linkedin}` : null,
-    href: social.linkedin ? `https://linkedin.com/in/${social.linkedin}?locale=en_US` : null,
+  social.linkedin && {
+    title: `linkedin.com/in/${social.linkedin}`,
+    href: `https://linkedin.com/in/${social.linkedin}?locale=en_US`,
     icon: "icon-linkedin",
   },
-  {
-    title: social.youtube ? `youtube.com/${social.youtube}` : null,
-    href: social.youtube ? `https://youtube.com/${social.youtube}` : null,
-    icon: "icon-youtube",
-  },
-  {
-    title: social.spotify ? `open.spotify.com/user/${social.spotify}` : null,
-    href: social.spotify ? `https://open.spotify.com/user/${social.spotify}` : null,
-    icon: "icon-spotify",
-  },
-  {
-    title: social.github ? `github.com/${social.github}` : null,
-    href: social.github ? `https://github.com/${social.github}` : null,
+  social.github && {
+    title: `github.com/${social.github}`,
+    href: `https://github.com/${social.github}`,
     icon: "icon-github",
   },
-  {
-    title: social.gitlab ? `gitlab.com/${social.gitlab}` : null,
-    href: social.gitlab ? `https://gitlab.com/${social.gitlab}` : null,
-    icon: "icon-gitlab",
-  },
-  {
-    title: social.docker ? `hub.docker.com/u/${social.docker}` : null,
-    href: social.docker ? `https://hub.docker.com/u/${social.docker}/` : null,
-    icon: "icon-docker",
-  },
-  {
-    title: social.medium ? `medium.com/@${social.medium}` : null,
-    href: social.medium ? `https://medium.com/@${social.medium}` : null,
-    icon: "icon-medium",
-  },
-  {
-    title: social.vimeo ? `vimeo.com/${social.vimeo}` : null,
-    href: social.vimeo ? `https://vimeo.com/${social.vimeo}` : null,
-    icon: "icon-vimeo",
-  },
-  {
-    title: social.email ?? null,
-    href: social.email ? `mailto:${social.email}` : null,
+  social.email && {
+    title: social.email,
+    href: `mailto:${social.email}`,
     icon: "icon-mail",
     mail: true,
   },
-];
+].filter((link): link is SocialLink => Boolean(link));
 ---
 
 <div class="social-links">
   {
-    links.map((link) =>
-      link.href ? (
-        <>
-          <a
-            class="link"
-            data-title={link.title}
-            href={link.href}
-            target={link.mail ? undefined : "_blank"}
-            rel={link.mail ? undefined : link.rel ?? "noopener noreferrer"}
-          >
-            <svg class={`icon ${link.icon}`}><use xlink:href={`#${link.icon}`}></use></svg>
-          </a>
-          {" "}
-        </>
-      ) : null,
-    )
+    links.map((link) => (
+      <>
+        <a
+          class="link"
+          data-title={link.title}
+          href={link.href}
+          target={link.mail ? undefined : "_blank"}
+          rel={link.mail ? undefined : "noopener noreferrer"}
+        >
+          <svg class={`icon ${link.icon}`}><use href={`#${link.icon}`} /></svg>
+        </a>
+        {" "}
+      </>
+    ))
   }
 </div>

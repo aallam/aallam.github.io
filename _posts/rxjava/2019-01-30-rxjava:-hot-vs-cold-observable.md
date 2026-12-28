@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Hot vs Cold Observable"
-layout: post
 date: 2019-01-29 23:47
 description: "Hot vs. cold Observables in RxJava, when each emits, and when to use them."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Observables  can be **cold** or **hot**, which defines how they behave when there are multiple Observers.

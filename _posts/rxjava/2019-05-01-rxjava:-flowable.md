@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Flowable"
-layout: post
 date: 2019-05-01 14:18
 description: RxJava Flowable and backpressure-aware streams.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 The `Flowable` is a variant of the `Observable` with backpressure capabilities, that tells the source to emit at a pace specified by the downstream operations.

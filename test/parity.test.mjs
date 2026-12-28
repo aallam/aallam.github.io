@@ -93,6 +93,14 @@ test("static asset inventory matches the Jekyll baseline plus CNAME", () => {
   assert.deepEqual(actualAssetFiles, expectedAssetFiles);
 });
 
+test("static robots.txt is served without Jekyll front matter or Liquid", () => {
+  const robots = fs.readFileSync(path.join(distDir, "robots.txt"), "utf8");
+
+  assert.doesNotMatch(robots, /^---|\{\{|\{%/);
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Sitemap: https:\/\/aallam\.com\/sitemap\.xml$/m);
+});
+
 test("feeds and sitemap entries match the Jekyll fixture", () => {
   const feed = fs.readFileSync(path.join(distDir, "feed.xml"), "utf8");
   const gsocFeed = fs.readFileSync(path.join(distDir, "feed-gsoc.xml"), "utf8");

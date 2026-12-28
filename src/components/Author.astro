@@ -13,10 +13,9 @@ const shareText = `${post.title} ${shareUrl}`;
 const encodedShareText = encodeShareQueryValue(shareText);
 const encodedShareUrl = encodeShareQueryValue(shareUrl);
 const profileSrc = siteConfig.externalImage ? siteConfig.picture : withBase(siteConfig.picture);
-const sectionClass = siteConfig.disqus === false ? "author no-disqus" : "author";
 ---
 
-<section class={sectionClass}>
+<section class="author">
   <div class="identity">
     <div class="toleft">
       <img class="selfie" width="320" height="320" loading="lazy" src={profileSrc} alt={siteConfig.name} />
@@ -30,15 +29,15 @@ const sectionClass = siteConfig.disqus === false ? "author no-disqus" : "author"
 
   <div class="share">
     <a class="share-bluesky" href={`https://bsky.app/intent/compose?text=${encodedShareText}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky" title="Share on Bluesky">
-      <svg class="icon icon-bsky"><use xlink:href="#icon-bsky"></use></svg>
+      <svg class="icon icon-bsky"><use href="#icon-bsky" /></svg>
     </a>
 
     <a class="share-x" href={`https://x.com/intent/tweet?text=${encodedShareText}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X">
-      <svg class="icon icon-x"><use xlink:href="#icon-x"></use></svg>
+      <svg class="icon icon-x"><use href="#icon-x" /></svg>
     </a>
 
     <a class="share-linkedin" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn">
-      <svg class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg>
+      <svg class="icon icon-linkedin"><use href="#icon-linkedin" /></svg>
     </a>
   </div>
 </section>

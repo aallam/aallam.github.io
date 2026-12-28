@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Recovery Operators"
-layout: post
 date: 2019-01-29 23:47
 description: RxJava recovery operators for handling errors without breaking the stream.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Sometimes,  intercepting exceptions before they get to the `Observer` and attempt some form of recovery is wanted. It’s not always possible to suppress the error and expect emissions to resume, but it’s possible to attempt re-subscribing or switch to an alternate source `Observable`.

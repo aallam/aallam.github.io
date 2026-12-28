@@ -1,13 +1,11 @@
 ---
 title: "JVM Architecture"
-layout: post
 date: 2019-08-08 16:16
 description: "Overview of Java 8 JVM architecture: class loading, runtime data areas, execution, JIT compilation, garbage collection, and JNI in HotSpot."
-tag:
+tags:
 - Java
 - JVM
 blog: true
-jemoji:
 ---
 
 I wrote this article while learning how the JVM works. It describes the Java 8 JVM specification and the Java 8 HotSpot implementation; other JVMs can make different implementation choices. Java source files become portable bytecode when `javac` compiles them. A JVM loads the resulting `.class` files and executes their instructions. HotSpot can interpret bytecode or compile frequently used code into native machine code.

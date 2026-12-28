@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Subscriber"
-layout: post
 date: 2019-05-01 14:18
 description: RxJava Subscriber, Subscription, and request-based backpressure control.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 To consume emissions, `Flowable` uses a `Subscriber` instead of an `Observer`, and return a `Subscription` instead of a `Disposable`.

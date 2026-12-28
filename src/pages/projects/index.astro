@@ -22,7 +22,6 @@ const projects = visiblePosts(allPosts).filter((post) => post.projects);
         <div class={`item ${post.star === true ? "star" : ""}`}>
           <a class="url" href={withBase(post.url)}>
             <time class="date" datetime={formatIsoDate(post.date)}>{formatPostDate(post.date, "short")}</time>
-            {post.jemoji}
             <h3 class="title">{post.title}</h3>
           </a>
         </div>

@@ -1,11 +1,10 @@
-/** Raw singular/plural tag fields accepted from legacy post front matter. */
+/** Raw post front matter tag fields. */
 export interface PostTagFields {
-  tag?: unknown;
   tags?: unknown;
 }
 
 /**
- * Normalize a legacy front matter tag value into a string list.
+ * Normalize a front matter tag value into a string list.
  *
  * @param value A string, string array, or missing value.
  * @returns A string array preserving input order.
@@ -23,12 +22,11 @@ export function normalizeTagValue(value: unknown): string[] {
 }
 
 /**
- * Combine legacy `tag` and `tags` front matter fields into one ordered, deduplicated list.
+ * Normalize the `tags` front matter field into an ordered, deduplicated list.
  *
  * @param fields Front matter tag fields.
  * @returns Normalized tag names.
  */
 export function normalizePostTags(fields: PostTagFields): string[] {
-  const combined = [...normalizeTagValue(fields.tag), ...normalizeTagValue(fields.tags)];
-  return Array.from(new Set(combined));
+  return Array.from(new Set(normalizeTagValue(fields.tags)));
 }

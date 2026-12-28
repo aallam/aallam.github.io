@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Action Operators"
-layout: post
 date: 2019-01-29 23:47
 description: RxJava action operators for logging, debugging, and inspecting stream lifecycles.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Action operators _(doOn)_ are helpful operators that can assist in debugging and getting visibility into an `Observable` chain.

@@ -92,21 +92,31 @@ test("invalid front matter dates fail with the source path", () => {
   );
 });
 
-test("tag normalization supports singular tag arrays and missing tags", () => {
-  assert.deepEqual(normalizePostTags({ tag: ["Java", "JVM"] }), ["Java", "JVM"]);
+test("tag normalization supports tags arrays, strings, missing values, and duplicates", () => {
   assert.deepEqual(normalizePostTags({ tags: ["Java", "JVM"] }), ["Java", "JVM"]);
-  assert.deepEqual(normalizePostTags({ tag: "TLA+" }), ["TLA+"]);
+  assert.deepEqual(normalizePostTags({ tags: "TLA+" }), ["TLA+"]);
   assert.deepEqual(normalizePostTags({}), []);
-  assert.deepEqual(normalizePostTags({ tag: ["Java"], tags: ["Java", "Kotlin"] }), ["Java", "Kotlin"]);
+  assert.deepEqual(normalizePostTags({ tags: ["Java", "Java", "Kotlin"] }), ["Java", "Kotlin"]);
   assert.deepEqual(normalizeTagValue("Configuration"), ["Configuration"]);
   assert.deepEqual(normalizeTagValue(["Configuration", "Kubernetes"]), ["Configuration", "Kubernetes"]);
 });
 
+test("post front matter omits legacy Jekyll-only fields", () => {
+  for (const [sourceKey, post] of Object.entries(fixture.postRoutes)) {
+    const parsed = parsePostSource(fs.readFileSync(path.join(rootDir, post.sourcePath), "utf8"));
+
+    assert.ok(Array.isArray(parsed.data.tags), `${sourceKey} should declare tags as a list`);
+    assert.equal("layout" in parsed.data, false, `${sourceKey} should omit layout`);
+    assert.equal("tag" in parsed.data, false, `${sourceKey} should use tags`);
+    assert.equal("jemoji" in parsed.data, false, `${sourceKey} should omit jemoji`);
+  }
+});
+
 test("parsePostSource extracts front matter and preserves the body", () => {
-  const source = "---\ntitle: Example\ntag:\n- Java\n---\nBody\n";
+  const source = "---\ntitle: Example\ntags:\n- Java\n---\nBody\n";
   const parsed = parsePostSource(source);
 
-  assert.deepEqual(parsed.data, { title: "Example", tag: ["Java"] });
+  assert.deepEqual(parsed.data, { title: "Example", tags: ["Java"] });
   assert.equal(parsed.body, "Body\n");
 });
 

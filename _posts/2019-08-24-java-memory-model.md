@@ -1,13 +1,11 @@
 ---
 title: "Java Memory Model"
-layout: post
 date: 2019-08-24 14:42
 description: "Deep dive into Java Memory Model covering sequential consistency, happens-before relationships, volatile, synchronized, and concurrency optimization patterns."
-tag:
+tags:
 - Java
 - JVM
 blog: true
-jemoji:
 ---
 
 When two threads access the same variable, the order in which one thread sees the other’s changes matters. Without the right synchronization, a thread can observe surprising values, even if each thread’s code looks straightforward.

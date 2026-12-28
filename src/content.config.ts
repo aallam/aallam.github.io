@@ -20,12 +20,10 @@ const blog = defineCollection({
     .object({
       title: z.string(),
       description: z.string().default(""),
-      layout: optionalString,
       date: z
         .union([z.string(), z.date()])
         .nullish()
         .transform((value) => value ?? undefined),
-      tag: rawStringList,
       tags: rawStringList,
       category: rawStringList,
       image: optionalString,
@@ -38,7 +36,6 @@ const blog = defineCollection({
       series: optionalString,
       mermaid: flag,
       headerImage: flag,
-      jemoji: optionalString,
       permalink: optionalString,
     })
     .catchall(z.unknown()),

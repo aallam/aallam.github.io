@@ -1,14 +1,12 @@
 ---
 title: "API Design Lessons from Building Libraries"
-layout: post
 date: 2026-05-09 10:00
 description: "What building public libraries and SDKs taught me about binary compatibility, choosing defaults, and giving callers control."
-tag:
+tags:
 - Libraries
 - Open Source
 - Software Engineering
 blog: true
-jemoji:
 ---
 
 Building public libraries and SDKs has made me think twice about adding even one optional parameter.

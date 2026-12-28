@@ -1,10 +1,9 @@
 ---
 title: "Debconf in Debian Packages"
-layout: post
 date: 2016-07-10 03:09
 description: "Learn how to use debconf to ask users questions during Debian package installation and handle multilingual support with po-debconf."
 image: /assets/images/blog/debconf.png
-tag:
+tags:
 - Debian
 - GSoC
 blog: true

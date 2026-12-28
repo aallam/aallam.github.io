@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Transformers"
-layout: post
 date: 2019-05-02 18:21
 description: RxJava transformers for packaging reusable operator chains.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 RxJava provides the possibility to reuse pieces of `Observable` or `Flowable` chains and combine these operators into a new operator. using `ObservableTransformer` and `FlowableTransformer`.

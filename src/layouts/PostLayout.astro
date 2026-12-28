@@ -7,7 +7,6 @@ import { withBase } from "../lib/urls";
 import { siteConfig } from "../config";
 import { seoForPost } from "../lib/seo";
 import Author from "../components/Author.astro";
-import Disqus from "../components/Disqus.astro";
 import ReadTime from "../components/ReadTime.astro";
 import RelatedPosts from "../components/RelatedPosts.astro";
 import PageLayout from "./PageLayout.astro";
@@ -82,6 +81,4 @@ const seo = seoForPost(post);
   </nav>
 
   {siteConfig.showAuthor && <Author post={post} />}
-
-  {siteConfig.disqus && <Disqus />}
 </PageLayout>

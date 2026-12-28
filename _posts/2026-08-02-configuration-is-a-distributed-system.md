@@ -1,18 +1,16 @@
 ---
 title: "The Secret Exists. The Worker Still Fails."
-layout: post
 date: 2026-08-02 12:00
 description: "A worked example of a Kubernetes worker that fails despite a valid Secret: follow the value, find the startup check, and fix the right process."
 permalink: /configuration-is-a-distributed-system/
 mermaid: true
-tag:
+tags:
 - Configuration
 - Kubernetes
 - Reliability
 blog: true
 unlisted: true
 noindex: true
-jemoji:
 ---
 
 Suppose an application runs as a web service and a background worker. Both use the same container image, with different startup commands. A new release lets the web service sign outgoing events using `EVENT_SIGNING_KEY`.

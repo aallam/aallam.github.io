@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Subjects"
-layout: post
 date: 2019-02-04 17:38
 description: RxJava Subjects for multicasting events with PublishSubject and related types.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 _Erik Meijer_, the creator of ReactiveX, describes Subjects as the "_mutable variables of reactive programming_" . Subjects are both an `Observer` and an `Observable` acting as a _proxy multicasting_ device (like an event bus) .

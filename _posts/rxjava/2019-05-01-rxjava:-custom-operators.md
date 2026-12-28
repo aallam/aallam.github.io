@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Custom Operators"
-layout: post
 date: 2019-05-02 18:21
 description: Build custom RxJava operators when the standard toolbox is not enough.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Creating custom operators is the last resort when existing operators and/or transformers can’t do (or can’t easily do) a specific task. 

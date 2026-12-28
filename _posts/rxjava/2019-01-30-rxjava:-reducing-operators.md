@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Reducing Operators"
-layout: post
 date: 2019-01-29 23:47
 description: "RxJava reducing operators for collapsing many emissions into one result."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Sometimes, it’s useful to take a series of emissions and consolidate them into a single emission (usually `Single`).  

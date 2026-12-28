@@ -25,20 +25,17 @@ function sassFiles() {
 }
 
 test("theme colors are defined only in the theme token source", () => {
-  const allowedLiteralFiles = new Set([
-    path.join(sassRoot, "base", "theme.sass"),
-    path.join(sassRoot, "base", "normalize.scss"),
-  ]);
+  const themeFile = path.join(sassRoot, "base", "theme.sass");
   const colorLiteralPattern = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
   const offenders = sassFiles()
-    .filter((filePath) => !allowedLiteralFiles.has(filePath))
+    .filter((filePath) => filePath !== themeFile)
     .filter((filePath) => colorLiteralPattern.test(fs.readFileSync(filePath, "utf8")))
     .map((filePath) => path.relative(rootDir, filePath));
 
   assert.deepEqual(
     offenders,
     [],
-    `expected color literals only in theme.sass or normalize.scss, found: ${offenders.join(", ")}`,
+    `expected color literals only in theme.sass, found: ${offenders.join(", ")}`,
   );
 });
 

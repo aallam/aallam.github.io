@@ -1,17 +1,15 @@
 ---
 title: "Code execution for MCP"
-layout: post
 date: 2026-04-12 12:10
 description: "Why code execution helps AI agents using MCP scale beyond direct tool loops, and how execbox keeps capability and runtime boundaries explicit."
 mermaid: true
-tag:
+tags:
 - MCP
 - AI Agents
 - Architecture
 blog: true
 unlisted: true
 noindex: true
-jemoji:
 ---
 
 There is a useful shift happening in agent systems that use MCP: instead of asking the model to call one tool at a time, let it write small programs that call tools inside a controlled execution environment.

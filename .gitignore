@@ -1,4 +1,5 @@
 .DS_Store
+PRODUCT.md
 node_modules
 .npm-debug.log
 npm-debug.log

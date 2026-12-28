@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Switching"
-layout: post
 date: 2019-03-19 13:27
 description: RxJava switchMap and switching patterns for cancelling stale work.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 `switchMap()` is an operator like `flatMap()` but with an important difference: it will emit from the **latest** `Observable` derived from the _latest emission_ and _dispose of any previous_ Observables that were processing. In other words, it allows to _cancel an emitting_ `Observable` _and switch to a new one_. This can be really useful to prevent stale or redundant processing. 

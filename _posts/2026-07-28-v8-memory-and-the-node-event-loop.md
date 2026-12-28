@@ -1,16 +1,14 @@
 ---
 title: "V8 Memory and the Node Event Loop"
-layout: post
 date: 2026-07-28 00:10
 description: "Why a Node.js callback can run late even when the file is ready. Explore V8 garbage collection and the event loop with two interactive guides."
-tag:
+tags:
 - V8
 - Node.js
 - Garbage Collection
 - Event Loop
 blog: true
 archived: true
-jemoji:
 ---
 
 Suppose I call `fs.readFile` and its callback runs 100 ms later. How much of that time did Node spend reading the file?

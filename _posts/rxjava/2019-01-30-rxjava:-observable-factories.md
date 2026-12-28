@@ -1,16 +1,14 @@
 ---
 title: "RxJava: (More) Observable Factories"
-layout: post
 date: 2019-01-29 23:47
 description: "Advanced RxJava Observable factories: range, interval, timer, defer, fromCallable, and empty for various emission patterns."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 There are the classic factories: `Observable.create()`, `Observable.just()` and `Observable.fromIterable()`.

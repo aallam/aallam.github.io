@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Observable & Observer"
-layout: post
 date: 2019-01-29 23:47
 description: "RxJava Observable and Observer basics, from creation operators to subscription flow."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 ## Observable

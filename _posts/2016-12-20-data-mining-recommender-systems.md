@@ -1,13 +1,11 @@
 ---
 title: "Data Mining : Recommender Systems"
-layout: post
 date: 2016-12-20 18:10
 description: "Introduction to recommender systems in data mining: collaborative filtering, content-based filtering, and hybrid approaches explained."
 image: /assets/images/blog/datamining.png
-tag:
+tags:
 - Data Mining
 blog: true
-jemoji:
 archived: true
 ---
 

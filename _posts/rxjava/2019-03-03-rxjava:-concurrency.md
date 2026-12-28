@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Concurrency"
-layout: post
 date: 2019-03-03 23:55
 description: "RxJava concurrency with subscribeOn, observeOn, and Schedulers."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 **Concurrency** is handling multiple tasks being in progress at the same time, but not necessarily simultaneously.

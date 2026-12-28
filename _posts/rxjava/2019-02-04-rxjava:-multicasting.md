@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Multicasting"
-layout: post
 date: 2019-02-04 17:36
 description: RxJava multicasting with ConnectableObservable to share one source across observers.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Multicasting is helpful to prevent redundant work being done by multiple Observers, but instead makes all Observers subscribe to a single stream.

@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Combining Observables"
-layout: post
 date: 2019-01-29 23:47
 description: RxJava operators for combining streams with merge, concat, zip, and combineLatest.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 ## Merging

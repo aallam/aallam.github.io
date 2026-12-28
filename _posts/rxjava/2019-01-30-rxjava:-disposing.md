@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Disposing"
-layout: post
 date: 2019-01-29 23:47
 description: "How RxJava Disposables stop work, release resources, and prevent leaks."
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 The `Disposable` is a link between an `Observable` and an active `Observer`, calling its `dispose()` method stops the emissions and dispose of all resources used for that `Observer`:

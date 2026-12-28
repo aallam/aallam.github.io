@@ -29,7 +29,6 @@ export interface LegacyPost {
   hasCodeBlock: boolean;
   readingTimeMinutes: number;
   headerImage: boolean;
-  jemoji?: string;
   body: string;
 }
 
@@ -72,7 +71,6 @@ export async function getAllPosts(): Promise<LegacyPost[]> {
       hasCodeBlock: hasPreformattedContent(body),
       readingTimeMinutes: readingTimeMinutes(body),
       headerImage: data.headerImage,
-      jemoji: data.jemoji,
       body,
     };
   });

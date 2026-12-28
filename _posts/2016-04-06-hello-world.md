@@ -1,9 +1,8 @@
 ---
 title: Hello World!
 description: The first post of the website/blog
-layout: post
 category: [General] 
-tag: 
+tags:
 - jekyll
 - git
 blog: true 

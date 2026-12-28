@@ -1,13 +1,11 @@
 ---
 title: "Finding a Race Condition with TLA+"
-layout: post
 description: "A workspace switches to French, then reads English again. A small TLA+ model shows how a delayed cache fill can bring back an old setting."
-tag:
+tags:
 - TLA+
 - Caching
 - Concurrency
 blog: true
-jemoji:
 ---
 
 Imagine you change a workspace’s default language from English to French. You read the configuration back and get French. You read it again and get English. Nobody changed it back.

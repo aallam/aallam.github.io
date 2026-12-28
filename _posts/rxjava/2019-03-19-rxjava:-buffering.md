@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Buffering"
-layout: post
 date: 2019-03-19 13:27
 description: RxJava buffering strategies for batching emissions by size, time, or skips.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 It is common to run into situations where an `Observable` is producing emissions faster than an `Observer` can consume them.  The ideal way to handle this is to leverage backpressure using `Flowable` instead of `Observable`. However, it’s not always possible to do so ! Thankfully, there are some other techniques to achieve this, and one of them: **Buffering** !

@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Parallelisation"
-layout: post
 date: 2019-03-04 00:06
 description: RxJava parallelization patterns with flatMap and Schedulers.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 Let’s define **parallelism** as processing multiple emissions at a time for a given `Observable`. 

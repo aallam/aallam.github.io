@@ -1,16 +1,14 @@
 ---
 title: "Reactive Programming with RxJava"
-layout: post
 date: 2019-01-29 23:06
 description: "Introduction to RxJava and reactive programming. Learn the fundamentals of ReactiveX for building asynchronous, event-based applications in Java."
 image: /assets/images/blog/reactivex.png
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
-jemoji:
 ---
 
 > **Update note:** I wrote this series for RxJava 2.x in 2019. RxJava 3.x changed some APIs. See the [RxJava 3.x migration guide](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-3.0) when using that version.

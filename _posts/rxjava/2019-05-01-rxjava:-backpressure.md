@@ -1,16 +1,14 @@
 ---
 title: "RxJava: Backpressure"
-layout: post
 date: 2019-05-01 14:18
 description: RxJava backpressure basics for balancing fast producers and slow consumers.
-tag:
+tags:
 - ReactiveX
 - RxJava
 - Java
 - Kotlin
 blog: true
 archived: true
-jemoji:
 ---
 
 In a reactive world, there is the case where a source is producing emissions _faster_ than the downstream can _process_ them. A solution of such case is to proactively make _the source slow down_ in the first place and emit at a pace that agrees with the downstream operations. This is known as **backpressure** or flow control. 

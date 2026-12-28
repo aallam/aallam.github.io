@@ -1,10 +1,9 @@
 ---
 title: "Asynchronous Programming with Kotlin"
-layout: post
 date: 2019-06-05 21:06
 description: "Understanding asynchrony, concurrency, and parallelism in Kotlin. Learn how coroutines solve async programming challenges with cooperative multitasking."
 image: /assets/images/blog/intro_coroutines_request.png
-tag:
+tags:
 - Kotlin
 - Coroutines
 - Asynchrony
