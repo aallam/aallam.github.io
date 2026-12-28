@@ -74,6 +74,14 @@ test("animated helpers respect reduced-motion preferences", () => {
   );
 });
 
+test("article author and footer share a single divider rule", () => {
+  const author = readFile(path.join("src", "styles", "components", "author.sass"));
+  const footer = readFile(path.join("src", "styles", "components", "footer.sass"));
+
+  assert.doesNotMatch(author, /^\s*border-bottom:/m);
+  assert.match(footer, /\.author\s*\+\s*\.footer-main\s*\n\s*margin-top:\s*0/);
+});
+
 test("compiled CSS includes a dedicated print stylesheet for content pages", () => {
   const html = readBuiltFile(path.join("code-execution-for-mcp", "index.html"));
   const printCss = html.slice(html.indexOf("@media print{"));
