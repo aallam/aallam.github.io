@@ -1,0 +1,80 @@
+.theme-toggle {
+    position: absolute;
+    top: 2.6rem;
+    right: 2.8rem;
+    z-index: 101;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-ink-meta);
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-ink-heading);
+        background: var(--color-control-hover);
+    }
+
+    & .theme-toggle-icon {
+        display: block;
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+
+    & .theme-toggle-icon--sun {
+        display: none;
+    }
+}
+
+html[data-theme="dark"] .theme-toggle {
+    & .theme-toggle-icon--moon {
+        display: none;
+    }
+
+    & .theme-toggle-icon--sun {
+        display: block;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .theme-toggle {
+        & .theme-toggle-icon--moon {
+            display: none;
+        }
+
+        & .theme-toggle-icon--sun {
+            display: block;
+        }
+    }
+}
+
+@media only screen and (min-width: 400px) and (max-width: 1050px) {
+    .theme-toggle {
+        top: 2.1rem;
+        right: 2.2rem;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .theme-toggle {
+        top: 1.6rem;
+        right: 1.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
+}

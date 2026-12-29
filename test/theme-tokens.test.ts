@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const rootDir = process.cwd();
-const sassRoot = path.join(rootDir, "src", "styles");
+const stylesRoot = path.join(rootDir, "src", "styles");
 
 function walkFiles(dirPath: string): string[] {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
@@ -20,14 +20,14 @@ function walkFiles(dirPath: string): string[] {
   });
 }
 
-function sassFiles(): string[] {
-  return walkFiles(sassRoot).filter((filePath) => /\.(sass|scss)$/.test(filePath));
+function styleFiles(): string[] {
+  return walkFiles(stylesRoot).filter((filePath) => /\.css$/.test(filePath));
 }
 
 test("theme colors are defined only in the theme token source", () => {
-  const themeFile = path.join(sassRoot, "base", "theme.sass");
+  const themeFile = path.join(stylesRoot, "base", "theme.css");
   const colorLiteralPattern = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
-  const offenders = sassFiles()
+  const offenders = styleFiles()
     .filter((filePath) => filePath !== themeFile)
     .filter((filePath) => colorLiteralPattern.test(fs.readFileSync(filePath, "utf8")))
     .map((filePath) => path.relative(rootDir, filePath));
@@ -35,7 +35,7 @@ test("theme colors are defined only in the theme token source", () => {
   assert.deepEqual(
     offenders,
     [],
-    `expected color literals only in theme.sass, found: ${offenders.join(", ")}`,
+    `expected color literals only in theme.css, found: ${offenders.join(", ")}`,
   );
 });
 
@@ -78,7 +78,7 @@ test("static article diagrams are inline SVG includes", () => {
 });
 
 test("Mermaid styles use runtime Mermaid tokens", () => {
-  const postStyles = fs.readFileSync(path.join(rootDir, "src", "styles", "pages", "post.sass"), "utf8");
+  const postStyles = fs.readFileSync(path.join(rootDir, "src", "styles", "pages", "post.css"), "utf8");
 
   for (const className of ["model", "catalog", "tool", "working", "stored", "broken"]) {
     assert.match(postStyles, new RegExp(`\\.${className}\\b`), `expected a style for .${className}`);
@@ -99,15 +99,15 @@ test("post-authored inline colors use runtime tokens", () => {
   assert.match(post, /<summary[^>]*color:\s*var\(--color-accent\)/);
 });
 
-test("Sass styles do not use compile-time color tokens", () => {
+test("styles do not use compile-time color tokens", () => {
   const colorTokenPattern = /\$color-[\w-]+/;
-  const offenders = sassFiles()
+  const offenders = styleFiles()
     .filter((filePath) => colorTokenPattern.test(fs.readFileSync(filePath, "utf8")))
     .map((filePath) => path.relative(rootDir, filePath));
 
   assert.deepEqual(
     offenders,
     [],
-    `expected runtime custom properties instead of Sass color variables, found: ${offenders.join(", ")}`,
+    `expected runtime custom properties instead of compile-time color variables, found: ${offenders.join(", ")}`,
   );
 });

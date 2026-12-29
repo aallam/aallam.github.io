@@ -121,7 +121,7 @@ components:
 
 The site is quiet and editorial: expressive serif headings, restrained navigation, and room to read. Newsreader gives titles their character; Source Sans 3 carries the explanations and interface labels. Components feel refined and restrained.
 
-Hierarchy comes from type, spacing, and fine rules. Indigo marks interactions, small uppercase labels support scanning, and ordinary surfaces stay flat. Implementation sources are `src/styles/base/theme.sass`, `src/styles/base/variables.sass`, `src/styles/base/general.sass`, the component and page styles in `src/styles/`, and `src/layouts/BaseLayout.astro`.
+Hierarchy comes from type, spacing, and fine rules. Indigo marks interactions, small uppercase labels support scanning, and ordinary surfaces stay flat. Implementation sources are `src/styles/base/theme.css`, `src/styles/base/variables.css`, `src/styles/base/general.css`, the component and page styles in `src/styles/`, and `src/layouts/BaseLayout.astro`.
 
 **Key Characteristics:**
 
@@ -153,7 +153,7 @@ The `status-*` colors belong to archived/unlisted badges. Syntax highlighting, M
 
 The site follows the operating system color scheme by default. The optional dark theme uses a warm charcoal canvas. A stored `light` or `dark` value on `data-theme` pins an explicit override; an absent attribute means the page follows the system. The small icon toggle in the upper right switches away from the rendered theme and removes the stored override when the target matches the current system preference.
 
-All runtime color values live as semantic custom properties in `src/styles/base/theme.sass`. Light values are on `:root`; dark overrides apply for an explicit dark override and for the system dark preference when no explicit light override exists, inside `@media screen`. Print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
+All runtime color values live as semantic custom properties in `src/styles/base/theme.css`. Light values are on `:root`; dark overrides apply for an explicit dark override and for the system dark preference when no explicit light override exists, inside `@media screen`. Print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -262,7 +262,7 @@ Navigation transitions run for 180ms; article rows and portrait interactions use
 - **Do** keep navigation selection visible and article links recognizable without hover.
 - **Do** retain keyboard focus indicators and the reduced-motion guard on the header entrance.
 - **Do** keep code, status, alerts, and diagrams semantically distinct from the general accent.
-- **Do** add or change runtime colors in `src/styles/base/theme.sass` and consume them through semantic custom properties.
+- **Do** add or change runtime colors in `src/styles/base/theme.css` and consume them through semantic custom properties.
 - **Do** default to the operating system color scheme and let the toggle store only an explicit light or dark override.
 
 ### Don't:

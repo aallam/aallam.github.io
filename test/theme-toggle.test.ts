@@ -415,7 +415,7 @@ test("built pages initialize the theme before styles and hide the toggle until r
   assert.equal((button.match(/<svg\b/g) ?? []).length, 2, "expected both theme icons");
   assert.match(html, /<script type="module">[\s\S]*themechange/);
   assert.doesNotMatch(html, /\/assets\/js\//);
-  assert.match(html, /\.theme-toggle\[hidden\]\{display:none\}/);
+  assert.match(html, /(?:\.theme-toggle\[hidden\]\{display:none\}|\.theme-toggle\{[^{}]*&\[hidden\]\{display:none\})/);
   assert.match(html, /\.theme-toggle\{display:none\s*!important\}/);
 });
 

@@ -65,7 +65,7 @@ test("machine-readable dates use ISO format", () => {
 });
 
 test("animated helpers respect reduced-motion preferences", () => {
-  const helpers = readFile(path.join("src", "styles", "base", "helpers.sass"));
+  const helpers = readFile(path.join("src", "styles", "base", "helpers.css"));
 
   assert.match(
     helpers,
@@ -75,7 +75,7 @@ test("animated helpers respect reduced-motion preferences", () => {
 });
 
 test("article rows use focus-visible instead of persistent focus-within highlighting", () => {
-  for (const file of ["home-blog-projects.sass", "tags.sass"]) {
+  for (const file of ["home-blog-projects.css", "tags.css"]) {
     const styles = readFile(path.join("src", "styles", "pages", file));
 
     assert.doesNotMatch(styles, /:focus-within/);
@@ -84,11 +84,11 @@ test("article rows use focus-visible instead of persistent focus-within highligh
 });
 
 test("article author and footer share a single divider rule", () => {
-  const author = readFile(path.join("src", "styles", "components", "author.sass"));
-  const footer = readFile(path.join("src", "styles", "components", "footer.sass"));
+  const author = readFile(path.join("src", "styles", "components", "author.css"));
+  const footer = readFile(path.join("src", "styles", "components", "footer.css"));
 
   assert.doesNotMatch(author, /^\s*border-bottom:/m);
-  assert.match(footer, /\.author\s*\+\s*\.footer-main\s*\n\s*margin-top:\s*0/);
+  assert.match(footer, /\.author\s*\+\s*\.footer-main\s*\{[^}]*margin-top:\s*0/);
 });
 
 test("compiled CSS includes a dedicated print stylesheet for content pages", () => {
@@ -105,7 +105,7 @@ test("compiled CSS includes a dedicated print stylesheet for content pages", () 
 });
 
 test("syntax highlighting uses CSS custom properties instead of hardcoded colors", () => {
-  const syntax = readFile(path.join("src", "styles", "base", "syntax.sass"));
+  const syntax = readFile(path.join("src", "styles", "base", "syntax.css"));
   const shikiTheme = readFile(path.join("src", "lib", "shiki", "theme.ts"));
 
   assert.match(syntax, /var\(--color-/, "expected syntax styles to read runtime custom properties");
@@ -121,13 +121,13 @@ test("syntax highlighting uses CSS custom properties instead of hardcoded colors
   );
 });
 
-test("Sass source uses semantic design tokens", () => {
-  const sassFiles = walkFiles(path.join(rootDir, "src", "styles"));
-  const greekTokenPattern = /tokens\.\$(alpha|beta|gama|delta|epsilon|prose)\b/;
+test("stylesheets contain no Sass syntax or compile-time tokens", () => {
+  const styleFiles = walkFiles(path.join(rootDir, "src", "styles"));
+  const sassSyntaxPattern = /tokens\.\$|\$[a-z][\w-]*\s*:|@use\b|@forward\b|@mixin\b|@include\b|#\{/;
 
-  const offenders = sassFiles
-    .filter((filePath) => /\.(sass|scss)$/.test(filePath))
-    .filter((filePath) => greekTokenPattern.test(fs.readFileSync(filePath, "utf8")))
+  const offenders = styleFiles
+    .filter((filePath) => /\.css$/.test(filePath))
+    .filter((filePath) => sassSyntaxPattern.test(fs.readFileSync(filePath, "utf8")))
     .map((filePath) => path.relative(rootDir, filePath));
 
   assert.deepEqual(

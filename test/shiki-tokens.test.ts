@@ -13,7 +13,7 @@ const fixture = readSiteContractFixture(rootDir);
 const tlaGrammar = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src", "lib", "shiki", "tla.tmLanguage.json"), "utf8"),
 ) as LanguageRegistration;
-const themeSource = fs.readFileSync(path.join(rootDir, "src", "styles", "base", "theme.sass"), "utf8");
+const themeSource = fs.readFileSync(path.join(rootDir, "src", "styles", "base", "theme.css"), "utf8");
 const homeHtml = fs.readFileSync(path.join(rootDir, "dist", "index.html"), "utf8");
 
 function walkFiles(dirPath: string): string[] {
@@ -207,16 +207,16 @@ test("Shiki token variables resolve to the baseline light and dark code palette"
   );
   assert.ok(usedVariables.size > 0);
   for (const variable of usedVariables) {
-    assert.match(themeSource, new RegExp(`${variable}:`), `${variable} should be defined in theme.sass`);
+    assert.match(themeSource, new RegExp(`${variable}:`), `${variable} should be defined in theme.css`);
   }
 });
 
-test("theme.sass remains the only Sass color literal source", () => {
-  const sassRoot = path.join(rootDir, "src", "styles");
-  const themeFile = path.join(sassRoot, "base", "theme.sass");
+test("theme.css remains the only color literal source", () => {
+  const stylesRoot = path.join(rootDir, "src", "styles");
+  const themeFile = path.join(stylesRoot, "base", "theme.css");
   const colorLiteralPattern = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
-  const offenders = walkFiles(sassRoot)
-    .filter((filePath) => /\.(sass|scss)$/.test(filePath))
+  const offenders = walkFiles(stylesRoot)
+    .filter((filePath) => /\.css$/.test(filePath))
     .filter((filePath) => filePath !== themeFile)
     .filter((filePath) => colorLiteralPattern.test(fs.readFileSync(filePath, "utf8")))
     .map((filePath) => path.relative(rootDir, filePath));

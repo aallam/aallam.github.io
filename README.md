@@ -1,6 +1,6 @@
 ## [aallam.com](https://aallam.com)
 
-Personal website, built with [Astro](https://astro.build) and TypeScript. Markdown articles live in `src/content/blog/`, and the design system uses Sass with an editorial theme.
+Personal website, built with [Astro](https://astro.build) and TypeScript. Markdown articles live in `src/content/blog/`, and the design system uses modern CSS with custom properties and an editorial theme.
 
 Requirements: Node 24 and `rsvg-convert` from librsvg for generated post title cards.
 

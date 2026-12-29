@@ -1,0 +1,128 @@
+.page {
+  margin-top: 125px;
+
+  & > h1 {
+    text-align: center;
+    margin: 0 auto 6rem;
+    max-width: 11ch;
+    font-size: 6.2rem;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+
+    @media only screen and (max-width: 400px) {
+      font-size: 4.8rem;
+    }
+  }
+}
+
+.page:not(.home) {
+  font-family: var(--font-reading);
+  font-size: 2rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+
+  @media only screen and (max-width: 400px) {
+    font-size: 1.9rem;
+  }
+
+  & > h2,
+  & > h3,
+  & > h4 {
+    margin-top: 4.2rem;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  & > p {
+    line-height: 1.65;
+    margin-bottom: 1em;
+  }
+
+  & > ul,
+  & > ol {
+    margin-bottom: 1.75rem;
+
+    & li {
+      line-height: 1.65;
+      margin-bottom: 0.35em;
+    }
+  }
+
+  & > blockquote p {
+    font-size: inherit;
+    line-height: 1.65;
+  }
+}
+
+.about {
+  & > p,
+  & > ul,
+  & > ol,
+  & > h2,
+  & > h3,
+  & > h4 {
+    max-width: 66rem;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+
+  & > .about-portrait {
+    margin: 0 auto 4.2rem;
+  }
+
+  & .about-selfie {
+    width: 36%;
+    margin: 0 auto;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 100%;
+
+    @media only screen and (max-width: 400px) {
+      width: 48%;
+    }
+  }
+
+  & > .about-portrait > .caption {
+    margin-top: 1.8rem;
+    top: 0;
+  }
+
+  & > p {
+    color: var(--color-ink-prose);
+
+    & > a {
+      color: var(--color-ink-prose);
+      text-decoration-thickness: 0.09em;
+      text-underline-offset: 0.16em;
+      transition: color .18s ease, text-decoration-color .18s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  & > .about-meta {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 2.2rem;
+
+    & > li {
+      margin-bottom: 1rem;
+    }
+
+    & a {
+      color: var(--color-ink-prose);
+      text-decoration-thickness: 0.09em;
+      text-underline-offset: 0.16em;
+      transition: color .18s ease, text-decoration-color .18s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-accent);
+      }
+    }
+  }
+}

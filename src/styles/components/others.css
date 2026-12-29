@@ -1,0 +1,92 @@
+.star {
+  & > .url > .title {
+    width: auto !important;
+    display: inline;
+    background-image: linear-gradient(var(--color-highlight-wash), var(--color-highlight-wash));
+  }
+}
+
+.icon {
+  display: inline-block;
+  width: var(--icon-size, var(--icon-size-medium));
+  height: var(--icon-size, var(--icon-size-medium));
+  fill: currentColor;
+  text-align: center;
+  color: inherit;
+  margin: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.caption {
+  position: relative;
+  top: 1rem;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.doodle {
+  margin-top: 35px;
+  text-align: center;
+
+  & > .lissajous {
+    display: block;
+    margin-inline: auto;
+    color: var(--color-accent);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    & > .lissajous-guide {
+      opacity: 0.12;
+    }
+
+    & > .lissajous-trace {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-animate] > .lissajous-trace {
+        animation: lissajous-draw 2.4s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+
+        @media print {
+          animation: none;
+        }
+      }
+    }
+  }
+}
+
+@keyframes lissajous-draw {
+  from {
+    stroke-dashoffset: 0.985;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.breaker {
+  height: 1px;
+  margin: 6rem auto;
+  width: 100%;
+
+  &:before {
+    content: "• • •";
+    width: 100%;
+    text-align: center;
+    display: block;
+    color: var(--color-ink-meta);
+    letter-spacing: 4px;
+    position: relative;
+    top: -8px;
+  }
+}

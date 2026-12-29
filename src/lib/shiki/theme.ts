@@ -1,7 +1,7 @@
 /**
  * Shiki theme that maps TextMate scopes onto the existing `--code-*` design tokens.
  *
- * All colors are CSS custom properties defined in `src/styles/base/theme.sass`, so light, dark,
+ * All colors are CSS custom properties defined in `src/styles/base/theme.css`, so light, dark,
  * and print palettes stay in the existing token source.
  */
 export const aallamShikiTheme = {

@@ -1,0 +1,126 @@
+.tags {
+  margin-top: 125px;
+
+  & > .list {
+    border-top: 1px solid var(--color-rule);
+    margin-top: 30px;
+    padding-top: 40px;
+    position: relative;
+
+    &:before {
+      display: block;
+      content: " ";
+      width: 7px;
+      height: 7px;
+      border: var(--color-rule) 1px solid;
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      margin-left: -5px;
+      background: var(--color-paper);
+      box-shadow: var(--color-paper) 0 0 0 5px;
+      border-radius: 3px;
+    }
+  }
+}
+
+.tags > .list {
+  & > .item {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 6rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    background: var(--color-rule);
+    color: var(--color-ink-body);
+    letter-spacing: 0.12em;
+    margin: 0 0.5rem 1rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+}
+
+.tag-list > .list {
+  padding: 0;
+
+  & > .item {
+    display: block;
+    width: 80%;
+    margin: 0 10%;
+  }
+
+  & > .item > .url {
+    width: 100%;
+    height: 100%;
+    display: block;
+    padding: 20px 0;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color .2s ease, color .2s ease;
+  }
+
+  & > .item > .url > .title {
+    margin: 0;
+    width: 75%;
+    font-family: var(--font-display);
+    font-weight: 500;
+    transition: all ease-in-out .2s;
+    font-size: 3.3rem;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+
+    @media only screen and (min-width: 400px) and (max-width: 1050px) {
+      font-size: 3rem;
+    }
+
+    @media only screen and (max-width: 400px) {
+      width: 100%;
+      font-size: 2.8rem;
+    }
+  }
+
+  & > .item:hover > .url > .title,
+  & > .item > .url:focus-visible > .title {
+    color: var(--color-accent);
+  }
+
+  & > .item:hover > .url,
+  & > .item > .url:focus-visible {
+    background: var(--color-accent-wash);
+  }
+
+  & .date {
+    display: block;
+    position: relative;
+    top: 8px;
+    margin: 0;
+    width: 25%;
+    float: right;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    color: var(--color-ink-meta);
+    text-align: right;
+    transition: all ease-in-out .2s;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    @media only screen and (max-width: 400px) {
+      width: 100%;
+      float: none;
+      text-align: left;
+      margin-bottom: 0.8rem;
+    }
+  }
+
+  & .item:hover .url .date,
+  & .item .url:focus-visible .date {
+    color: var(--color-ink-body);
+  }
+}
