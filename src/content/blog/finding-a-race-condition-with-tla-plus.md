@@ -9,9 +9,7 @@ tags:
 blog: true
 ---
 
-Imagine you change a workspace’s default language from English to French. You read the configuration back and get French. You read it again and get English. Nobody changed it back.
-
-Could that happen if every write succeeded and nothing expired?
+Imagine you change a workspace’s default language from English to French. You read the configuration back and get French. You read it again and get English. Nobody changed it back. Could that happen if every write succeeded and nothing expired?
 
 I built a small model to find out. It has one configuration key, one update and three readers. I’ll use **V1** for the original setting (`en`) and **V2** for the new one (`fr`). The numbers tell us which value came first.
 
@@ -23,11 +21,22 @@ Here’s the rule I want. Once a reader has seen V2, **any read that starts afte
 
 That rule applies across readers, not just to repeated reads by the same person. It is the contract I’m choosing to investigate here; a system that only promises eventual freshness might accept a stale read for longer.
 
-That’s why I need three readers. One holds on to the old setting, another sees the update, and the third tells me whether we’ve gone backwards.
+To test it, I need three readers:
+
+- **A** starts before the update and holds on to the old setting.
+- **B** sees the update.
+- **C** reads after B and tells me whether the value has gone backwards.
 
 I used [TLA+](https://lamport.azurewebsites.net/video/videos.html) to describe the steps each reader and the writer can take. TLC, the model checker, explores different orders of those steps, including orders I might miss when writing a test by hand. The rule I want to hold in every reachable state is called an *invariant*.
 
-The model has one key, one update from V1 to V2, and three readers that each make one request. The writer saves to the database before publishing V2 to the cache. Each modeled step happens atomically; requests can interleave between steps. These choices define what TLC can explore, so a result depends on how well they match the system we care about.
+The model stays small:
+
+- **State:** one key, updated once from V1 to V2.
+- **Readers:** three readers, each making one request.
+- **Write order:** the writer saves to the database before publishing V2 to the cache.
+- **Steps:** each modeled step happens atomically, and requests can interleave between steps.
+
+These choices define what TLC can explore, so a result depends on how well they match the system we care about.
 
 The most important modeling decision was where to let another request take a turn. Consider a cache miss.
 
@@ -227,7 +236,13 @@ That would stop A from overwriting V2 in the first sequence. I changed the model
 
 **It still failed, even with expiry disabled.**
 
-This time the writer saved V2 in PostgreSQL but hadn’t reached Redis yet. B checked the empty cache. Before B could fetch the setting, A filled the cache with V1. B fetched V2 from PostgreSQL, saw the cache was full and skipped the fill. B returned V2. C got English again.
+This time the writer saved V2 in PostgreSQL but hadn’t reached Redis yet. The order went like this:
+
+1. B checked the empty cache.
+2. Before B could fetch the setting, A filled the cache with V1.
+3. B fetched V2 from PostgreSQL, saw the cache was full, and skipped the fill.
+4. B returned V2.
+5. C got English again.
 
 <figure style="margin: 1.5em auto; max-width: min(100%, 56rem)">
 <!-- diagram:cache-conditional-fill -->

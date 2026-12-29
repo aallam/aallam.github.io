@@ -34,19 +34,29 @@ The existing Kotlin call `connect(url)` still compiles. If I rebuild the app in 
 
 But on the JVM, I ship bytecode. An app compiled against the old JAR looks for a method that takes one argument. Swap in the new JAR without recompiling the app and that lookup fails with a `NoSuchMethodError`.
 
-That’s the difference between [source and binary compatibility](https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html#avoid-adding-arguments-to-existing-api-functions). When the library and its callers are always rebuilt together from source, there’s no old binary to link against the new library. The source still has to compile and the behavior still matters.
+That’s the difference between [source and binary compatibility](https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html#avoid-adding-arguments-to-existing-api-functions):
+
+| Compatibility | What has to keep working |
+| --- | --- |
+| Source | Existing source still compiles. This applies when the library and its callers are always rebuilt together from source; there is no old binary to link against the new library. |
+| Binary | Existing compiled callers still link. An app built against the old JAR looks for the one-argument method and fails with `NoSuchMethodError` if it is gone. |
 
 I can keep the original method and have it call the new one with the default timeout. If the old timeout was five seconds, I’ve preserved both the signature and the behavior.
 
-For a stable API under [Semantic Versioning](https://semver.org/), breaking changes require a major release. But a new version number doesn’t make migration any easier. I’d rather deprecate the old API, show the smallest change needed to replace it, and leave unrelated changes for another day.
+For a stable API under [Semantic Versioning](https://semver.org/), breaking changes require a major release. But a new version number doesn’t make migration any easier. I’d rather:
+
+- Deprecate the old API.
+- Show the smallest change needed to replace it.
+- Leave unrelated changes for another day.
 
 ## How much should I decide for the caller?
 
 Even when I can add an option safely, I still have to decide whether I should.
 
-Jake Wharton gave me a useful way to think about this in [Slope-intercept library design](https://jakewharton.com/slope-intercept-library-design/). The intercept is how much you have to learn to get started. The slope is how quickly the complexity grows as your needs change.
+Jake Wharton gave me a useful way to think about this in [Slope-intercept library design](https://jakewharton.com/slope-intercept-library-design/). The intercept is how much you have to learn to get started. The slope is how quickly the complexity grows as your needs change. Both extremes have a cost:
 
-A one-line API is great until changing a timeout means rewriting your networking code. At the other extreme, I don’t want to learn about retry policies, proxies, and HTTP engines just to make my first request.
+- **Low intercept, steep slope:** a one-line API is great until changing a timeout means rewriting your networking code.
+- **High intercept, shallow slope:** I don’t want to learn about retry policies, proxies, and HTTP engines just to make my first request.
 
 I prefer to build the simple API out of components users can compose themselves.
 

@@ -45,9 +45,11 @@ Linking connects the loaded class to the rest of the runtime in three stages:
 
 | Stage | What happens | Key detail |
 | --- | --- | --- |
-| **Verification** | Checks that a class file is structurally correct and follows bytecode type rules. | Failure throws `VerifyError`. Basic file-format errors are caught earlier during loading. |
+| **Verification** | Checks that a class file is structurally correct and follows bytecode type rules. | Failure throws `VerifyError`. |
 | **Preparation** | Allocates storage for static fields and sets them to their default values. | Java initializers do not run yet. |
 | **Resolution** | Replaces symbolic references with direct references. | A JVM may resolve a reference when first needed instead of during initial linking. |
+
+Basic class-file format errors are caught earlier, during loading.
 
 ### Initialization
 
@@ -65,9 +67,11 @@ The specification defines shared and per-thread data areas without prescribing t
 | --- | --- | --- |
 | **Method area** | Shared | Per-class structures: runtime constant pool, field and method data, and method code. |
 | **Heap** | Shared | All class instances and arrays. Each instance has its own instance fields; a class has one set of static fields. |
-| **JVM stack** | Per thread | A stack of frames. Each method call creates a frame with local variables, an operand stack, and return and dynamic-linking information. The frame is removed when the call completes normally or abruptly. A stack can have a fixed size or grow dynamically; exceeding the stack limit throws `StackOverflowError`, and failure to create or expand a stack can throw `OutOfMemoryError`. |
+| **JVM stack** | Per thread | A stack of frames. Each method call creates a frame with local variables, an operand stack, and return and dynamic-linking information. |
 | **PC register** | Per thread | Identifies the current JVM instruction for a nonnative method. Its value is undefined while the thread executes a native method. |
 | **Native method stack** | Per thread | Used for native calls. The specification requires neither a separate native stack per Java thread nor a one-to-one mapping to operating-system threads; Java 8 HotSpot maps each Java thread to one native operating-system thread. |
+
+A frame is removed when its call completes normally or abruptly. A stack can have a fixed size or grow dynamically; exceeding the stack limit throws `StackOverflowError`, and failure to create or expand a stack can throw `OutOfMemoryError`.
 
 **Metaspace** is HotSpot's Java 8 implementation for most class metadata. It uses native memory; static fields and interned strings live in the Java heap. The specification leaves the placement of static field values to the implementation.
 
