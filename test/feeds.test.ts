@@ -6,12 +6,11 @@ import {
   extractAtomEntries,
   extractRssEntries,
   extractSitemapFromXml,
-} from "./helpers/contract-extract.mjs";
+} from "./helpers/contract-extract.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 const feedXml = fs.readFileSync(path.join(rootDir, "dist", "feed.xml"), "utf8");
 const gsocFeedXml = fs.readFileSync(path.join(rootDir, "dist", "feed-gsoc.xml"), "utf8");
 const sitemapXml = fs.readFileSync(path.join(rootDir, "dist", "sitemap.xml"), "utf8");

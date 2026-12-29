@@ -10,13 +10,12 @@ import {
 import { postSchema } from "../src/lib/post-schema.ts";
 import { parsePostSource } from "../src/lib/post-source.ts";
 import { readingTimeMinutes, wordCount } from "../src/lib/reading-time.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 
-function prose(words) {
+function prose(words: number): string {
   return Array.from({ length: words }, () => "word").join(" ");
 }
 

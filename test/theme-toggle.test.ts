@@ -3,61 +3,147 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import type { Theme } from "../src/scripts/theme-toggle.ts";
 
 const rootDir = process.cwd();
 
-async function loadThemeModule() {
+interface StorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+interface StorageCalls {
+  getItem: number;
+  setItem: number;
+  removeItem: number;
+}
+
+interface TestStorage extends StorageLike {
+  calls: StorageCalls;
+  value(key: string): string | null;
+}
+
+interface StorageChangeEvent {
+  key: string | null;
+  newValue: string | null;
+}
+
+type StorageListener = (event: StorageChangeEvent) => void;
+
+interface TestEvents {
+  addEventListener(type: string, listener: StorageListener): void;
+  dispatchStorage(event: StorageChangeEvent): void;
+}
+
+interface SystemDarkChangeEvent {
+  matches: boolean;
+}
+
+type SystemDarkListener = (event: SystemDarkChangeEvent) => void;
+
+interface TestSystemDarkQuery {
+  matches: boolean;
+  addEventListener(type: string, listener: SystemDarkListener): void;
+  setDark(isDark: boolean): void;
+}
+
+interface TestRoot {
+  dataset: { theme?: string };
+}
+
+interface TestMeta {
+  content: string;
+}
+
+interface TestButton {
+  hidden: boolean;
+  title: string;
+  attributes: Record<string, string>;
+  addEventListener(type: string, listener: () => void): void;
+  setAttribute(name: string, value: string): void;
+  click(): void;
+}
+
+interface ThemeToggleInitOptions {
+  root: TestRoot;
+  meta: TestMeta;
+  button: TestButton;
+  storage: StorageLike | null;
+  events: TestEvents | null;
+  matchMedia: (query: string) => TestSystemDarkQuery;
+  notify?: (theme: Theme) => void;
+}
+
+type InitThemeToggle = (options: ThemeToggleInitOptions) => void;
+
+interface ThemeModule {
+  initThemeToggle: InitThemeToggle;
+  THEME_STORAGE_KEY: string;
+}
+
+interface Harness<TStorage extends StorageLike = TestStorage> {
+  root: TestRoot;
+  meta: TestMeta;
+  button: TestButton;
+  events: TestEvents;
+  media: TestSystemDarkQuery;
+  storage: TStorage;
+  notifications: Theme[];
+}
+
+async function loadThemeModule(): Promise<ThemeModule> {
   return import(pathToFileURL(path.join(rootDir, "src", "scripts", "theme-toggle.ts")).href);
 }
 
-function createStorage(initial = {}) {
-  const values = new Map(Object.entries(initial));
-  const calls = { getItem: 0, setItem: 0, removeItem: 0 };
+function createStorage(initial: Record<string, string> = {}): TestStorage {
+  const values = new Map<string, string>(Object.entries(initial));
+  const calls: StorageCalls = { getItem: 0, setItem: 0, removeItem: 0 };
 
   return {
     calls,
-    getItem(key) {
+    getItem(key: string): string | null {
       calls.getItem += 1;
-      return values.has(key) ? values.get(key) : null;
+      return values.has(key) ? (values.get(key) ?? null) : null;
     },
-    setItem(key, value) {
+    setItem(key: string, value: string): void {
       calls.setItem += 1;
       values.set(key, value);
     },
-    removeItem(key) {
+    removeItem(key: string): void {
       calls.removeItem += 1;
       values.delete(key);
     },
-    value(key) {
-      return values.has(key) ? values.get(key) : null;
+    value(key: string): string | null {
+      return values.has(key) ? (values.get(key) ?? null) : null;
     },
   };
 }
 
-function createEvents() {
-  const listeners = new Map();
+function createEvents(): TestEvents {
+  const listeners = new Map<string, StorageListener>();
 
   return {
-    addEventListener(type, listener) {
+    addEventListener(type: string, listener: StorageListener): void {
       listeners.set(type, listener);
     },
-    dispatchStorage(event) {
+    dispatchStorage(event: StorageChangeEvent): void {
       listeners.get("storage")?.(event);
     },
   };
 }
 
-function createSystemDarkQuery(initialDark) {
-  const listeners = [];
+function createSystemDarkQuery(initialDark: boolean): TestSystemDarkQuery {
+  const listeners: SystemDarkListener[] = [];
 
   return {
     matches: initialDark,
-    addEventListener(type, listener) {
+    addEventListener(type: string, listener: SystemDarkListener): void {
       if (type === "change") {
         listeners.push(listener);
       }
     },
-    setDark(isDark) {
+    setDark(isDark: boolean): void {
       this.matches = isDark;
       for (const listener of listeners) {
         listener({ matches: isDark });
@@ -66,37 +152,49 @@ function createSystemDarkQuery(initialDark) {
   };
 }
 
-function createHarness({ storedTheme = null, systemDark = false, storage = createStorage() } = {}) {
+interface HarnessOptions<TStorage extends StorageLike> {
+  storedTheme?: Theme | null;
+  systemDark?: boolean;
+  storage?: TStorage;
+}
+
+function createHarness<TStorage extends StorageLike = TestStorage>({
+  storedTheme = null,
+  systemDark = false,
+  storage,
+}: HarnessOptions<TStorage> = {}): Harness<TStorage> {
+  const activeStorage = (storage ?? createStorage()) as TStorage & Partial<TestStorage>;
+
   if (storedTheme) {
-    storage.setItem("theme", storedTheme);
-    storage.calls.setItem = 0;
+    activeStorage.setItem("theme", storedTheme);
+    activeStorage.calls!.setItem = 0;
   }
 
-  const root = { dataset: {} };
-  const meta = { content: "light dark" };
-  const buttonHandlers = {};
-  const button = {
+  const root: TestRoot = { dataset: {} };
+  const meta: TestMeta = { content: "light dark" };
+  const buttonHandlers: Record<string, (() => void) | undefined> = {};
+  const button: TestButton = {
     hidden: true,
     title: "",
     attributes: {},
-    addEventListener(type, listener) {
+    addEventListener(type: string, listener: () => void): void {
       buttonHandlers[type] = listener;
     },
-    setAttribute(name, value) {
+    setAttribute(name: string, value: string): void {
       this.attributes[name] = value;
     },
-    click() {
+    click(): void {
       buttonHandlers.click?.();
     },
   };
   const events = createEvents();
   const media = createSystemDarkQuery(systemDark);
-  const notifications = [];
+  const notifications: Theme[] = [];
 
-  return { root, meta, button, events, media, storage, notifications };
+  return { root, meta, button, events, media, storage: activeStorage, notifications };
 }
 
-function startThemeToggle(initThemeToggle, harness) {
+function startThemeToggle(initThemeToggle: InitThemeToggle, harness: Harness<StorageLike>): void {
   initThemeToggle({
     root: harness.root,
     meta: harness.meta,

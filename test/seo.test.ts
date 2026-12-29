@@ -2,15 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { extractHtmlContract } from "./helpers/contract-extract.mjs";
+import { extractHtmlContract } from "./helpers/contract-extract.ts";
+import type { HtmlContract } from "./helpers/contract-extract.ts";
 import { seoForPage, seoForPost } from "../src/lib/seo.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 
-const seoFields = [
+const seoFields: (keyof HtmlContract)[] = [
   "title",
   "description",
   "canonical",

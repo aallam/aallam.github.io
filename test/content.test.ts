@@ -7,13 +7,12 @@ import { formatIsoDate, formatPostDate } from "../src/lib/dates.ts";
 import { postSchema } from "../src/lib/post-schema.ts";
 import { parsePostSource } from "../src/lib/post-source.ts";
 import { postUrl } from "../src/lib/urls.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 
-function readPost(id) {
+function readPost(id: string) {
   const sourcePath = path.join(rootDir, "src", "content", "blog", `${id}.md`);
   const source = fs.readFileSync(sourcePath, "utf8");
   const parsed = parsePostSource(source);
@@ -80,7 +79,7 @@ test("post schema applies defaults and rejects invalid front matter", () => {
     "star",
     "mermaid",
     "headerImage",
-  ]) {
+  ] as const) {
     assert.equal(minimal[flag], false, `${flag} should default to false`);
   }
 

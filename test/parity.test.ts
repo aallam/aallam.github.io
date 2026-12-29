@@ -10,23 +10,23 @@ import {
   extractXmlRouteContract,
   posixPath,
   routeForHtmlFile,
-} from "./helpers/contract-extract.mjs";
+} from "./helpers/contract-extract.ts";
+import type { HtmlContract } from "./helpers/contract-extract.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 
-function walkFiles(dirPath) {
+function walkFiles(dirPath: string): string[] {
   return fs.readdirSync(dirPath, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(dirPath, entry.name);
     return entry.isDirectory() ? walkFiles(fullPath) : [fullPath];
   });
 }
 
-function collectDistRoutes() {
-  const routes = {};
+function collectDistRoutes(): Record<string, HtmlContract> {
+  const routes: Record<string, HtmlContract> = {};
 
   for (const filePath of walkFiles(distDir)) {
     const relativeFile = posixPath(path.relative(distDir, filePath));

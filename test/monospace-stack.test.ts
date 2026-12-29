@@ -5,7 +5,7 @@ import path from "node:path";
 
 const rootDir = process.cwd();
 
-function readBuiltFile(relativePath) {
+function readBuiltFile(relativePath: string): string {
   return fs.readFileSync(path.join(rootDir, "dist", relativePath), "utf8");
 }
 

@@ -5,14 +5,14 @@ import os from "node:os";
 import path from "node:path";
 import { generatePostCards } from "../scripts/generate-post-cards.ts";
 import { renderPostTitleCard } from "../src/lib/post-title-card.ts";
+import type { PostTitleCardInput } from "../src/lib/post-title-card.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 const DATE = new Date(Date.UTC(2026, 11, 20));
 
-function renderCard(overrides = {}) {
+function renderCard(overrides: Partial<PostTitleCardInput> = {}): string {
   return renderPostTitleCard({
     title: "A & B",
     description: "Description <detail>",
@@ -23,7 +23,7 @@ function renderCard(overrides = {}) {
   });
 }
 
-function decodeEntities(value) {
+function decodeEntities(value: string): string {
   return value
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
@@ -32,14 +32,14 @@ function decodeEntities(value) {
     .replace(/&#39;/g, "'");
 }
 
-function titleLines(svg) {
+function titleLines(svg: string): string[] {
   return Array.from(
     svg.matchAll(/<text[^>]*font-family="'Iowan Old Style'[^"]*"[^>]*>(.*?)<\/text>/gm),
     (match) => decodeEntities(match[1]),
   );
 }
 
-function subtitleLines(svg) {
+function subtitleLines(svg: string): string[] {
   return Array.from(
     svg.matchAll(/<text[^>]*font-size="21"[^>]*>(.*?)<\/text>/gm),
     (match) => decodeEntities(match[1]),
@@ -128,7 +128,7 @@ printf 'called\\n' >> '${logPath.replace(/'/g, "'\\''")}'
   return { tempDir, sourceDir, binDir, logPath, postPath };
 }
 
-function rasterizerCalls(logPath) {
+function rasterizerCalls(logPath: string): number {
   return fs.existsSync(logPath)
     ? fs.readFileSync(logPath, "utf8").trim().split("\n").filter(Boolean).length
     : 0;

@@ -1,13 +1,70 @@
 import fs from "node:fs";
 import path from "node:path";
 
+/** A heading extracted from built HTML. */
+export interface HeadingContract {
+  level: number;
+  id: string | null;
+  text: string;
+}
+
+/** Contract fields extracted from a built HTML document. */
+export interface HtmlContract {
+  file: string;
+  title: string | null;
+  description: string | null;
+  canonical: string | null;
+  ogImage: string | null;
+  ogTitle: string | null;
+  ogDescription: string | null;
+  ogUrl: string | null;
+  ogSiteName: string | null;
+  ogType: string | null;
+  twitterCard: string | null;
+  twitterImage: string | null;
+  twitterTitle: string | null;
+  publishedTime: string | null;
+  jsonLd: Record<string, unknown> | string | null;
+  noindex: boolean;
+  bodyClasses: string[];
+  headings: HeadingContract[];
+  hasThemeToggle: boolean;
+  hasMermaid: boolean;
+  hasCopyCode: boolean;
+  relatedCount: number;
+  readingTime: number | null;
+}
+
+/** A normalized entry from an Atom feed. */
+export interface AtomEntry {
+  title: string | null;
+  link: string | null;
+  published: string | null;
+  updated: string | null;
+  id: string | null;
+  categories: string[];
+  summary: string | null;
+  image: string | null;
+  hasContent: boolean;
+}
+
+/** A normalized item from an RSS feed. */
+export interface RssEntry {
+  title: string | null;
+  description: string | null;
+  pubDate: string | null;
+  link: string | null;
+  guid: string | null;
+  categories: string[];
+}
+
 /** Convert platform separators to POSIX for deterministic fixture keys. */
-export function posixPath(filePath) {
+export function posixPath(filePath: string): string {
   return filePath.split(path.sep).join("/");
 }
 
 /** Recursively list files under a directory. */
-export function walkFiles(dirPath) {
+export function walkFiles(dirPath: string): string[] {
   if (!fs.existsSync(dirPath)) {
     return [];
   }
@@ -22,7 +79,7 @@ export function walkFiles(dirPath) {
 }
 
 /** Decode common HTML/XML character references. */
-export function decodeEntities(value) {
+export function decodeEntities(value: string): string {
   return value
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, decimal) => String.fromCodePoint(Number(decimal)))
@@ -35,12 +92,12 @@ export function decodeEntities(value) {
 }
 
 /** Collapse all whitespace runs to single spaces and trim. */
-export function normalizeWhitespace(value) {
+export function normalizeWhitespace(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
 
 /** Remove HTML tags without decoding entities. */
-export function stripTags(value) {
+export function stripTags(value: string): string {
   let result = "";
   let index = 0;
   while (index < value.length) {
@@ -61,12 +118,12 @@ export function stripTags(value) {
 }
 
 /** Return decoded, whitespace-normalized text content from an HTML fragment. */
-export function textContent(value) {
+export function textContent(value: string): string {
   return normalizeWhitespace(decodeEntities(stripTags(value)));
 }
 
 /** Map a built HTML file path to its public route path. */
-export function routeForHtmlFile(relativeFile) {
+export function routeForHtmlFile(relativeFile: string): string | null {
   if (relativeFile === "index.html") {
     return "/";
   }
@@ -79,8 +136,8 @@ export function routeForHtmlFile(relativeFile) {
   return null;
 }
 
-function extractHeadings(html) {
-  const headings = [];
+function extractHeadings(html: string): HeadingContract[] {
+  const headings: HeadingContract[] = [];
 
   for (const match of html.matchAll(/<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)) {
     const [, level, attributes, content] = match;
@@ -96,19 +153,19 @@ function extractHeadings(html) {
 }
 
 /** Extract the page contract fixture fields from a built HTML document. */
-export function extractHtmlContract(html, relativeFile) {
+export function extractHtmlContract(html: string, relativeFile: string): HtmlContract {
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   const descriptionMatch = html.match(/<meta name="description" content="([^"]*)"/i);
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]*)"/i);
   const ogImageMatch = html.match(/<meta property="og:image" content="([^"]*)"/i);
   const bodyMatch = html.match(/<body[^>]*>\s*<div class="([^"]*)">\s*<div class="([^"]*)">/i);
   const readingTimeMatch = html.match(/class="reading-time"[^>]*>\s*(\d+)\s+min/);
-  const metaContent = (selector, attribute) => {
+  const metaContent = (selector: string, attribute: string): string | null => {
     const pattern = new RegExp(`<meta ${selector}="${attribute}" content="([^"]*)"`, "i");
     const match = html.match(pattern);
     return match ? decodeEntities(match[1]) : null;
   };
-  let jsonLd = null;
+  let jsonLd: Record<string, unknown> | string | null = null;
   const lowerHtml = html.toLowerCase();
   const jsonLdStart = lowerHtml.indexOf('<script type="application/ld+json">');
   if (jsonLdStart !== -1) {
@@ -117,7 +174,7 @@ export function extractHtmlContract(html, relativeFile) {
     if (contentEnd !== -1) {
       const jsonLdText = html.slice(contentStart, contentEnd).trim();
       try {
-        jsonLd = JSON.parse(jsonLdText);
+        jsonLd = JSON.parse(jsonLdText) as Record<string, unknown> | string;
       } catch {
         jsonLd = jsonLdText;
       }
@@ -152,7 +209,7 @@ export function extractHtmlContract(html, relativeFile) {
 }
 
 /** Build a placeholder contract for XML routes. */
-export function extractXmlRouteContract(relativeFile) {
+export function extractXmlRouteContract(relativeFile: string): HtmlContract {
   return {
     file: relativeFile,
     title: null,
@@ -181,8 +238,8 @@ export function extractXmlRouteContract(relativeFile) {
 }
 
 /** Extract normalized Atom entry data from `feed.xml`. */
-export function extractAtomEntries(feedXml) {
-  const entries = [];
+export function extractAtomEntries(feedXml: string): AtomEntry[] {
+  const entries: AtomEntry[] = [];
 
   for (const match of feedXml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
     const block = match[1];
@@ -213,8 +270,8 @@ export function extractAtomEntries(feedXml) {
 }
 
 /** Extract normalized RSS item data from `feed-gsoc.xml`. */
-export function extractRssEntries(feedXml) {
-  const entries = [];
+export function extractRssEntries(feedXml: string): RssEntry[] {
+  const entries: RssEntry[] = [];
 
   for (const match of feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const block = match[1];
@@ -240,7 +297,7 @@ export function extractRssEntries(feedXml) {
 }
 
 /** Extract sorted sitemap URLs from `sitemap.xml`. */
-export function extractSitemapFromXml(sitemapXml) {
+export function extractSitemapFromXml(sitemapXml: string): string[] {
   return Array.from(sitemapXml.matchAll(/<loc>([\s\S]*?)<\/loc>/g), (match) =>
     decodeEntities(normalizeWhitespace(match[1])),
   ).sort((left, right) => left.localeCompare(right));

@@ -5,15 +5,15 @@ import path from "node:path";
 
 const rootDir = process.cwd();
 
-function readFile(relativePath) {
+function readFile(relativePath: string): string {
   return fs.readFileSync(path.join(rootDir, relativePath), "utf8");
 }
 
-function readBuiltFile(relativePath) {
+function readBuiltFile(relativePath: string): string {
   return fs.readFileSync(path.join(rootDir, "dist", relativePath), "utf8");
 }
 
-function walkFiles(dirPath) {
+function walkFiles(dirPath: string): string[] {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
 
   return entries.flatMap((entry) => {

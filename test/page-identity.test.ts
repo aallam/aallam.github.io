@@ -13,10 +13,10 @@ test("wrapper classes preserve post and page route markup", () => {
 });
 
 test("header visibility is derived from page kind rather than display title", () => {
-  for (const kind of ["home", "blog", "projects", "tags"]) {
+  for (const kind of ["home", "blog", "projects", "tags"] as const) {
     assert.equal(showsHeaderFor(kind), true, `${kind} should show the header`);
   }
-  for (const kind of ["about", "404", "post"]) {
+  for (const kind of ["about", "404", "post"] as const) {
     assert.equal(showsHeaderFor(kind), false, `${kind} should hide the header`);
   }
 });

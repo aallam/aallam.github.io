@@ -8,34 +8,67 @@ import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import { rehypeBaseUrl } from "../src/lib/markdown/rehype-base-url.ts";
+import type { BaseUrlOptions } from "../src/lib/markdown/rehype-base-url.ts";
 import { rehypeInlineCodeBreaks } from "../src/lib/markdown/rehype-inline-code-breaks.ts";
 import { rehypeTableScroll } from "../src/lib/markdown/rehype-table-scroll.ts";
 import { remarkDiagramIncludes } from "../src/lib/markdown/remark-diagram-includes.ts";
+import type { DiagramIncludesOptions } from "../src/lib/markdown/remark-diagram-includes.ts";
 import { remarkMarkdownAlerts } from "../src/lib/markdown/remark-markdown-alerts.ts";
+
+type RemarkPluginTuple = [typeof remarkDiagramIncludes, DiagramIncludesOptions];
+type RemarkPluginEntry = typeof remarkMarkdownAlerts | RemarkPluginTuple;
+
+type RehypePluginTuple = [typeof rehypeBaseUrl, BaseUrlOptions];
+type RehypePluginEntry =
+  | typeof rehypeInlineCodeBreaks
+  | typeof rehypeTableScroll
+  | RehypePluginTuple;
+
+function isRemarkPluginTuple(entry: RemarkPluginEntry): entry is RemarkPluginTuple {
+  return Array.isArray(entry);
+}
+
+function isRehypePluginTuple(entry: RehypePluginEntry): entry is RehypePluginTuple {
+  return Array.isArray(entry);
+}
+
+interface RenderOptions {
+  remarkPlugins?: RemarkPluginEntry[];
+  rehypePlugins?: RehypePluginEntry[];
+}
 
 const rootDir = process.cwd();
 const diagramDir = path.join(rootDir, "src", "diagrams");
 
-async function renderMarkdown(markdown, { remarkPlugins = [], rehypePlugins = [] } = {}) {
+async function renderMarkdown(
+  markdown: string,
+  { remarkPlugins = [], rehypePlugins = [] }: RenderOptions = {},
+): Promise<string> {
   const processor = unified().use(remarkParse).use(remarkGfm);
 
   for (const entry of remarkPlugins) {
-    const [plugin, options] = Array.isArray(entry) ? entry : [entry, undefined];
-    processor.use(plugin, options);
+    if (isRemarkPluginTuple(entry)) {
+      processor.use(entry[0], entry[1]);
+    } else {
+      processor.use(entry);
+    }
   }
 
   processor.use(remarkRehype, { allowDangerousHtml: true });
 
   for (const entry of rehypePlugins) {
-    const [plugin, options] = Array.isArray(entry) ? entry : [entry, undefined];
-    processor.use(plugin, options);
+    if (isRehypePluginTuple(entry)) {
+      processor.use(entry[0], entry[1]);
+    } else {
+      processor.use(entry);
+    }
   }
 
   processor.use(rehypeStringify, { allowDangerousHtml: true });
   return String(await processor.process(markdown));
 }
 
-function stripTags(html) {
+function stripTags(html: string): string {
   return html.replace(/<[^>]*>/g, "");
 }
 

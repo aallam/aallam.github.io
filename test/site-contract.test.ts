@@ -1,12 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 
 test("contract captures every page, feed, sitemap, and post route", () => {
   const expectedNonPostRoutes = [
@@ -52,7 +49,7 @@ test("clean post IDs map to exact public URLs and dates", () => {
 test("contract captures feed entries, sitemap entries, cards, and static files", () => {
   assert.equal(fixture.feeds["feed.xml"].length, 6);
   assert.equal(fixture.feeds["feed-gsoc.xml"].length, 0);
-  assert.ok(!fixture.feeds["feed.xml"].some((entry) => entry.link.includes("reactivex-rxjava")));
+  assert.ok(!fixture.feeds["feed.xml"].some((entry) => entry.link?.includes("reactivex-rxjava") ?? false));
   assert.ok(!fixture.posts["reactivex-rxjava"]);
   assert.ok(fixture.sitemap.includes("https://aallam.com/about/"));
   assert.ok(!fixture.sitemap.some((url) => url.includes("reactivex-rxjava")));

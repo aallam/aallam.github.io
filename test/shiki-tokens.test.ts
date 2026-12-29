@@ -3,27 +3,27 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { createHighlighter } from "shiki";
+import type { BundledLanguage, LanguageRegistration } from "shiki";
 import { aallamShikiTheme } from "../src/lib/shiki/theme.ts";
 import { siteSyntaxTransformer } from "../src/lib/shiki/transformers.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 const tlaGrammar = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src", "lib", "shiki", "tla.tmLanguage.json"), "utf8"),
-);
+) as LanguageRegistration;
 const themeSource = fs.readFileSync(path.join(rootDir, "src", "styles", "base", "theme.sass"), "utf8");
 const homeHtml = fs.readFileSync(path.join(rootDir, "dist", "index.html"), "utf8");
 
-function walkFiles(dirPath) {
+function walkFiles(dirPath: string): string[] {
   return fs.readdirSync(dirPath, { withFileTypes: true }).flatMap((entry) => {
     const fullPath = path.join(dirPath, entry.name);
     return entry.isDirectory() ? walkFiles(fullPath) : [fullPath];
   });
 }
 
-function htmlToText(html) {
+function htmlToText(html: string): string {
   return html
     .replace(/<[^>]*>/g, "")
     .replace(/&#x3C;/g, "<")
@@ -35,10 +35,10 @@ function htmlToText(html) {
     .replace(/&amp;/g, "&");
 }
 
-function expectedCodeBlockCount(markdown) {
+function expectedCodeBlockCount(markdown: string): number {
   const lines = markdown.split("\n");
   let count = 0;
-  let fence = null;
+  let fence: { character: string; length: number } | null = null;
 
   for (const line of lines) {
     if (fence) {
@@ -123,7 +123,7 @@ test("language token adjustments match the site syntax palette", async () => {
     langs: ["java", "typescript", "python", "shellscript", "c"],
     themes: [aallamShikiTheme],
   });
-  const render = (lang, code) =>
+  const render = (lang: BundledLanguage, code: string): string =>
     highlighter.codeToHtml(code, {
       lang,
       theme: "aallam",

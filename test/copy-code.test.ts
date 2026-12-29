@@ -10,25 +10,40 @@ async function loadCopyCodeModule() {
   return import(pathToFileURL(path.join(rootDir, "src", "scripts", "copy-code.ts")).href);
 }
 
+interface FakeEvent {
+  key?: string;
+}
+
+type FakeListener = (event: FakeEvent) => void | Promise<void>;
+
 class FakeElement {
-  constructor(tagName) {
+  tagName: string;
+  attributes: Map<string, string>;
+  dataset: Record<string, string | undefined>;
+  listeners: Map<string, FakeListener[]>;
+  children: FakeElement[];
+  parentElement: FakeElement | null;
+  className: string;
+  innerHTML: string;
+  textContent: string;
+  type: string;
+  replacedWith: FakeElement | null;
+
+  constructor(tagName: string) {
     this.tagName = tagName;
     this.attributes = new Map();
-    this.dataset = new Proxy(
-      {},
-      {
-        set: (_, property, value) => {
-          const name = String(property).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-          this.attributes.set(`data-${name}`, String(value));
-          return true;
-        },
-        deleteProperty: (_, property) => {
-          const name = String(property).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-          this.attributes.delete(`data-${name}`);
-          return true;
-        },
+    this.dataset = new Proxy({} as Record<string, string | undefined>, {
+      set: (_target, property, value: unknown) => {
+        const name = String(property).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+        this.attributes.set(`data-${name}`, String(value));
+        return true;
       },
-    );
+      deleteProperty: (_target, property: string | symbol) => {
+        const name = String(property).replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+        this.attributes.delete(`data-${name}`);
+        return true;
+      },
+    });
     this.listeners = new Map();
     this.children = [];
     this.parentElement = null;
@@ -39,40 +54,42 @@ class FakeElement {
     this.replacedWith = null;
   }
 
-  setAttribute(name, value) {
+  setAttribute(name: string, value: unknown): void {
     this.attributes.set(name, String(value));
   }
 
-  getAttribute(name) {
-    return this.attributes.has(name) ? this.attributes.get(name) : null;
+  getAttribute(name: string): string | null {
+    return this.attributes.get(name) ?? null;
   }
 
-  hasAttribute(name) {
+  hasAttribute(name: string): boolean {
     return this.attributes.has(name);
   }
 
-  removeAttribute(name) {
+  removeAttribute(name: string): void {
     this.attributes.delete(name);
   }
 
-  addEventListener(type, listener) {
-    if (!this.listeners.has(type)) {
-      this.listeners.set(type, []);
+  addEventListener(type: string, listener: FakeListener): void {
+    const listeners = this.listeners.get(type);
+    if (listeners) {
+      listeners.push(listener);
+    } else {
+      this.listeners.set(type, [listener]);
     }
-    this.listeners.get(type).push(listener);
   }
 
-  async dispatch(type, event = {}) {
+  async dispatch(type: string, event: FakeEvent = {}): Promise<void> {
     for (const listener of this.listeners.get(type) ?? []) {
       await listener(event);
     }
   }
 
-  replaceWith(node) {
+  replaceWith(node: FakeElement): void {
     this.replacedWith = node;
   }
 
-  append(...nodes) {
+  append(...nodes: FakeElement[]): void {
     for (const node of nodes) {
       node.parentElement = this;
       this.children.push(node);
@@ -80,7 +97,7 @@ class FakeElement {
   }
 }
 
-function createDocument(codeTexts) {
+function createDocument(codeTexts: string[]) {
   const codes = codeTexts.map((textContent) => {
     const code = new FakeElement("code");
     code.textContent = textContent;
@@ -95,36 +112,44 @@ function createDocument(codeTexts) {
     get queryCount() {
       return queryCount;
     },
-    querySelectorAll(selector) {
+    querySelectorAll(selector: string): FakeElement[] {
       queryCount += 1;
       assert.equal(selector, "pre:not(.mermaid) > code");
       return codes.map(({ code }) => code);
     },
-    createElement(tagName) {
+    createElement(tagName: string): FakeElement {
       return new FakeElement(tagName);
     },
   };
 }
 
+interface PendingTimer {
+  callback: () => void;
+  delay: number;
+}
+
 function createTimers() {
   let nextId = 1;
-  const pending = new Map();
-  const cancelled = [];
+  const pending = new Map<number, PendingTimer>();
+  const cancelled: number[] = [];
 
   return {
     pending,
     cancelled,
-    schedule(callback, delay) {
+    schedule(callback: () => void, delay: number): number {
       const id = nextId;
       nextId += 1;
       pending.set(id, { callback, delay });
       return id;
     },
-    cancel(id) {
+    cancel(id: unknown): void {
+      if (typeof id !== "number") {
+        return;
+      }
       cancelled.push(id);
       pending.delete(id);
     },
-    runAll() {
+    runAll(): void {
       for (const { callback } of Array.from(pending.values())) {
         callback();
       }
@@ -133,13 +158,13 @@ function createTimers() {
   };
 }
 
-function createClipboard({ fail = false } = {}) {
-  const writes = [];
+function createClipboard({ fail = false }: { fail?: boolean } = {}) {
+  const writes: string[] = [];
 
   return {
     writes,
     clipboard: {
-      async writeText(value) {
+      async writeText(value: string): Promise<void> {
         if (fail) {
           throw new Error("blocked");
         }
@@ -150,14 +175,14 @@ function createClipboard({ fail = false } = {}) {
 }
 
 function createSelectionWindow() {
-  const selected = [];
+  const selected: FakeElement[] = [];
 
   return {
     selected,
     window: {
       getSelection() {
         return {
-          selectAllChildren(element) {
+          selectAllChildren(element: FakeElement): void {
             selected.push(element);
           },
         };
@@ -214,6 +239,7 @@ test("copying strips one trailing newline and resets the status", async () => {
   });
 
   const block = document.codes[0].pre.replacedWith;
+  assert.ok(block);
   const button = block.children[1];
   const status = block.children[2];
 
@@ -250,6 +276,7 @@ test("blocked copying selects the code and explains the fallback", async () => {
   });
 
   const block = document.codes[0].pre.replacedWith;
+  assert.ok(block);
   const button = block.children[1];
   const status = block.children[2];
 
@@ -276,6 +303,7 @@ test("Escape dismisses the button and pointerleave or blur clears dismissal", as
   });
 
   const block = document.codes[0].pre.replacedWith;
+  assert.ok(block);
   const button = block.children[1];
 
   await button.dispatch("keydown", { key: "Escape" });

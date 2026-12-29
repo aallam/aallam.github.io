@@ -10,7 +10,18 @@ async function loadMermaidModule() {
 }
 
 class FakeElement {
-  constructor(tagName) {
+  tagName: string;
+  className: string;
+  dataset: { mermaidTheme?: string };
+  hidden: boolean;
+  textContent: string;
+  innerHTML: string;
+  children: FakeElement[];
+  parent: FakeElement | null;
+  removed: boolean;
+  replacedChildren: FakeElement[] | null;
+
+  constructor(tagName: string) {
     this.tagName = tagName;
     this.className = "";
     this.dataset = {};
@@ -23,51 +34,53 @@ class FakeElement {
     this.replacedChildren = null;
   }
 
-  append(...nodes) {
+  append(...nodes: FakeElement[]): void {
     for (const node of nodes) {
       node.parent = this;
       this.children.push(node);
     }
   }
 
-  remove() {
+  remove(): void {
     this.removed = true;
     if (this.parent) {
       this.parent.children = this.parent.children.filter((child) => child !== this);
     }
   }
 
-  replaceChildren(...nodes) {
+  replaceChildren(...nodes: FakeElement[]): void {
     this.replacedChildren = nodes;
     this.children = nodes;
   }
 }
 
-function createDocument(sources, tokensByTheme) {
+type ThemeTokens = Record<string, string>;
+
+function createDocument(sources: string[], tokensByTheme: Record<string, ThemeTokens>) {
   const diagrams = sources.map((source) => {
     const element = new FakeElement("pre");
     element.textContent = source;
     return element;
   });
   const body = new FakeElement("body");
-  const created = [];
+  const created: FakeElement[] = [];
 
   const document = {
     body,
-    querySelectorAll(selector) {
+    querySelectorAll(selector: string): FakeElement[] {
       assert.equal(selector, "pre.mermaid");
       return diagrams;
     },
-    createElement(tagName) {
+    createElement(tagName: string): FakeElement {
       const element = new FakeElement(tagName);
       created.push(element);
       return element;
     },
     defaultView: {
-      getComputedStyle(element) {
+      getComputedStyle(element: FakeElement) {
         return {
-          getPropertyValue(name) {
-            return tokensByTheme[element.dataset.mermaidTheme]?.[name] ?? "";
+          getPropertyValue(name: string): string {
+            return tokensByTheme[element.dataset.mermaidTheme ?? ""]?.[name] ?? "";
           },
         };
       },
@@ -77,7 +90,7 @@ function createDocument(sources, tokensByTheme) {
   return { document, diagrams, body, created };
 }
 
-function createTokens() {
+function createTokens(): Record<string, ThemeTokens> {
   return {
     light: {
       "--mermaid-primary": "#efe7ff",
@@ -99,15 +112,30 @@ function createTokens() {
   };
 }
 
-function createMermaid({ failIds = new Set() } = {}) {
-  const calls = { initialize: [], render: [] };
+interface MermaidConfig {
+  startOnLoad: boolean;
+  securityLevel: string;
+  theme: string;
+  themeVariables: Record<string, string>;
+}
+
+interface MermaidRenderCall {
+  id: string;
+  source: string;
+}
+
+function createMermaid({ failIds = new Set<string>() }: { failIds?: Set<string> } = {}) {
+  const calls: { initialize: MermaidConfig[]; render: MermaidRenderCall[] } = {
+    initialize: [],
+    render: [],
+  };
 
   return {
     calls,
-    initialize(config) {
+    initialize(config: MermaidConfig): void {
       calls.initialize.push(config);
     },
-    async render(id, source) {
+    async render(id: string, source: string): Promise<{ svg: string }> {
       calls.render.push({ id, source });
       if (failIds.has(id)) {
         throw new Error("render failed");
@@ -119,7 +147,7 @@ function createMermaid({ failIds = new Set() } = {}) {
 
 test("theme variables map diagram tokens and keep the font stack", async () => {
   const { themeVariables } = await loadMermaidModule();
-  const variables = themeVariables((name) => ` ${name} `);
+  const variables = themeVariables((name: string) => ` ${name} `);
 
   assert.equal(variables.primaryColor, "--mermaid-primary");
   assert.equal(variables.clusterBorder, "--mermaid-cluster-border");
@@ -151,6 +179,7 @@ test("diagrams render light and dark variants and remove the token scope", async
 
   assert.equal(body.children.length, 0);
   for (const [index, diagram] of diagrams.entries()) {
+    assert.ok(diagram.replacedChildren);
     assert.equal(diagram.replacedChildren.length, 2);
     assert.equal(diagram.replacedChildren[0].className, "mermaid-variant mermaid-variant--light");
     assert.equal(diagram.replacedChildren[1].className, "mermaid-variant mermaid-variant--dark");
@@ -163,8 +192,12 @@ test("render failure keeps the source and logs the error", async () => {
   const { initMermaidDiagrams } = await loadMermaidModule();
   const { document, diagrams, body, created } = createDocument(["first", "second"], createTokens());
   const mermaid = createMermaid({ failIds: new Set(["mermaid-dark-1"]) });
-  const errors = [];
-  const logger = { error: (...args) => errors.push(args) };
+  const errors: Array<[string, ...unknown[]]> = [];
+  const logger = {
+    error(...args: [string, ...unknown[]]): void {
+      errors.push(args);
+    },
+  };
 
   await initMermaidDiagrams({ document, mermaid, logger });
 
@@ -174,6 +207,7 @@ test("render failure keeps the source and logs the error", async () => {
   assert.equal(diagrams[1].replacedChildren, null);
   assert.equal(diagrams[1].textContent, "second");
   const tokenScope = created.find((element) => element.hidden);
+  assert.ok(tokenScope);
   assert.equal(tokenScope.removed, true);
   assert.equal(body.children.includes(tokenScope), false);
 });

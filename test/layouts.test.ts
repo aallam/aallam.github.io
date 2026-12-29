@@ -2,16 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { extractHtmlContract } from "./helpers/contract-extract.mjs";
+import { extractHtmlContract } from "./helpers/contract-extract.ts";
+import type { HtmlContract } from "./helpers/contract-extract.ts";
+import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, "dist");
-const fixture = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "test", "fixtures", "site-contract.json"), "utf8"),
-);
+const fixture = readSiteContractFixture(rootDir);
 
 const nonPostRoutes = ["/", "/about/", "/blog/", "/projects/", "/tags/", "/404.html"];
-const contractFields = [
+const contractFields: (keyof HtmlContract)[] = [
   "title",
   "description",
   "canonical",
@@ -36,7 +36,7 @@ const contractFields = [
   "readingTime",
 ];
 
-function readBuiltRoute(route) {
+function readBuiltRoute(route: string): string {
   return fs.readFileSync(path.join(distDir, fixture.routes[route].file), "utf8");
 }
 

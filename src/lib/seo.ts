@@ -1,8 +1,17 @@
 import { siteConfig } from "../config";
 import { formatXmlSchemaDate } from "./dates";
 import { postImage } from "./post-image";
-import type { Post } from "./posts";
 import { absoluteUrl, configuredBase } from "./urls";
+
+/** Minimal post fields needed to build blog post SEO metadata. */
+export interface SeoPostInput {
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+  date: Date;
+  image?: string;
+}
 
 /** Page-level inputs used to build the site SEO metadata contract. */
 export interface SeoPageInput {
@@ -175,11 +184,11 @@ export function seoForPage(page: SeoPageInput, base = defaultBase()): SeoResult 
 /**
  * Build SEO metadata for a blog post.
  *
- * @param post Post metadata from the content collection.
+ * @param post Post metadata including its canonical URL and publication date.
  * @param base Deployment base path, defaulting to `BASE_PATH` or `/`.
  * @returns SEO values including the effective social image and BlogPosting JSON-LD.
  */
-export function seoForPost(post: Post, base = defaultBase()): SeoResult {
+export function seoForPost(post: SeoPostInput, base = defaultBase()): SeoResult {
   return buildSeo(
     {
       title: post.title,

@@ -15,7 +15,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "test": "npm run check",
-    "test:unit": "node --import tsx --test test/*.test.mjs",
+    "test:unit": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit --runExternalCode",
     "check": "npm run build && npm run typecheck && npm run test:unit"
   },

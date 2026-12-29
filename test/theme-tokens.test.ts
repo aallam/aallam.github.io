@@ -6,10 +6,10 @@ import path from "node:path";
 const rootDir = process.cwd();
 const sassRoot = path.join(rootDir, "src", "styles");
 
-function walkFiles(dirPath) {
+function walkFiles(dirPath: string): string[] {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
 
-  return entries.flatMap((entry) => {
+  return entries.flatMap((entry): string[] => {
     const fullPath = path.join(dirPath, entry.name);
 
     if (entry.isDirectory()) {
@@ -20,7 +20,7 @@ function walkFiles(dirPath) {
   });
 }
 
-function sassFiles() {
+function sassFiles(): string[] {
   return walkFiles(sassRoot).filter((filePath) => /\.(sass|scss)$/.test(filePath));
 }
 
