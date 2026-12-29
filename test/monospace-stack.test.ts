@@ -35,7 +35,7 @@ test("compiled code styles use JetBrains Mono as the primary monospace font", ()
   );
   assert.match(
     html,
-    /code,tt\{[^}]*font-family:\s*var\(--font-monospace\)/,
+    /code\{[^}]*font-family:\s*var\(--font-monospace\)/,
     "expected compiled inline code styles to use JetBrains Mono first",
   );
   assert.match(

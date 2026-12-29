@@ -8,8 +8,10 @@ function addBreakOpportunities(text: string): ElementContent[] {
 
   for (const match of text.matchAll(BREAK_PATTERN)) {
     const end = (match.index ?? 0) + match[0].length;
-    parts.push({ type: "text", value: text.slice(lastIndex, end) });
-    parts.push({ type: "element", tagName: "wbr", properties: {}, children: [] });
+    parts.push(
+      { type: "text", value: text.slice(lastIndex, end) },
+      { type: "element", tagName: "wbr", properties: {}, children: [] },
+    );
     lastIndex = end;
   }
 

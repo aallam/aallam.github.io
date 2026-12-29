@@ -141,7 +141,7 @@ function extractHeadings(html: string): HeadingContract[] {
 
   for (const match of html.matchAll(/<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)) {
     const [, level, attributes, content] = match;
-    const idMatch = attributes.match(/\bid="([^"]*)"/);
+    const idMatch = /\bid="([^"]*)"/.exec(attributes);
     headings.push({
       level: Number(level),
       id: idMatch ? decodeEntities(idMatch[1]) : null,
@@ -154,15 +154,15 @@ function extractHeadings(html: string): HeadingContract[] {
 
 /** Extract the page contract fixture fields from a built HTML document. */
 export function extractHtmlContract(html: string, relativeFile: string): HtmlContract {
-  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
-  const descriptionMatch = html.match(/<meta name="description" content="([^"]*)"/i);
-  const canonicalMatch = html.match(/<link rel="canonical" href="([^"]*)"/i);
-  const ogImageMatch = html.match(/<meta property="og:image" content="([^"]*)"/i);
-  const bodyMatch = html.match(/<body[^>]*>\s*<div class="([^"]*)">\s*<div class="([^"]*)">/i);
-  const readingTimeMatch = html.match(/class="reading-time"[^>]*>\s*(\d+)\s+min/);
+  const titleMatch = /<title>([\s\S]*?)<\/title>/i.exec(html);
+  const descriptionMatch = /<meta name="description" content="([^"]*)"/i.exec(html);
+  const canonicalMatch = /<link rel="canonical" href="([^"]*)"/i.exec(html);
+  const ogImageMatch = /<meta property="og:image" content="([^"]*)"/i.exec(html);
+  const bodyMatch = /<body[^>]*>\s*<div class="([^"]*)">\s*<div class="([^"]*)">/i.exec(html);
+  const readingTimeMatch = /class="reading-time"[^>]*>\s*(\d+)\s+min/.exec(html);
   const metaContent = (selector: string, attribute: string): string | null => {
     const pattern = new RegExp(`<meta ${selector}="${attribute}" content="([^"]*)"`, "i");
-    const match = html.match(pattern);
+    const match = pattern.exec(html);
     return match ? decodeEntities(match[1]) : null;
   };
   let jsonLd: Record<string, unknown> | string | null = null;
@@ -243,13 +243,13 @@ export function extractAtomEntries(feedXml: string): AtomEntry[] {
 
   for (const match of feedXml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
     const block = match[1];
-    const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/);
-    const linkMatch = block.match(/<link href="([^"]*)"/);
-    const publishedMatch = block.match(/<published>([\s\S]*?)<\/published>/);
-    const updatedMatch = block.match(/<updated>([\s\S]*?)<\/updated>/);
-    const idMatch = block.match(/<id>([\s\S]*?)<\/id>/);
-    const summaryMatch = block.match(/<summary type="html">(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/summary>/);
-    const imageMatch = block.match(/<media:thumbnail[^>]*url="([^"]*)"/);
+    const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/.exec(block);
+    const linkMatch = /<link href="([^"]*)"/.exec(block);
+    const publishedMatch = /<published>([\s\S]*?)<\/published>/.exec(block);
+    const updatedMatch = /<updated>([\s\S]*?)<\/updated>/.exec(block);
+    const idMatch = /<id>([\s\S]*?)<\/id>/.exec(block);
+    const summaryMatch = /<summary type="html">(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/summary>/.exec(block);
+    const imageMatch = /<media:thumbnail[^>]*url="([^"]*)"/.exec(block);
 
     entries.push({
       title: titleMatch ? decodeEntities(titleMatch[1]) : null,
@@ -275,11 +275,11 @@ export function extractRssEntries(feedXml: string): RssEntry[] {
 
   for (const match of feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const block = match[1];
-    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
-    const descriptionMatch = block.match(/<description>([\s\S]*?)<\/description>/);
-    const pubDateMatch = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
-    const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
-    const guidMatch = block.match(/<guid[^>]*>([\s\S]*?)<\/guid>/);
+    const titleMatch = /<title>([\s\S]*?)<\/title>/.exec(block);
+    const descriptionMatch = /<description>([\s\S]*?)<\/description>/.exec(block);
+    const pubDateMatch = /<pubDate>([\s\S]*?)<\/pubDate>/.exec(block);
+    const linkMatch = /<link>([\s\S]*?)<\/link>/.exec(block);
+    const guidMatch = /<guid[^>]*>([\s\S]*?)<\/guid>/.exec(block);
 
     entries.push({
       title: titleMatch ? textContent(titleMatch[1]) : null,

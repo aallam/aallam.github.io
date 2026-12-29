@@ -21,27 +21,24 @@
       box-shadow: var(--color-paper) 0 0 0 5px;
       border-radius: 3px;
     }
-  }
-}
 
-.tags > .list {
-  & > .item {
-    font-family: var(--font-ui);
-    font-weight: 500;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 6rem;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 1.1rem;
-    background: var(--color-rule);
-    color: var(--color-ink-body);
-    letter-spacing: 0.12em;
-    margin: 0 0.5rem 1rem;
-    text-decoration: none;
-    display: inline-block;
+    & > .item {
+      font-family: var(--font-ui);
+      font-weight: 500;
+      text-transform: uppercase;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      background: var(--color-rule);
+      color: var(--color-ink-body);
+      letter-spacing: 0.12em;
+      margin: 0 0.5rem 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
   }
 }
 
@@ -69,7 +66,7 @@
     width: 75%;
     font-family: var(--font-display);
     font-weight: 500;
-    transition: all ease-in-out .2s;
+    transition: color .2s ease-in-out;
     font-size: 3.3rem;
     line-height: 1.15;
     letter-spacing: -0.04em;
@@ -105,7 +102,7 @@
     font-weight: 500;
     color: var(--color-ink-meta);
     text-align: right;
-    transition: all ease-in-out .2s;
+    transition: color .2s ease-in-out;
     font-size: 1.2rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.12em;

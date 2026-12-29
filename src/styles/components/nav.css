@@ -37,7 +37,9 @@
                 background: var(--color-rule-strong);
                 transform: scaleX(0);
                 transform-origin: left center;
-                transition: transform 180ms ease, background 180ms ease;
+                @media (prefers-reduced-motion: no-preference) {
+                    transition: transform 180ms ease, background 180ms ease;
+                }
             }
 
             &:hover {

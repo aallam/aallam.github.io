@@ -135,15 +135,13 @@ hr {
   width: 100%;
 }
 
-code,
-tt {
+code {
   font-family: var(--font-monospace);
   font-size: 1.4rem;
   line-height: 1.6;
 }
 
-:not(pre) > code,
-tt {
+:not(pre) > code {
   font-size: 0.8em;
   font-size-adjust: from-font;
   font-weight: 400;

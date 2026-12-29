@@ -15,7 +15,7 @@ export interface ParsedPostSource {
  * @returns Front matter data and the remaining body text.
  */
 export function parsePostSource(source: string): ParsedPostSource {
-  const match = source.match(FRONT_MATTER_PATTERN);
+  const match = FRONT_MATTER_PATTERN.exec(source);
   if (!match) {
     return { data: {}, body: source };
   }
