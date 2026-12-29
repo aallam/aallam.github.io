@@ -25,15 +25,8 @@ function markdownProcessorConfig(
   base: string,
 ): Pick<UnifiedProcessorOptions, "remarkPlugins" | "rehypePlugins" | "gfm" | "smartypants"> {
   return {
-    remarkPlugins: [
-      [remarkDiagramIncludes, { diagramDir }],
-      remarkMarkdownAlerts,
-    ],
-    rehypePlugins: [
-      rehypeInlineCodeBreaks,
-      rehypeTableScroll,
-      [rehypeBaseUrl, { base }],
-    ],
+    remarkPlugins: [[remarkDiagramIncludes, { diagramDir }], remarkMarkdownAlerts],
+    rehypePlugins: [rehypeInlineCodeBreaks, rehypeTableScroll, [rehypeBaseUrl, { base }]],
     gfm: true,
     smartypants: { backticks: false },
   };

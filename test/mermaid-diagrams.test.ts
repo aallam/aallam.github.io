@@ -153,13 +153,16 @@ test("theme variables map diagram tokens and keep the font stack", async () => {
   assert.equal(variables.clusterBorder, "--mermaid-cluster-border");
   assert.equal(
     variables.fontFamily,
-    "\"Source Sans 3 Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    '"Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   );
 });
 
 test("diagrams render light and dark variants and remove the token scope", async () => {
   const { initMermaidDiagrams } = await loadMermaidModule();
-  const { document, diagrams, body } = createDocument(["graph TD; A-->B;", "sequenceDiagram; C->>D;"], createTokens());
+  const { document, diagrams, body } = createDocument(
+    ["graph TD; A-->B;", "sequenceDiagram; C->>D;"],
+    createTokens(),
+  );
   const mermaid = createMermaid();
 
   await initMermaidDiagrams({ document, mermaid });
@@ -183,8 +186,14 @@ test("diagrams render light and dark variants and remove the token scope", async
     assert.equal(diagram.replacedChildren.length, 2);
     assert.equal(diagram.replacedChildren[0].className, "mermaid-variant mermaid-variant--light");
     assert.equal(diagram.replacedChildren[1].className, "mermaid-variant mermaid-variant--dark");
-    assert.match(diagram.replacedChildren[0].innerHTML, new RegExp(`data-id="mermaid-light-${index}"`));
-    assert.match(diagram.replacedChildren[1].innerHTML, new RegExp(`data-id="mermaid-dark-${index}"`));
+    assert.match(
+      diagram.replacedChildren[0].innerHTML,
+      new RegExp(`data-id="mermaid-light-${index}"`),
+    );
+    assert.match(
+      diagram.replacedChildren[1].innerHTML,
+      new RegExp(`data-id="mermaid-dark-${index}"`),
+    );
   }
 });
 

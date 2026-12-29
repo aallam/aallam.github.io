@@ -36,9 +36,15 @@ test("contract captures every page, feed, sitemap, and post route", () => {
 });
 
 test("clean post IDs map to exact public URLs and dates", () => {
-  assert.equal(fixture.posts["java-virtual-machine-architecture"].url, "/java-virtual-machine-architecture/");
+  assert.equal(
+    fixture.posts["java-virtual-machine-architecture"].url,
+    "/java-virtual-machine-architecture/",
+  );
   assert.equal(fixture.posts["java-memory-model"].url, "/java-memory-model/");
-  assert.equal(fixture.posts["java-8-interface-methods-for-android"].url, "/java-8-interface-methods-for-android/");
+  assert.equal(
+    fixture.posts["java-8-interface-methods-for-android"].url,
+    "/java-8-interface-methods-for-android/",
+  );
   assert.equal(
     fixture.posts["writing-libraries-is-writing-contracts"].url,
     "/writing-libraries-is-writing-contracts/",
@@ -49,7 +55,9 @@ test("clean post IDs map to exact public URLs and dates", () => {
 test("contract captures feed entries, sitemap entries, cards, and static files", () => {
   assert.equal(fixture.feeds["feed.xml"].length, 6);
   assert.equal(fixture.feeds["feed-gsoc.xml"].length, 0);
-  assert.ok(!fixture.feeds["feed.xml"].some((entry) => entry.link?.includes("reactivex-rxjava") ?? false));
+  assert.ok(
+    !fixture.feeds["feed.xml"].some((entry) => entry.link?.includes("reactivex-rxjava") ?? false),
+  );
   assert.ok(!fixture.posts["reactivex-rxjava"]);
   assert.ok(fixture.sitemap.includes("https://aallam.com/about/"));
   assert.ok(!fixture.sitemap.some((url) => url.includes("reactivex-rxjava")));

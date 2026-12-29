@@ -13,7 +13,10 @@ const fixture = readSiteContractFixture(rootDir);
 const tlaGrammar = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src", "lib", "shiki", "tla.tmLanguage.json"), "utf8"),
 ) as LanguageRegistration;
-const themeSource = fs.readFileSync(path.join(rootDir, "src", "styles", "base", "theme.css"), "utf8");
+const themeSource = fs.readFileSync(
+  path.join(rootDir, "src", "styles", "base", "theme.css"),
+  "utf8",
+);
 const homeHtml = fs.readFileSync(path.join(rootDir, "dist", "index.html"), "utf8");
 
 function walkFiles(dirPath: string): string[] {
@@ -60,10 +63,16 @@ function expectedCodeBlockCount(markdown: string): number {
 
 test("every post code block renders through Shiki and keeps its source blocks", () => {
   const totalBlocks = Object.entries(fixture.posts).reduce((sum, [id, post]) => {
-    const source = fs.readFileSync(path.join(rootDir, "src", "content", "blog", `${id}.md`), "utf8");
+    const source = fs.readFileSync(
+      path.join(rootDir, "src", "content", "blog", `${id}.md`),
+      "utf8",
+    );
     const markdown = source.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
     const expected = expectedCodeBlockCount(markdown);
-    const html = fs.readFileSync(path.join(rootDir, "dist", post.url.slice(1), "index.html"), "utf8");
+    const html = fs.readFileSync(
+      path.join(rootDir, "dist", post.url.slice(1), "index.html"),
+      "utf8",
+    );
     const actual = (html.match(/<pre class="astro-code[^"]*"/g) ?? []).length;
 
     assert.equal(actual, expected, `code block count changed for ${id}`);
@@ -135,13 +144,28 @@ test("language token adjustments match the site syntax palette", async () => {
     "java",
     "class Reorder {\n  void run(Thread worker) { worker.start(); new Thread(); synchronized (Reorder.class) {} }\n  long bits = 0x00000000FFFFFFFFL;\n}\n",
   );
-  assert.match(java, /color:inherit;font-weight:bold">\s*class<\/span><span style="color:var\(--code-type\);font-weight:bold"> Reorder/);
-  assert.match(java, /color:var\(--code-name\)"> worker<\/span><span style="color:inherit;font-weight:bold">\.<\/span><span style="color:var\(--code-name-accent\)">start/);
+  assert.match(
+    java,
+    /color:inherit;font-weight:bold">\s*class<\/span><span style="color:var\(--code-type\);font-weight:bold"> Reorder/,
+  );
+  assert.match(
+    java,
+    /color:var\(--code-name\)"> worker<\/span><span style="color:inherit;font-weight:bold">\.<\/span><span style="color:var\(--code-name-accent\)">start/,
+  );
   assert.match(java, /color:var\(--code-type\);font-weight:bold"> Thread/);
-  assert.match(java, /color:var\(--code-type\);font-weight:bold">Reorder<\/span><span style="color:inherit;font-weight:bold">\.<\/span><span style="color:var\(--code-name-accent\)">class/);
-  assert.match(java, /color:var\(--code-number\)"> 0x00000000FFFFFFFF<\/span><span style="color:var\(--code-name-accent\)">L/);
+  assert.match(
+    java,
+    /color:var\(--code-type\);font-weight:bold">Reorder<\/span><span style="color:inherit;font-weight:bold">\.<\/span><span style="color:var\(--code-name-accent\)">class/,
+  );
+  assert.match(
+    java,
+    /color:var\(--code-number\)"> 0x00000000FFFFFFFF<\/span><span style="color:var\(--code-name-accent\)">L/,
+  );
 
-  const typescript = render("typescript", "const server = new McpServer({ name: `found ${args.query}` });\n");
+  const typescript = render(
+    "typescript",
+    "const server = new McpServer({ name: `found ${args.query}` });\n",
+  );
   assert.match(typescript, /color:var\(--code-type\);font-weight:bold"> McpServer/);
   assert.match(typescript, /color:inherit">args\.query<\/span>/);
 
@@ -149,7 +173,10 @@ test("language token adjustments match the site syntax palette", async () => {
     "python",
     'import matplotlib.pyplot as plt\nconn = sqlite3.connect("db")\nprint conn\nagg.SUM("plays")\nx = True\n',
   );
-  assert.match(python, /color:var\(--code-name\)">matplotlib<\/span><span style="color:var\(--code-name\)">\.<\/span><span style="color:var\(--code-name\)">pyplot/);
+  assert.match(
+    python,
+    /color:var\(--code-name\)">matplotlib<\/span><span style="color:var\(--code-name\)">\.<\/span><span style="color:var\(--code-name\)">pyplot/,
+  );
   assert.match(python, /color:var\(--code-function\);font-weight:bold">connect/);
   assert.match(python, /color:inherit;font-weight:bold">print/);
   assert.match(python, /color:var\(--code-type\);font-weight:bold">SUM/);
@@ -167,14 +194,20 @@ test("language token adjustments match the site syntax palette", async () => {
   assert.match(shell, /color:var\(--code-name-accent\)">\$1/);
   assert.match(shell, /color:inherit;font-weight:bold">\[<\/span>/);
   assert.match(shell, /color:inherit;font-weight:bold">\]<\/span>/);
-  assert.match(shell, /color:inherit;font-weight:bold"> ><\/span><span style="color:inherit">&#x26;2/);
+  assert.match(
+    shell,
+    /color:inherit;font-weight:bold"> ><\/span><span style="color:inherit">&#x26;2/,
+  );
   assert.match(shell, /color:inherit">0<\/span>/);
 
-  const c = render("c", '#include <stdio.h>\nint main(void) {\n  printf("hi\\n");\n  return 0;\n}\n');
+  const c = render(
+    "c",
+    '#include <stdio.h>\nint main(void) {\n  printf("hi\\n");\n  return 0;\n}\n',
+  );
   assert.match(c, /color:var\(--code-heading\);font-weight:bold">#include /);
   assert.match(c, /color:inherit">&#x3C;stdio\.h>/);
   assert.match(c, /color:var\(--code-function\);font-weight:bold"> main/);
-  assert.match(c, /color:var\(--code-name\)">  printf/);
+  assert.match(c, /color:var\(--code-name\)"> {2}printf/);
 });
 
 test("Shiki token variables resolve to the baseline light and dark code palette", () => {
@@ -203,11 +236,17 @@ test("Shiki token variables resolve to the baseline light and dark code palette"
   assert.match(homeHtml, /--code-comment: ?#948c80/);
 
   const usedVariables = new Set(
-    JSON.stringify(aallamShikiTheme).match(/var\((--[a-z0-9-]+)\)/g)?.map((value) => value.slice(4, -1)) ?? [],
+    JSON.stringify(aallamShikiTheme)
+      .match(/var\((--[a-z0-9-]+)\)/g)
+      ?.map((value) => value.slice(4, -1)) ?? [],
   );
   assert.ok(usedVariables.size > 0);
   for (const variable of usedVariables) {
-    assert.match(themeSource, new RegExp(`${variable}:`), `${variable} should be defined in theme.css`);
+    assert.match(
+      themeSource,
+      new RegExp(`${variable}:`),
+      `${variable} should be defined in theme.css`,
+    );
   }
 });
 

@@ -14,18 +14,16 @@ const showHeader = showsHeaderFor(pageKind);
 const profileSrc = siteConfig.externalImage ? siteConfig.picture : withBase(siteConfig.picture);
 ---
 
-{
-  showHeader && (
-    <header class={`header-home ${siteConfig.animation ? "animated" : ""}`}>
-      <a class="link" href={withBase("/about")}>
-        <img class="selfie" width="320" height="320" alt={siteConfig.name} src={profileSrc} />
-      </a>
+{showHeader && (
+  <header class={`header-home ${siteConfig.animation ? "animated" : ""}`}>
+    <a class="link" href={withBase("/about")}>
+      <img class="selfie" width="320" height="320" alt={siteConfig.name} src={profileSrc} />
+    </a>
 
-      <h1 class="title">{siteConfig.name}</h1>
+    <h1 class="title">{siteConfig.name}</h1>
 
-      <SocialLinks />
-    </header>
-  )
-}
+    <SocialLinks />
+  </header>
+)}
 
 <Nav pageKind={pageKind} />

@@ -23,7 +23,10 @@ test("withBase prefixes internal paths and keeps external references intact", ()
   assert.equal(withBase("/", "/preview/"), "/preview/");
   assert.equal(withBase("/", "/"), "/");
   assert.equal(withBase("assets/images/profile.webp", "/"), "/assets/images/profile.webp");
-  assert.equal(withBase("./assets/images/doodle/coffee.png", "/preview/"), "/preview/assets/images/doodle/coffee.png");
+  assert.equal(
+    withBase("./assets/images/doodle/coffee.png", "/preview/"),
+    "/preview/assets/images/doodle/coffee.png",
+  );
   assert.equal(withBase("/assets/x", "/"), "/assets/x");
   assert.equal(withBase("https://example.com/x", "/preview/"), "https://example.com/x");
   assert.equal(withBase("//cdn.example.com/x", "/preview/"), "//cdn.example.com/x");

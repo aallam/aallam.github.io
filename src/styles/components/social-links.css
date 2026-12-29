@@ -12,7 +12,7 @@
     height: 35px;
     width: 35px;
     color: var(--color-ink-heading);
-    transition: color .2s ease-in-out;
+    transition: color 0.2s ease-in-out;
 
     &:hover,
     &:focus-visible {
@@ -21,7 +21,7 @@
 
     &:hover:before {
       opacity: 1;
-      transform: translate3d(0,0,0);
+      transform: translate3d(0, 0, 0);
       white-space: nowrap;
     }
 
@@ -41,9 +41,11 @@
       line-height: 22px;
       opacity: 0;
       @media (prefers-reduced-motion: no-preference) {
-        transition: opacity 150ms linear, transform 150ms linear;
+        transition:
+          opacity 150ms linear,
+          transform 150ms linear;
       }
-      transform: translate3d(0,-8px,0);
+      transform: translate3d(0, -8px, 0);
       z-index: 99;
     }
 
@@ -59,19 +61,21 @@
       border-bottom: 6px solid var(--color-tooltip-bg);
       opacity: 0;
       @media (prefers-reduced-motion: no-preference) {
-        transition: opacity 150ms linear, transform 150ms linear;
+        transition:
+          opacity 150ms linear,
+          transform 150ms linear;
       }
-      transform: translate3d(0,-8px,0);
+      transform: translate3d(0, -8px, 0);
       z-index: 100;
     }
 
     &:hover:after {
       opacity: 1;
-      transform: translate3d(0,0,0);
+      transform: translate3d(0, 0, 0);
     }
   }
 
   & > .link > .icon {
-    transition: color .2s ease-in-out;
+    transition: color 0.2s ease-in-out;
   }
 }

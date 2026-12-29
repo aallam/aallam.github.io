@@ -4,11 +4,7 @@ import { spawnSync } from "node:child_process";
 import { siteConfig } from "../config.ts";
 import { parsePostSource } from "./post-source.ts";
 import { postSchema, type PostFrontMatter } from "./post-schema.ts";
-import {
-  CARD_HEIGHT,
-  CARD_WIDTH,
-  renderPostTitleCard,
-} from "./post-title-card.ts";
+import { CARD_HEIGHT, CARD_WIDTH, renderPostTitleCard } from "./post-title-card.ts";
 import { readingTimeMinutes } from "./reading-time.ts";
 
 const DEFAULT_CACHE_DIR = ".astro-cache/post-title-cards";
@@ -79,7 +75,7 @@ export function loadPostCardSources(rootDir: string): PostCardSource[] {
       parsed = postSchema.parse(data);
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
-      throw new Error(`Invalid post front matter in ${sourcePath}: ${detail}`);
+      throw new Error(`Invalid post front matter in ${sourcePath}: ${detail}`, { cause: error });
     }
     if (parsed.image) {
       return [];
@@ -136,9 +132,7 @@ function generatePng(rasterizer: string, svgPath: string, pngPath: string): void
   }
 
   if (result.status !== 0) {
-    throw new Error(
-      `failed to generate social card for ${svgPath}: ${result.stderr ?? ""}`,
-    );
+    throw new Error(`failed to generate social card for ${svgPath}: ${result.stderr ?? ""}`);
   }
 }
 
@@ -189,10 +183,7 @@ function updateCardCache(params: {
 
 function syncDestinationPng(destinationPng: string, cachedPngPath: string): void {
   const cachedPng = fs.readFileSync(cachedPngPath);
-  if (
-    !fs.existsSync(destinationPng) ||
-    !cachedPng.equals(fs.readFileSync(destinationPng))
-  ) {
+  if (!fs.existsSync(destinationPng) || !cachedPng.equals(fs.readFileSync(destinationPng))) {
     fs.writeFileSync(destinationPng, cachedPng);
   }
 }
@@ -206,15 +197,10 @@ function syncDestinationPng(destinationPng: string, cachedPngPath: string): void
  * @param options Optional paths and post overrides used by tests.
  * @returns Metadata for every generated card.
  */
-export function generatePostCards(
-  options: GeneratePostCardsOptions = {},
-): GeneratedPostCard[] {
+export function generatePostCards(options: GeneratePostCardsOptions = {}): GeneratedPostCard[] {
   const rootDir = options.rootDir ?? process.cwd();
   const cacheDir = path.resolve(rootDir, options.cacheDir ?? DEFAULT_CACHE_DIR);
-  const destinationDir = path.resolve(
-    rootDir,
-    options.destinationDir ?? DEFAULT_DESTINATION_DIR,
-  );
+  const destinationDir = path.resolve(rootDir, options.destinationDir ?? DEFAULT_DESTINATION_DIR);
   const posts = options.posts ?? loadPostCardSources(rootDir);
   const siteLabel = new URL(siteConfig.url).host;
 

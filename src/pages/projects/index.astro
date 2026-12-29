@@ -17,15 +17,15 @@ const projects = visiblePosts(allPosts).filter((post) => post.projects);
   pageKind={STATIC_PAGES.projects.pageKind}
 >
   <section class="list">
-    {
-      projects.map((post) => (
-        <div class={`item ${post.star === true ? "star" : ""}`}>
-          <a class="url" href={withBase(post.url)}>
-            <time class="date" datetime={formatIsoDate(post.date)}>{formatPostDate(post.date, "short")}</time>
-            <h3 class="title">{post.title}</h3>
-          </a>
-        </div>
-      ))
-    }
+    {projects.map((post) => (
+      <div class={`item ${post.star === true ? "star" : ""}`}>
+        <a class="url" href={withBase(post.url)}>
+          <time class="date" datetime={formatIsoDate(post.date)}>
+            {formatPostDate(post.date, "short")}
+          </time>
+          <h3 class="title">{post.title}</h3>
+        </a>
+      </div>
+    ))}
   </section>
 </PageLayout>

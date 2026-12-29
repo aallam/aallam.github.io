@@ -28,9 +28,30 @@ interface TitleLayout {
 }
 
 const TITLE_LAYOUTS: TitleLayout[] = [
-  { max_lines: 1, max_chars: 13, font_size: 112, line_height: 112, first_line_y: 340, subtitle_gap: 108 },
-  { max_lines: 2, max_chars: 16, font_size: 98, line_height: 96, first_line_y: 300, subtitle_gap: 74 },
-  { max_lines: 3, max_chars: 18, font_size: 80, line_height: 78, first_line_y: 250, subtitle_gap: 58 },
+  {
+    max_lines: 1,
+    max_chars: 13,
+    font_size: 112,
+    line_height: 112,
+    first_line_y: 340,
+    subtitle_gap: 108,
+  },
+  {
+    max_lines: 2,
+    max_chars: 16,
+    font_size: 98,
+    line_height: 96,
+    first_line_y: 300,
+    subtitle_gap: 74,
+  },
+  {
+    max_lines: 3,
+    max_chars: 18,
+    font_size: 80,
+    line_height: 78,
+    first_line_y: 250,
+    subtitle_gap: 58,
+  },
 ];
 
 const MONTH_NAMES = [
@@ -160,9 +181,7 @@ function subtitleBlock(description: string, layout: TitleLayout, titleLineCount:
 
   const lines = wrapWords(normalized, SUBTITLE_MAX_LINES, SUBTITLE_MAX_CHARS, true) ?? [];
   const startY =
-    layout.first_line_y +
-    (titleLineCount - 1) * layout.line_height +
-    layout.subtitle_gap;
+    layout.first_line_y + (titleLineCount - 1) * layout.line_height + layout.subtitle_gap;
 
   return lines
     .map((line, index) => {
@@ -203,11 +222,7 @@ export function renderPostTitleCard(input: PostTitleCardInput): string {
       return `<text x="100" y="${y}" font-family="${SERIF_FONT_FAMILY}" font-size="${layout.font_size}" font-weight="500" fill="${TITLE_COLOR}" letter-spacing="-0.028em">${escapeHtml(line)}</text>`;
     })
     .join("\n      ");
-  const subtitleMarkup = subtitleBlock(
-    input.description,
-    layout,
-    titleLines.length,
-  );
+  const subtitleMarkup = subtitleBlock(input.description, layout, titleLines.length);
   const readTimeMarkup = readTimeBlock(input.readTimeMinutes);
   const accessibilityDescription = [input.title, input.description]
     .map((value) => value.trim())

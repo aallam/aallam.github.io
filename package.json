@@ -16,8 +16,11 @@
     "build": "astro build",
     "test": "npm run check",
     "test:unit": "node --import tsx --test test/*.test.ts",
-    "typecheck": "tsc --noEmit --runExternalCode",
-    "check": "npm run build && npm run typecheck && npm run test:unit"
+    "typecheck": "node node_modules/@typescript/typescript/bin/tsc --noEmit --runExternalCode",
+    "check": "npm run build && npm run typecheck && npm run lint && npm run format:check && npm run test:unit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -31,14 +34,25 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
+    "@eslint/js": "^10.0.1",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.12",
+    "@typescript/typescript": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-flat-gitignore": "^2.4.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
     "remark-rehype": "^11.1.2",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
   },
   "overrides": {
     "svgo": {

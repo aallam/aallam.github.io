@@ -17,7 +17,10 @@ export const aallamShikiTheme = {
       settings: { foreground: "var(--code-comment)", fontStyle: "italic" },
     },
     {
-      scope: ["comment.block.documentation", "comment.block.documentation punctuation.definition.comment"],
+      scope: [
+        "comment.block.documentation",
+        "comment.block.documentation punctuation.definition.comment",
+      ],
       settings: { foreground: "var(--code-heading)", fontStyle: "bold italic" },
     },
     {
@@ -48,7 +51,12 @@ export const aallamShikiTheme = {
       settings: { foreground: "inherit" },
     },
     {
-      scope: ["string.unquoted", "string.unquoted.argument", "string.unquoted.argument.shell", "string.unquoted.plain.out"],
+      scope: [
+        "string.unquoted",
+        "string.unquoted.argument",
+        "string.unquoted.argument.shell",
+        "string.unquoted.plain.out",
+      ],
       settings: { foreground: "inherit" },
     },
     {
@@ -165,7 +173,11 @@ export const aallamShikiTheme = {
       settings: { foreground: "inherit", fontStyle: "normal" },
     },
     {
-      scope: ["meta.preprocessor", "keyword.control.directive.include", "punctuation.definition.directive"],
+      scope: [
+        "meta.preprocessor",
+        "keyword.control.directive.include",
+        "punctuation.definition.directive",
+      ],
       settings: { foreground: "var(--code-heading)", fontStyle: "bold" },
     },
     {
@@ -180,22 +192,14 @@ export const aallamShikiTheme = {
       },
     },
     {
-      scope: [
-        "markup.inserted",
-        "meta.diff.header.to-file",
-        "punctuation.definition.inserted",
-      ],
+      scope: ["markup.inserted", "meta.diff.header.to-file", "punctuation.definition.inserted"],
       settings: {
         foreground: "var(--code-diff-text)",
         background: "var(--code-diff-insert-bg)",
       },
     },
     {
-      scope: [
-        "markup.deleted",
-        "meta.diff.header.from-file",
-        "punctuation.definition.deleted",
-      ],
+      scope: ["markup.deleted", "meta.diff.header.from-file", "punctuation.definition.deleted"],
       settings: {
         foreground: "var(--code-diff-text)",
         background: "var(--code-diff-delete-bg)",

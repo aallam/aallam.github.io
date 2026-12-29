@@ -60,7 +60,9 @@ test("inline SVG diagrams consume runtime diagram tokens", () => {
 });
 
 test("static article diagrams are inline SVG includes", () => {
-  const postFiles = walkFiles(path.join(rootDir, "src", "content", "blog")).filter((filePath) => filePath.endsWith(".md"));
+  const postFiles = walkFiles(path.join(rootDir, "src", "content", "blog")).filter((filePath) =>
+    filePath.endsWith(".md"),
+  );
 
   for (const filePath of postFiles) {
     const post = fs.readFileSync(filePath, "utf8");
@@ -71,22 +73,35 @@ test("static article diagrams are inline SVG includes", () => {
     );
   }
 
-  const html = fs.readFileSync(path.join(rootDir, "dist", "java-virtual-machine-architecture", "index.html"), "utf8");
+  const html = fs.readFileSync(
+    path.join(rootDir, "dist", "java-virtual-machine-architecture", "index.html"),
+    "utf8",
+  );
 
   assert.match(html, /<svg class="diagram diagram--jvm" viewBox="0 0 960 472"/);
   assert.doesNotMatch(html, /assets\/diagrams\//);
 });
 
 test("Mermaid styles use runtime Mermaid tokens", () => {
-  const postStyles = fs.readFileSync(path.join(rootDir, "src", "styles", "pages", "post.css"), "utf8");
+  const postStyles = fs.readFileSync(
+    path.join(rootDir, "src", "styles", "pages", "post.css"),
+    "utf8",
+  );
 
   for (const className of ["model", "catalog", "tool", "working", "stored", "broken"]) {
-    assert.match(postStyles, new RegExp(`\\.${className}\\b`), `expected a style for .${className}`);
+    assert.match(
+      postStyles,
+      new RegExp(`\\.${className}\\b`),
+      `expected a style for .${className}`,
+    );
   }
   assert.match(postStyles, /\.label-container[\s\S]*?fill:\s*var\(--mermaid-/);
   assert.match(postStyles, /\.nodeLabel[\s\S]*?color:\s*var\(--mermaid-/);
   assert.match(postStyles, /\.mermaid-variant--dark[\s\S]*?display:\s*none/);
-  assert.match(postStyles, /:root\[data-theme="dark"\] \.post > \.mermaid[\s\S]*?\.mermaid-variant--light/);
+  assert.match(
+    postStyles,
+    /:root\[data-theme="dark"\] \.post > \.mermaid[\s\S]*?\.mermaid-variant--light/,
+  );
 });
 
 test("post-authored inline colors use runtime tokens", () => {

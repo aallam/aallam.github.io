@@ -9,12 +9,12 @@
 
   @media only screen and (max-width: 400px) {
     justify-content: flex-start;
-    margin: .9rem 0 0 7.2rem;
+    margin: 0.9rem 0 0 7.2rem;
   }
 
   @media only screen and (min-width: 400px) and (max-width: 1050px) {
     justify-content: flex-start;
-    margin: .9rem 0 0 7.2rem;
+    margin: 0.9rem 0 0 7.2rem;
   }
 
   & > .share-x,
@@ -27,7 +27,9 @@
     color: var(--color-ink-body);
     text-decoration: none;
     line-height: 1;
-    transition: color .15s ease, opacity .15s ease;
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
 
     @media only screen and (max-width: 400px) {
       margin: 0 1rem 0 0;

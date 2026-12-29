@@ -1,7 +1,6 @@
 import type { Blockquote, Html, Paragraph, Root, Text } from "mdast";
 
-const ALERT_TYPES = ["NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"] as const;
-type AlertType = (typeof ALERT_TYPES)[number];
+type AlertType = "NOTE" | "TIP" | "IMPORTANT" | "WARNING" | "CAUTION";
 
 const ICONS: Record<AlertType, { name: string; path: string }> = {
   NOTE: {

@@ -18,7 +18,14 @@ const profileSrc = siteConfig.externalImage ? siteConfig.picture : withBase(site
 <section class="author">
   <div class="identity">
     <div class="toleft">
-      <img class="selfie" width="320" height="320" loading="lazy" src={profileSrc} alt={siteConfig.name} />
+      <img
+        class="selfie"
+        width="320"
+        height="320"
+        loading="lazy"
+        src={profileSrc}
+        alt={siteConfig.name}
+      />
     </div>
 
     <div class="details">
@@ -28,16 +35,43 @@ const profileSrc = siteConfig.externalImage ? siteConfig.picture : withBase(site
   </div>
 
   <div class="share">
-    <a class="share-bluesky" href={`https://bsky.app/intent/compose?text=${encodedShareText}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky" title="Share on Bluesky">
-      <svg class="icon icon-bsky"><use href="#icon-bsky" /></svg>
+    <a
+      class="share-bluesky"
+      href={`https://bsky.app/intent/compose?text=${encodedShareText}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Share on Bluesky"
+      title="Share on Bluesky"
+    >
+      <svg class="icon icon-bsky">
+        <use href="#icon-bsky" />
+      </svg>
     </a>
 
-    <a class="share-x" href={`https://x.com/intent/tweet?text=${encodedShareText}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X">
-      <svg class="icon icon-x"><use href="#icon-x" /></svg>
+    <a
+      class="share-x"
+      href={`https://x.com/intent/tweet?text=${encodedShareText}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Share on X"
+      title="Share on X"
+    >
+      <svg class="icon icon-x">
+        <use href="#icon-x" />
+      </svg>
     </a>
 
-    <a class="share-linkedin" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn">
-      <svg class="icon icon-linkedin"><use href="#icon-linkedin" /></svg>
+    <a
+      class="share-linkedin"
+      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Share on LinkedIn"
+      title="Share on LinkedIn"
+    >
+      <svg class="icon icon-linkedin">
+        <use href="#icon-linkedin" />
+      </svg>
     </a>
   </div>
 </section>

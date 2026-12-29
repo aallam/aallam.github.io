@@ -248,7 +248,8 @@ export function extractAtomEntries(feedXml: string): AtomEntry[] {
     const publishedMatch = /<published>([\s\S]*?)<\/published>/.exec(block);
     const updatedMatch = /<updated>([\s\S]*?)<\/updated>/.exec(block);
     const idMatch = /<id>([\s\S]*?)<\/id>/.exec(block);
-    const summaryMatch = /<summary type="html">(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/summary>/.exec(block);
+    const summaryMatch =
+      /<summary type="html">(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/summary>/.exec(block);
     const imageMatch = /<media:thumbnail[^>]*url="([^"]*)"/.exec(block);
 
     entries.push({

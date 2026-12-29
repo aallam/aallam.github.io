@@ -40,9 +40,8 @@ function titleLines(svg: string): string[] {
 }
 
 function subtitleLines(svg: string): string[] {
-  return Array.from(
-    svg.matchAll(/<text[^>]*font-size="21"[^>]*>(.*?)<\/text>/gm),
-    (match) => decodeEntities(match[1]),
+  return Array.from(svg.matchAll(/<text[^>]*font-size="21"[^>]*>(.*?)<\/text>/gm), (match) =>
+    decodeEntities(match[1]),
   );
 }
 
@@ -65,7 +64,10 @@ test("long unbroken title is truncated within the card budget", () => {
   const lines = titleLines(svg);
 
   assert.ok(lines.length > 0);
-  assert.ok(lines.every((line) => line.length <= 18), `lines: ${JSON.stringify(lines)}`);
+  assert.ok(
+    lines.every((line) => line.length <= 18),
+    `lines: ${JSON.stringify(lines)}`,
+  );
   assert.ok(lines.some((line) => line.endsWith("…")));
   assert.ok(!lines.some((line) => line.length === 34));
   assert.doesNotMatch(svg, /min read/);
@@ -89,7 +91,10 @@ test("long subtitle is truncated to two lines", () => {
   const lines = subtitleLines(svg);
 
   assert.ok(lines.length <= 2);
-  assert.ok(lines.every((line) => line.length <= 60), `lines: ${JSON.stringify(lines)}`);
+  assert.ok(
+    lines.every((line) => line.length <= 60),
+    `lines: ${JSON.stringify(lines)}`,
+  );
 });
 
 function createTempProject() {
@@ -197,7 +202,7 @@ test("missing PNG is rasterized even when SVG is unchanged", () => {
 });
 
 test("failed rasterization leaves a consistent cache for retry", () => {
-  const { tempDir, binDir, logPath, postPath } = createTempProject();
+  const { tempDir, binDir, postPath } = createTempProject();
   const pathEnv = `${binDir}${path.delimiter}${process.env.PATH ?? ""}`;
   const cacheDir = path.join(tempDir, ".astro-cache", "post-title-cards");
   const svgPath = path.join(cacheDir, "example.svg");

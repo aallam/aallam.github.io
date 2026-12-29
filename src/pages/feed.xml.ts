@@ -15,9 +15,7 @@ export const GET: APIRoute = async () => {
   const now = formatXmlSchemaDate(new Date());
   const entries = await Promise.all(
     posts.map(async (post) => {
-      const postTitle = xmlEscape(
-        normalizeWhitespaceText(stripHtmlTags(smartifyText(post.title))),
-      );
+      const postTitle = xmlEscape(normalizeWhitespaceText(stripHtmlTags(smartifyText(post.title))));
       const link = absoluteUrl(post.url, base);
       const content = (await renderMarkdownHtml(post.body, base)).trim();
       const image = xmlEscape(absoluteUrl(postImage(post), base));
@@ -38,9 +36,7 @@ export const GET: APIRoute = async () => {
         <name></name>
       </author>
 ${categories.map((category) => `      <category term="${xmlEscape(category)}" />`).join("\n")}${categories.length > 0 ? "\n" : ""}${
-        summary
-          ? `      <summary type="html"><![CDATA[${summary}]]></summary>\n`
-          : ""
+        summary ? `      <summary type="html"><![CDATA[${summary}]]></summary>\n` : ""
       }      <media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="${image}" />
       <media:content medium="image" url="${image}" xmlns:media="http://search.yahoo.com/mrss/" />
     </entry>`;

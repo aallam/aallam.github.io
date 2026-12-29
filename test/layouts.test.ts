@@ -71,7 +71,10 @@ test("navigation, theme toggle, favicon, and asset paths preserve shell markup",
     assert.equal((html.match(/class="theme-toggle-icon/g) ?? []).length, 2);
     assert.match(html, /data-theme-toggle/);
     assert.match(html, /<script type="module">[\s\S]*themechange/);
-    assert.match(html, /rel="icon" type="image\/svg\+xml" href="\/assets\/images\/favicon\/favicon\.svg"/);
+    assert.match(
+      html,
+      /rel="icon" type="image\/svg\+xml" href="\/assets\/images\/favicon\/favicon\.svg"/,
+    );
     assert.match(html, /\/assets\/images\/favicon\/apple-touch-icon\.png/);
     assert.equal((html.match(/rel="(?:icon|apple-touch-icon)"/g) ?? []).length, 2);
     assert.doesNotMatch(html, /apple-touch-icon-\d+x\d+|favicon-\d+x\d+\.png/);
@@ -95,7 +98,10 @@ test("shell icons and metadata use modern HTML conventions", () => {
   assert.doesNotMatch(home, /xlink:href|apple-touch-icon-precomposed|msapplication-/);
   assert.doesNotMatch(post, /xlink:href/);
   assert.match(home, /<use href="#icon-bsky"><\/use>/);
-  assert.match(home, /<meta name="twitter:image" content="https:\/\/aallam\.com\/assets\/images\/social-card\.png">/);
+  assert.match(
+    home,
+    /<meta name="twitter:image" content="https:\/\/aallam\.com\/assets\/images\/social-card\.png">/,
+  );
 });
 
 test("all page and post route files are emitted", () => {

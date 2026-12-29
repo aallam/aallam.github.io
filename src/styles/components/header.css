@@ -1,40 +1,42 @@
 .header-home {
-    display: block;
-    margin: 0 auto;
-    text-align: center;
-    position: relative;
-    z-index: 99;
+  display: block;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 99;
 
-    & > .link > .selfie {
-        width: 125px;
-        margin-bottom: 25px;
-        border-radius: 100%;
-        transition: box-shadow .2s, opacity .2s;
-        opacity: 1;
+  & > .link > .selfie {
+    width: 125px;
+    margin-bottom: 25px;
+    border-radius: 100%;
+    transition:
+      box-shadow 0.2s,
+      opacity 0.2s;
+    opacity: 1;
 
-        &:hover {
-            box-shadow: var(--shadow-portrait);
-            opacity: .8;
-        }
+    &:hover {
+      box-shadow: var(--shadow-portrait);
+      opacity: 0.8;
+    }
+  }
+
+  & > .title {
+    font-family: var(--font-display);
+    font-size: 6.8rem;
+    line-height: 0.93;
+    letter-spacing: -0.06em;
+    margin: 0 0 2.6rem;
+
+    @media only screen and (max-width: 400px) {
+      font-size: 5rem;
     }
 
-    & > .title {
-        font-family: var(--font-display);
-        font-size: 6.8rem;
-        line-height: 0.93;
-        letter-spacing: -0.06em;
-        margin: 0 0 2.6rem;
-
-        @media only screen and (max-width: 400px) {
-            font-size: 5rem;
-        }
-
-        @media only screen and (min-width: 400px) and (max-width: 1050px) {
-            font-size: 5.8rem;
-        }
+    @media only screen and (min-width: 400px) and (max-width: 1050px) {
+      font-size: 5.8rem;
     }
+  }
 
-    & > .social-links {
-        margin-top: 0;
-    }
+  & > .social-links {
+    margin-top: 0;
+  }
 }

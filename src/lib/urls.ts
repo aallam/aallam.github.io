@@ -84,10 +84,7 @@ export function withBase(path: string, base = configuredBase()): string {
   }
 
   const baseWithoutTrailingSlash = normalizedBase.slice(0, -1);
-  if (
-    normalizedPath === baseWithoutTrailingSlash ||
-    normalizedPath.startsWith(normalizedBase)
-  ) {
+  if (normalizedPath === baseWithoutTrailingSlash || normalizedPath.startsWith(normalizedBase)) {
     return normalizedPath;
   }
 

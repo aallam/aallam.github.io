@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { hasPreformattedContent } from "../src/lib/markdown-content.ts";
 
 test("detects fenced, indented, and raw preformatted blocks", () => {
-  assert.equal(hasPreformattedContent('Inline ```backticks``` in prose.'), false);
+  assert.equal(hasPreformattedContent("Inline ```backticks``` in prose."), false);
   assert.equal(hasPreformattedContent("A paragraph with `code`.\n\n* list item\n"), false);
 
   assert.equal(hasPreformattedContent("```ts\nconst x = 1;\n```\n"), true);

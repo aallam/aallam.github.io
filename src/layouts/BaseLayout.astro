@@ -32,7 +32,7 @@ const wrapperClass = `wrapper-${siteConfig.width}`;
 const innerClass = wrapperClassFor(pageKind);
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -51,7 +51,12 @@ const innerClass = wrapperClassFor(pageKind);
     <link rel="preload" href={newsreaderLatinUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sourceSansLatinUrl} as="font" type="font/woff2" crossorigin />
 
-    <link rel="alternate" type="application/rss+xml" title={siteConfig.title} href={absoluteUrl("/feed.xml")} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={siteConfig.title}
+      href={absoluteUrl("/feed.xml")}
+    />
 
     <Analytics />
   </head>

@@ -6,5 +6,10 @@ const year = new Date().getUTCFullYear();
 ---
 
 <footer class="footer-main">
-  {siteConfig.name} © {year} <a class="link" href={withBase("/feed.xml")} target="_blank" rel="noopener noreferrer"><svg class="icon icon-rss"><use href="#icon-rss" /></svg></a>
+  {siteConfig.name} © {year}{" "}
+  <a class="link" href={withBase("/feed.xml")} target="_blank" rel="noopener noreferrer">
+    <svg class="icon icon-rss">
+      <use href="#icon-rss" />
+    </svg>
+  </a>
 </footer>

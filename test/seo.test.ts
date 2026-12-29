@@ -90,10 +90,7 @@ test("seoForPost builds BlogPosting metadata and escapes JSON-LD text", () => {
 
   assert.equal(seo.title, "Java Memory & Model | Mouaad Aallam");
   assert.equal(seo.canonical, "https://aallam.com/java-memory-model/");
-  assert.equal(
-    seo.image,
-    "https://aallam.com/assets/images/generated/posts/java-memory-model.png",
-  );
+  assert.equal(seo.image, "https://aallam.com/assets/images/generated/posts/java-memory-model.png");
   assert.equal(seo.type, "article");
   assert.equal(seo.publishedTime, "2026-01-02T12:10:00+00:00");
   assert.equal(seo.jsonLd["@type"], "BlogPosting");
@@ -105,10 +102,7 @@ test("seoForPost builds BlogPosting metadata and escapes JSON-LD text", () => {
     "@id": "https://aallam.com/java-memory-model/",
   });
 
-  const withImage = seoForPost(
-    { ...post, image: "/assets/images/blog/custom.png" },
-    "/preview/",
-  );
+  const withImage = seoForPost({ ...post, image: "/assets/images/blog/custom.png" }, "/preview/");
   assert.equal(withImage.image, "https://aallam.com/preview/assets/images/blog/custom.png");
   assert.equal(withImage.canonical, "https://aallam.com/preview/java-memory-model/");
 });

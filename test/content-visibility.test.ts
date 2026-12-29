@@ -39,10 +39,10 @@ test("visibleBlogPosts excludes hidden and non-blog entries", () => {
   const unlisted = { url: "/unlisted/", blog: true, unlisted: true };
   const second = { url: "/second/", blog: true };
 
-  assert.deepEqual(
-    visibleBlogPosts([first, nonBlog, missingBlog, archived, unlisted, second]),
-    [first, second],
-  );
+  assert.deepEqual(visibleBlogPosts([first, nonBlog, missingBlog, archived, unlisted, second]), [
+    first,
+    second,
+  ]);
   assert.deepEqual(visibleBlogPosts([nonBlog, missingBlog, archived, unlisted]), []);
 });
 
@@ -54,10 +54,10 @@ test("relatedPosts excludes current, hidden, duplicates, and respects the limit"
   const unrelated = { url: "/other/", tags: ["python"] };
   const third = { url: "/third/", tags: ["jvm"] };
 
-  assert.deepEqual(
-    relatedPosts([first, hidden, second, unrelated, third, first], current, 2),
-    [first, second],
-  );
+  assert.deepEqual(relatedPosts([first, hidden, second, unrelated, third, first], current, 2), [
+    first,
+    second,
+  ]);
 });
 
 test("relatedPosts matches the current post by URL for plain records", () => {
@@ -74,10 +74,7 @@ test("sitemapPages filters excluded and noindex pages", () => {
   const hidden = { url: "/hidden/", sitemap: false };
   const noindex = { url: "/noindex/", noindex: true };
 
-  assert.deepEqual(
-    sitemapPages([article, hidden, about, noindex]),
-    [article, about],
-  );
+  assert.deepEqual(sitemapPages([article, hidden, about, noindex]), [article, about]);
 });
 
 test("GSoC feed stays empty without visible GSOC posts", () => {

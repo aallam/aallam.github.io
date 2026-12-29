@@ -36,20 +36,19 @@ const links: SocialLink[] = [
 ---
 
 <div class="social-links">
-  {
-    links.map((link) => (
-      <>
-        <a
-          class="link"
-          data-title={link.title}
-          href={link.href}
-          target={link.mail ? undefined : "_blank"}
-          rel={link.mail ? undefined : "noopener noreferrer"}
-        >
-          <svg class={`icon ${link.icon}`}><use href={`#${link.icon}`} /></svg>
-        </a>
-        {" "}
-      </>
-    ))
-  }
+  {links.map((link) => (
+    <>
+      <a
+        class="link"
+        data-title={link.title}
+        href={link.href}
+        target={link.mail ? undefined : "_blank"}
+        rel={link.mail ? undefined : "noopener noreferrer"}
+      >
+        <svg class={`icon ${link.icon}`}>
+          <use href={`#${link.icon}`} />
+        </svg>
+      </a>{" "}
+    </>
+  ))}
 </div>

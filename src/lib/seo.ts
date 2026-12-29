@@ -61,11 +61,7 @@ function escapeOnce(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-function documentTitleFor(
-  pageTitle: string,
-  description: string,
-  siteTitle: string,
-): string {
+function documentTitleFor(pageTitle: string, description: string, siteTitle: string): string {
   if (pageTitle && pageTitle !== siteTitle) {
     return `${pageTitle} | ${siteTitle}`;
   }

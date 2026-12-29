@@ -95,7 +95,9 @@
       color: var(--color-ink-prose);
       text-decoration-thickness: 0.09em;
       text-underline-offset: 0.16em;
-      transition: color .18s ease, text-decoration-color .18s ease;
+      transition:
+        color 0.18s ease,
+        text-decoration-color 0.18s ease;
 
       &:hover,
       &:focus-visible {
@@ -117,7 +119,9 @@
       color: var(--color-ink-prose);
       text-decoration-thickness: 0.09em;
       text-underline-offset: 0.16em;
-      transition: color .18s ease, text-decoration-color .18s ease;
+      transition:
+        color 0.18s ease,
+        text-decoration-color 0.18s ease;
 
       &:hover,
       &:focus-visible {

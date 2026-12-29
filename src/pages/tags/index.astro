@@ -19,44 +19,39 @@ const tags = buildTagIndex(posts);
   <section class="list">
     <h1 class="title">Tags</h1>
 
-    {
-      tags.map((entry) => (
-        <>
-          <a class="item" href={`#${entry.slug}`}>
-            {entry.tag}
-          </a>
-          {" "}
-        </>
-      ))
-    }
+    {tags.map((entry) => (
+      <>
+        <a class="item" href={`#${entry.slug}`}>
+          {entry.tag}
+        </a>{" "}
+      </>
+    ))}
   </section>
 
   <hr />
 
   <section class="tag-list">
-    {
-      tags.map((entry) => (
-        <>
-          <h2 class="title" id={entry.slug}>
-            #{entry.tag}
-          </h2>
+    {tags.map((entry) => (
+      <>
+        <h2 class="title" id={entry.slug}>
+          #{entry.tag}
+        </h2>
 
-          <ul class="list">
-            {entry.posts.map((post) => (
-              <li class="item">
-                <a class="url" href={withBase(post.url)}>
-                  <time class="date" datetime={formatIsoDate(post.date)}>
-                    {formatPostDate(post.date, "short")}
-                  </time>
-                  <h3 class="title">{post.title}</h3>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <ul class="list">
+          {entry.posts.map((post) => (
+            <li class="item">
+              <a class="url" href={withBase(post.url)}>
+                <time class="date" datetime={formatIsoDate(post.date)}>
+                  {formatPostDate(post.date, "short")}
+                </time>
+                <h3 class="title">{post.title}</h3>
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          <div class="breaker"></div>
-        </>
-      ))
-    }
+        <div class="breaker"></div>
+      </>
+    ))}
   </section>
 </PageLayout>

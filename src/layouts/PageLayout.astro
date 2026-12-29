@@ -31,22 +31,19 @@ const {
   mermaid,
   seo,
 } = Astro.props;
-const resolvedSeo = seo ?? seoForPage({
-  title,
-  description,
-  canonicalPath,
-  image,
-  type,
-  publishedTime,
-});
+const resolvedSeo =
+  seo ??
+  seoForPage({
+    title,
+    description,
+    canonicalPath,
+    image,
+    type,
+    publishedTime,
+  });
 ---
 
-<BaseLayout
-  seo={resolvedSeo}
-  noindex={noindex}
-  pageKind={pageKind}
-  mermaid={mermaid}
->
+<BaseLayout seo={resolvedSeo} noindex={noindex} pageKind={pageKind} mermaid={mermaid}>
   <Header pageKind={pageKind} />
   <ThemeToggle />
 

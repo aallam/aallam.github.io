@@ -20,9 +20,7 @@ type RemarkPluginEntry = typeof remarkMarkdownAlerts | RemarkPluginTuple;
 
 type RehypePluginTuple = [typeof rehypeBaseUrl, BaseUrlOptions];
 type RehypePluginEntry =
-  | typeof rehypeInlineCodeBreaks
-  | typeof rehypeTableScroll
-  | RehypePluginTuple;
+  typeof rehypeInlineCodeBreaks | typeof rehypeTableScroll | RehypePluginTuple;
 
 function isRemarkPluginTuple(entry: RemarkPluginEntry): entry is RemarkPluginTuple {
   return Array.isArray(entry);
@@ -148,7 +146,7 @@ test("normalized fenced code stays inside list items under CommonMark", async ()
   assert.equal((output.match(/<ul>/g) ?? []).length, 1);
   assert.match(
     output,
-    /<li>Item:\n<pre><code class="language-kotlin">fun main\(\) \{\n    println\(1\)\n\}\n<\/code><\/pre>\n<\/li>/,
+    /<li>Item:\n<pre><code class="language-kotlin">fun main\(\) \{\n {4}println\(1\)\n\}\n<\/code><\/pre>\n<\/li>/,
   );
   assert.match(output, /<li>Next<\/li>/);
   assert.match(output, /<pre><code> {4}keep indent\n<\/code><\/pre>/);

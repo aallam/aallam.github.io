@@ -23,19 +23,31 @@ test("every post ID maps to its content file, URL, and contract display date", (
   const entries = Object.entries(fixture.posts);
 
   assert.equal(entries.length, 6);
-  assert.equal(fs.readdirSync(path.join(rootDir, "src", "content", "blog")).filter((file) => file.endsWith(".md")).length, 6);
+  assert.equal(
+    fs
+      .readdirSync(path.join(rootDir, "src", "content", "blog"))
+      .filter((file) => file.endsWith(".md")).length,
+    6,
+  );
 
   for (const [id, expected] of entries) {
     assert.ok(!id.includes("/") && !id.includes(":"), `${id} should be a clean slug`);
     assert.equal(postUrl(id), expected.url, `unexpected URL for ${id}`);
-    assert.ok(fs.existsSync(path.join(rootDir, "src", "content", "blog", `${id}.md`)), `missing content file for ${id}`);
+    assert.ok(
+      fs.existsSync(path.join(rootDir, "src", "content", "blog", `${id}.md`)),
+      `missing content file for ${id}`,
+    );
 
     const { data, body } = readPost(id);
     assert.ok(body.length > 0, `${id} should have a body`);
     const parsed = postSchema.parse(data);
 
     assert.equal(formatIsoDate(parsed.date), expected.date, `unexpected ISO date for ${id}`);
-    assert.equal(formatPostDate(parsed.date, "long"), expected.displayDate, `unexpected display date for ${id}`);
+    assert.equal(
+      formatPostDate(parsed.date, "long"),
+      expected.displayDate,
+      `unexpected display date for ${id}`,
+    );
     assert.ok(Array.isArray(parsed.tags), `${id} should have a tag list`);
   }
 });
@@ -89,8 +101,8 @@ test("post schema applies defaults and rejects invalid front matter", () => {
   );
   assert.throws(() => postSchema.parse({ date: "2020-01-01T12:00:00Z" }));
   assert.throws(() => postSchema.parse({ title: "Example" }));
-  assert.throws(
-    () => postSchema.parse({ title: "Example", date: "2020-01-01T12:00:00Z", readingTime: 0 }),
+  assert.throws(() =>
+    postSchema.parse({ title: "Example", date: "2020-01-01T12:00:00Z", readingTime: 0 }),
   );
 });
 

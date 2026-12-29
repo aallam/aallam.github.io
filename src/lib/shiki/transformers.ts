@@ -38,7 +38,11 @@ function makeToken(
 }
 
 function splitIdentifiers(token: TokenLike, pattern: RegExp, color: string): TokenLike[] | null {
-  if (token.color !== "inherit" || (token.fontStyle ?? 0) !== 0 || !/[A-Za-z_$]/.test(token.content)) {
+  if (
+    token.color !== "inherit" ||
+    (token.fontStyle ?? 0) !== 0 ||
+    !/[A-Za-z_$]/.test(token.content)
+  ) {
     return null;
   }
 
@@ -81,7 +85,13 @@ function splitJavaToken(token: TokenLike): TokenLike[] | null {
     if (match) {
       return [
         { ...token, content: match[1], offset: token.offset },
-        makeToken(token, match[2], (token.offset ?? 0) + match[1].length, "var(--code-name-accent)", 0),
+        makeToken(
+          token,
+          match[2],
+          (token.offset ?? 0) + match[1].length,
+          "var(--code-name-accent)",
+          0,
+        ),
       ];
     }
   }
@@ -125,7 +135,9 @@ function transformJavaLine(line: TokenLike[]): TokenLike[] {
 }
 
 function transformJava(tokens: TokenLike[][]): TokenLike[][] {
-  return tokens.map((line) => transformJavaLine(line.flatMap((token) => splitJavaToken(token) ?? [token])));
+  return tokens.map((line) =>
+    transformJavaLine(line.flatMap((token) => splitJavaToken(token) ?? [token])),
+  );
 }
 
 function transformJs(tokens: TokenLike[][]): TokenLike[][] {
@@ -134,7 +146,11 @@ function transformJs(tokens: TokenLike[][]): TokenLike[][] {
   for (const line of tokens) {
     for (const token of line) {
       const trimmed = token.content.trim();
-      if (token.color === "var(--code-function)" && previousMeaningful === "new" && /^[A-Z]/.test(trimmed)) {
+      if (
+        token.color === "var(--code-function)" &&
+        previousMeaningful === "new" &&
+        /^[A-Z]/.test(trimmed)
+      ) {
         token.color = "var(--code-type)";
       }
 
@@ -275,7 +291,11 @@ function normalizeShellPipeToken(token: TokenLike): TokenLike | null {
 
 function splitShellRedirect(token: TokenLike): TokenLike[] | null {
   const redirectIndex = token.content.indexOf(">&");
-  if (redirectIndex < 0 || token.color !== "inherit" || (token.fontStyle ?? 0) !== FONT_STYLE_BOLD) {
+  if (
+    redirectIndex < 0 ||
+    token.color !== "inherit" ||
+    (token.fontStyle ?? 0) !== FONT_STYLE_BOLD
+  ) {
     return null;
   }
 
@@ -307,9 +327,7 @@ const SHELL_TOKEN_TRANSFORMS: readonly ShellTokenTransform[] = [
   },
   (token) => splitShellRedirect(token),
   (token) =>
-    token.color === "inherit" && (token.fontStyle ?? 0) === 0
-      ? splitShellPlainToken(token)
-      : null,
+    token.color === "inherit" && (token.fontStyle ?? 0) === 0 ? splitShellPlainToken(token) : null,
 ];
 
 function transformShellToken(token: TokenLike, index: number): TokenLike[] {

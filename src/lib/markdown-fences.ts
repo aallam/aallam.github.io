@@ -147,7 +147,7 @@ export function hasFencedCodeBlock(text: string): boolean {
  * @returns Text with fenced code removed while preserving line count.
  */
 export function stripFencedBlocks(text: string): string {
-  return Array.from(fencedLines(text), ({ line, state }) =>
-    state === "plain" ? line : "\n",
-  ).join("");
+  return Array.from(fencedLines(text), ({ line, state }) => (state === "plain" ? line : "\n")).join(
+    "",
+  );
 }

@@ -12,7 +12,9 @@ const { post } = Astro.props;
 
 <div class:list={["item", { star: post.star }]}>
   <a class="url" href={withBase(post.url)}>
-    <time class="date" datetime={formatIsoDate(post.date)}>{formatPostDate(post.date, "short")}</time>
+    <time class="date" datetime={formatIsoDate(post.date)}>
+      {formatPostDate(post.date, "short")}
+    </time>
     <h3 class="title">{post.title}</h3>
   </a>
 </div>

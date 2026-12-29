@@ -12,15 +12,13 @@ const { posts } = Astro.props;
 <div class="related">
   <h4>Related Posts</h4>
   <ul>
-    {
-      posts.map((post) => (
-        <li class="relatedPost">
-          <a href={withBase(post.url)}>
-            {post.title}
-            {post.series ? `\n                (Series: ${post.series})\n                ` : " "}
-          </a>
-        </li>
-      ))
-    }
+    {posts.map((post) => (
+      <li class="relatedPost">
+        <a href={withBase(post.url)}>
+          {post.title}
+          {post.series ? `\n                (Series: ${post.series})\n                ` : " "}
+        </a>
+      </li>
+    ))}
   </ul>
 </div>

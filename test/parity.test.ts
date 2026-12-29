@@ -84,7 +84,9 @@ test("public static asset inventory matches the contract plus CNAME", () => {
         !relativeFile.startsWith("test/"),
     )
     .sort();
-  const actualStaticFiles = allDistFiles.filter((relativeFile) => !relativeFile.startsWith("_astro/"));
+  const actualStaticFiles = allDistFiles.filter(
+    (relativeFile) => !relativeFile.startsWith("_astro/"),
+  );
   const expectedStaticFiles = [...fixture.staticFiles, "CNAME"].sort();
 
   assert.deepEqual(actualStaticFiles, expectedStaticFiles);
@@ -108,9 +110,17 @@ test("built pages reference existing bundled scripts and no removed public scrip
   for (const { filePath, relativeFile } of builtPages) {
     const html = fs.readFileSync(filePath, "utf8");
 
-    assert.doesNotMatch(html, /\/assets\/js\//, `${relativeFile} references a removed public script path`);
+    assert.doesNotMatch(
+      html,
+      /\/assets\/js\//,
+      `${relativeFile} references a removed public script path`,
+    );
     if (routeForHtmlFile(relativeFile)) {
-      assert.match(html, /<script type="module">[\s\S]*themechange/, `${relativeFile} is missing theme wiring`);
+      assert.match(
+        html,
+        /<script type="module">[\s\S]*themechange/,
+        `${relativeFile} is missing theme wiring`,
+      );
     }
   }
 });

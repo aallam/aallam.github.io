@@ -41,7 +41,9 @@
     padding: 18px 0;
     text-decoration: none;
     border-radius: 10px;
-    transition: background-color .2s ease, color .2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
   & > .item > .url > .title {
@@ -52,7 +54,7 @@
     line-height: 1.15;
     letter-spacing: -0.04em;
     font-weight: 500;
-    transition: color .2s ease-in-out;
+    transition: color 0.2s ease-in-out;
 
     @media only screen and (min-width: 400px) and (max-width: 1050px) {
       font-size: 3rem;
@@ -89,7 +91,7 @@
     float: right;
     color: var(--color-ink-meta);
     text-align: right;
-    transition: color .2s ease-in-out;
+    transition: color 0.2s ease-in-out;
 
     @media only screen and (max-width: 400px) {
       width: 100%;

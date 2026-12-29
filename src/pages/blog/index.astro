@@ -15,12 +15,10 @@ const posts = visibleBlogPosts(await getAllPosts());
   pageKind={STATIC_PAGES.blog.pageKind}
 >
   <section class="list">
-    {
-      posts.length === 0 ? (
-        <p class="text-center">Nothing published yet!</p>
-      ) : (
-        posts.map((post) => <BlogPostRow post={post} />)
-      )
-    }
+    {posts.length === 0 ? (
+      <p class="text-center">Nothing published yet!</p>
+    ) : (
+      posts.map((post) => <BlogPostRow post={post} />)
+    )}
   </section>
 </PageLayout>

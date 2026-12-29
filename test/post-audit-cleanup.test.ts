@@ -96,7 +96,11 @@ test("compiled CSS includes a dedicated print stylesheet for content pages", () 
   const printCss = html.slice(html.indexOf("@media print{"));
 
   assert.match(html, /@media print\{/, "expected built CSS to include print rules");
-  assert.match(printCss, /\.share[^{]*\{[^}]*display:none/, "expected print rules to hide share controls");
+  assert.match(
+    printCss,
+    /\.share[^{]*\{[^}]*display:none/,
+    "expected print rules to hide share controls",
+  );
   assert.match(
     printCss,
     /\.footer-main[^{]*\{[^}]*display:none/,
@@ -123,7 +127,8 @@ test("syntax highlighting uses CSS custom properties instead of hardcoded colors
 
 test("stylesheets contain no Sass syntax or compile-time tokens", () => {
   const styleFiles = walkFiles(path.join(rootDir, "src", "styles"));
-  const sassSyntaxPattern = /tokens\.\$|\$[a-z][\w-]*\s*:|@use\b|@forward\b|@mixin\b|@include\b|#\{/;
+  const sassSyntaxPattern =
+    /tokens\.\$|\$[a-z][\w-]*\s*:|@use\b|@forward\b|@mixin\b|@include\b|#\{/;
 
   const offenders = styleFiles
     .filter((filePath) => /\.css$/.test(filePath))

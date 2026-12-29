@@ -23,6 +23,4 @@ export const STATIC_PAGES = {
 } as const satisfies Record<string, StaticPageMeta>;
 
 /** Static pages eligible for the sitemap, preserving registry order. */
-export const SITEMAP_STATIC_PAGES = Object.values(STATIC_PAGES).filter(
-  (page) => page.sitemap,
-);
+export const SITEMAP_STATIC_PAGES = Object.values(STATIC_PAGES).filter((page) => page.sitemap);

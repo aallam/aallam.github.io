@@ -12,3 +12,7 @@ public/assets/images/generated
 #*#
 *.swp
 .idea/
+.agents/
+.lsp4ij/
+.playwright-cli/
+.playwright-mcp/

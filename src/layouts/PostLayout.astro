@@ -36,13 +36,15 @@ const seo = seoForPost(post);
 >
   {headerImage && <img class="title-image" src={withBase(headerImage)} alt={post.title} />}
 
-  {
-    post.unlisted ? (
-      <div class="archived"><span class="item">unlisted</span></div>
-    ) : post.archived ? (
-      <div class="archived"><span class="item">archived</span></div>
-    ) : null
-  }
+  {post.unlisted ? (
+    <div class="archived">
+      <span class="item">unlisted</span>
+    </div>
+  ) : post.archived ? (
+    <div class="archived">
+      <span class="item">archived</span>
+    </div>
+  ) : null}
 
   <h1 class="title">{post.title}</h1>
 
@@ -52,20 +54,17 @@ const seo = seoForPost(post);
     {siteConfig.readTime && <ReadTime minutes={post.readingTimeMinutes} />}
   </span>
 
-  {
-    siteConfig.showTags && (
-      <div class="post-tags">
-        {post.tags.map((tag) => (
-          <>
-            <a class="item" href={withBase(`/tags/#${tagSlug(tag)}`)}>
-              {tag}
-            </a>
-            {" "}
-          </>
-        ))}
-      </div>
-    )
-  }
+  {siteConfig.showTags && (
+    <div class="post-tags">
+      {post.tags.map((tag) => (
+        <>
+          <a class="item" href={withBase(`/tags/#${tagSlug(tag)}`)}>
+            {tag}
+          </a>{" "}
+        </>
+      ))}
+    </div>
+  )}
 
   <slot />
 
@@ -74,7 +73,9 @@ const seo = seoForPost(post);
   {siteConfig.related && related.length > 0 && <RelatedPosts posts={related} />}
 
   <nav class="reading-navigation" aria-label="Article navigation">
-    <a href={withBase("/blog/")}>More articles <span aria-hidden="true">→</span></a>
+    <a href={withBase("/blog/")}>
+      More articles <span aria-hidden="true">→</span>
+    </a>
   </nav>
 
   {siteConfig.showAuthor && <Author post={post} />}

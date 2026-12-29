@@ -25,7 +25,7 @@ export function parsePostSource(source: string): ParsedPostSource {
     parsed = parseYaml(match[1]);
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    throw new Error(`Unable to parse post front matter: ${detail}`);
+    throw new Error(`Unable to parse post front matter: ${detail}`, { cause: error });
   }
 
   const data =

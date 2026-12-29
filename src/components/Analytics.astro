@@ -13,16 +13,14 @@ const googleScript = googleId
   : "";
 ---
 
-{
-  googleId && (
-    <>
-      <!-- Global site tag (gtag.js) - Google Analytics -->
-      <script
-        is:inline
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${googleId}`}
-      ></script>
-      <script is:inline set:html={googleScript}></script>
-    </>
-  )
-}
+{googleId && (
+  <>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${googleId}`}
+    ></script>
+    <script is:inline set:html={googleScript}></script>
+  </>
+)}

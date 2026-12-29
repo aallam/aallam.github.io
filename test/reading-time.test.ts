@@ -2,11 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  fenceOpening,
-  isFenceClosing,
-  stripFencedBlocks,
-} from "../src/lib/markdown-fences.ts";
+import { fenceOpening, isFenceClosing, stripFencedBlocks } from "../src/lib/markdown-fences.ts";
 import { postSchema } from "../src/lib/post-schema.ts";
 import { parsePostSource } from "../src/lib/post-source.ts";
 import { readingTimeMinutes, wordCount } from "../src/lib/reading-time.ts";
@@ -80,12 +76,14 @@ test("markdown and rendered html count the same words", () => {
 
 test("every post reading time matches the site contract", () => {
   for (const [id, post] of Object.entries(fixture.posts)) {
-    const source = fs.readFileSync(path.join(rootDir, "src", "content", "blog", `${id}.md`), "utf8");
+    const source = fs.readFileSync(
+      path.join(rootDir, "src", "content", "blog", `${id}.md`),
+      "utf8",
+    );
     const { data, body } = parsePostSource(source);
     const frontMatter = postSchema.parse(data);
     const minutes = frontMatter.readingTime ?? readingTimeMinutes(body);
 
     assert.equal(minutes, fixture.routes[post.url].readingTime, `reading time changed for ${id}`);
   }
-
 });

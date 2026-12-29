@@ -155,16 +155,16 @@ The site follows the operating system color scheme by default. The optional dark
 
 All runtime color values live as semantic custom properties in `src/styles/base/theme.css`. Light values are on `:root`; dark overrides apply for an explicit dark override and for the system dark preference when no explicit light override exists, inside `@media screen`. Print always resolves the light palette. Components, syntax highlighting, inline SVG diagrams, and Mermaid read these custom properties rather than fixed colors.
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| Paper | `#fff` | `#151413` |
-| Code or raised surface | `#fff` / `#fafafd` | `#1b1916` |
-| Heading ink | `#222` | `#f1ece3` |
-| Body ink | `#666` | `#bbb4a8` |
-| Metadata ink | `#6b6b6b` | `#a39b8e` |
-| Prose ink | `#3f3b36` | `#d8d0c5` |
-| Accent | `#4b0082` | `#bda7ff` |
-| Rule | `#ededed` | `#302d28` |
+| Role                           | Light                             | Dark                              |
+| ------------------------------ | --------------------------------- | --------------------------------- |
+| Paper                          | `#fff`                            | `#151413`                         |
+| Code or raised surface         | `#fff` / `#fafafd`                | `#1b1916`                         |
+| Heading ink                    | `#222`                            | `#f1ece3`                         |
+| Body ink                       | `#666`                            | `#bbb4a8`                         |
+| Metadata ink                   | `#6b6b6b`                         | `#a39b8e`                         |
+| Prose ink                      | `#3f3b36`                         | `#d8d0c5`                         |
+| Accent                         | `#4b0082`                         | `#bda7ff`                         |
+| Rule                           | `#ededed`                         | `#302d28`                         |
 | Status background / ink / rule | `#f7f0e2` / `#5b4519` / `#d9c6a1` | `#352a15` / `#e8c983` / `#6b5526` |
 
 Authored raster images, SVG files referenced through `<img>`, and interactive explainers under `public/assets/files/` keep their original palettes. Static article diagrams are inline SVGs under `src/diagrams/` and follow the page theme, as do Mermaid diagrams. Content images receive a white media backing so transparent artwork remains legible.
@@ -177,17 +177,17 @@ Newsreader is the heading and prose family across articles and content pages, in
 
 The root font size is 62.5%: at the browser's default 16px setting, 1rem is 10px. Preserve that context when reading the rem values; sidecar snippets use equivalent pixel sizes so they render correctly outside this root.
 
-| Role | Existing treatment |
-| --- | --- |
-| Site name | `display`; 5rem at mobile, 5.8rem at tablet, 6.8rem above tablet. |
-| Article title | `article-display`; centered, at most 22ch wide within the reading column; fluid 3.6–5.6rem, with 1.1 line height and -0.025em tracking. |
-| Page title | 6.2rem, line height 1.02, tracking -0.04em; 4.8rem at mobile. |
-| Section headings | `headline` for h2; h3 is 2.9rem and h4 is 2.2rem, with 1.18 line height inside articles and 1.08 elsewhere. |
-| Article-list title | `title` in the archive and tags; 2.8rem at mobile and 3rem at tablet, with 1.15 line height. |
-| Body | Articles and content pages share the `reading.prose` mixin: Newsreader at 2rem/1.65, reduced to 1.9rem on mobile, with the same paragraph, list, and heading rhythm. Interface text retains `body` sans-serif. |
-| Navigation | `label` on internal pages; home links are 1.48rem above tablet. Uppercase, with weight 600 for the current page. |
-| Metadata and tags | Article dates use 1.4rem sentence-case sans-serif with 0.02em tracking; article tags use 1.2rem with the same tracking. List dates remain 1.2rem uppercase with tabular numerals. |
-| Code | `code` for blocks at 1.5rem/1.6; inline code is 0.8em of its surrounding text, with a faint warm background and baseline alignment. |
+| Role               | Existing treatment                                                                                                                                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site name          | `display`; 5rem at mobile, 5.8rem at tablet, 6.8rem above tablet.                                                                                                                                              |
+| Article title      | `article-display`; centered, at most 22ch wide within the reading column; fluid 3.6–5.6rem, with 1.1 line height and -0.025em tracking.                                                                        |
+| Page title         | 6.2rem, line height 1.02, tracking -0.04em; 4.8rem at mobile.                                                                                                                                                  |
+| Section headings   | `headline` for h2; h3 is 2.9rem and h4 is 2.2rem, with 1.18 line height inside articles and 1.08 elsewhere.                                                                                                    |
+| Article-list title | `title` in the archive and tags; 2.8rem at mobile and 3rem at tablet, with 1.15 line height.                                                                                                                   |
+| Body               | Articles and content pages share the `reading.prose` mixin: Newsreader at 2rem/1.65, reduced to 1.9rem on mobile, with the same paragraph, list, and heading rhythm. Interface text retains `body` sans-serif. |
+| Navigation         | `label` on internal pages; home links are 1.48rem above tablet. Uppercase, with weight 600 for the current page.                                                                                               |
+| Metadata and tags  | Article dates use 1.4rem sentence-case sans-serif with 0.02em tracking; article tags use 1.2rem with the same tracking. List dates remain 1.2rem uppercase with tabular numerals.                              |
+| Code               | `code` for blocks at 1.5rem/1.6; inline code is 0.8em of its surrounding text, with a faint warm background and baseline alignment.                                                                            |
 
 Headings use balanced wrapping; prose and list items use pretty wrapping where supported. Long technical terms and URLs can wrap without causing horizontal page scrolling. Source Sans 3 includes regular italic, JetBrains Mono includes bold and italic styles for syntax highlighting, and Newsreader loads optical sizes 6–72 at weights 400, 500, and 600 with reading italics. All families retain fallback stacks and `font-display: swap`. Font metric adjustment stays scoped to the existing home display; it is not inherited across different font families.
 
