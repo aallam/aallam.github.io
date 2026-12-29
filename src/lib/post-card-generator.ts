@@ -1,16 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { pathToFileURL } from "node:url";
-import { siteConfig } from "../src/config.ts";
-import { parsePostSource } from "../src/lib/post-source.ts";
-import { postSchema, type PostFrontMatter } from "../src/lib/post-schema.ts";
+import { siteConfig } from "../config.ts";
+import { parsePostSource } from "./post-source.ts";
+import { postSchema, type PostFrontMatter } from "./post-schema.ts";
 import {
   CARD_HEIGHT,
   CARD_WIDTH,
   renderPostTitleCard,
-} from "../src/lib/post-title-card.ts";
-import { readingTimeMinutes } from "../src/lib/reading-time.ts";
+} from "./post-title-card.ts";
+import { readingTimeMinutes } from "./reading-time.ts";
 
 const DEFAULT_CACHE_DIR = ".astro-cache/post-title-cards";
 const DEFAULT_DESTINATION_DIR = "public/assets/images/generated/posts";
@@ -143,15 +142,6 @@ function generatePng(rasterizer: string, svgPath: string, pngPath: string): void
   }
 }
 
-/**
- * Generate and rasterize missing or changed default post title cards.
- *
- * SVG and PNG caches live under `.astro-cache/post-title-cards/`; current PNGs are synced into
- * `public/assets/images/generated/posts/` for the Astro build.
- *
- * @param options Optional paths and post overrides used by tests.
- * @returns Metadata for every generated card.
- */
 function renderCardSvg(post: PostCardSource, siteLabel: string): string {
   return renderPostTitleCard({
     title: post.title,
@@ -207,6 +197,15 @@ function syncDestinationPng(destinationPng: string, cachedPngPath: string): void
   }
 }
 
+/**
+ * Generate and rasterize missing or changed default post title cards.
+ *
+ * SVG and PNG caches live under `.astro-cache/post-title-cards/`; current PNGs are synced into
+ * `public/assets/images/generated/posts/` for the Astro build.
+ *
+ * @param options Optional paths and post overrides used by tests.
+ * @returns Metadata for every generated card.
+ */
 export function generatePostCards(
   options: GeneratePostCardsOptions = {},
 ): GeneratedPostCard[] {
@@ -259,18 +258,4 @@ export function generatePostCards(
   }
 
   return generated;
-}
-
-const invokedPath = process.argv[1];
-if (
-  invokedPath &&
-  pathToFileURL(path.resolve(invokedPath)).href === import.meta.url
-) {
-  try {
-    const cards = generatePostCards();
-    console.log(`Generated ${cards.length} post title cards.`);
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exit(1);
-  }
 }

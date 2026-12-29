@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { generatePostCards } from "../scripts/generate-post-cards.ts";
+import { generatePostCards } from "../src/lib/post-card-generator.ts";
 import { renderPostTitleCard } from "../src/lib/post-title-card.ts";
 import type { PostTitleCardInput } from "../src/lib/post-title-card.ts";
 import { readSiteContractFixture } from "./helpers/site-contract-fixture.ts";
